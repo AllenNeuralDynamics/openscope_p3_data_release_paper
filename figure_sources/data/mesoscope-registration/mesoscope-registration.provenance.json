@@ -1,0 +1,439 @@
+{
+  "description": "Mesoscope cross-session registration intermediate: reference-day projections and accepted ROI outlines for mouse 846289, tracked-cell crops across sessions, and per-animal-plane alignment NCC for 10 mice.",
+  "generator": "scripts/extract_mesoscope_registration.py",
+  "retrieved": "2026-12-07",
+  "pipeline": {
+    "repository": "https://github.com/Dedalus9/openscope-ophys-qc",
+    "commit": "712680f0aea03fc0b601cfa6b1cbc34069c9e12b",
+    "code": [
+      "scripts/rf_mapping_pipeline/generate_registration_cell_examples_multi.py",
+      "scripts/rf_mapping_pipeline/generate_accepted_cells_overlays_multi.py",
+      "scripts/rf_mapping_pipeline/generate_registration_ncc_by_depth.py"
+    ],
+    "toolbox": {
+      "package": "toolboxes.calcium_imaging_toolbox",
+      "commit": "adbbffbb556e92893076ac249628373c3ef56ca2"
+    },
+    "structural_images": "public OpenScope mesoscope processed zarr stores (anonymous S3)"
+  },
+  "parameters": {
+    "footprint_subject": "846289",
+    "reference_session": "multiplane-ophys_846289_2026-04-20_11-49-37",
+    "shared_sessions": [
+      "multiplane-ophys_846289_2026-04-20_11-49-37",
+      "multiplane-ophys_846289_2026-04-10_14-12-11",
+      "multiplane-ophys_846289_2026-04-13_11-49-19",
+      "multiplane-ophys_846289_2026-04-15_13-55-19",
+      "multiplane-ophys_846289_2026-04-16_13-56-40",
+      "multiplane-ophys_846289_2026-04-21_10-51-37",
+      "multiplane-ophys_846289_2026-04-23_14-15-03",
+      "multiplane-ophys_846289_2026-04-27_09-47-06"
+    ],
+    "cells_per_plane": 2,
+    "cell_selection": "accepted cells present in every shared retained session, ranked by minimum calibrated match probability; first and evenly spaced picks",
+    "crop_half_px": 20,
+    "display_scaling": "(preprocess_projection + 2) / 6, clipped to [0, 1]",
+    "alignment_metric": "masked NCC of rigidly aligned session vs plane reference",
+    "mismatched_plane_reference": "median rigid NCC against every wrong reference plane",
+    "animals": [
+      "837568",
+      "832700",
+      "839909",
+      "843000",
+      "843001",
+      "845342",
+      "846289",
+      "842971",
+      "850399",
+      "853137"
+    ]
+  },
+  "exclusions": {
+    "excluded_sessions_by_animal": {
+      "837568": [
+        "multiplane-ophys_837568_2026-02-16_11-39-57",
+        "multiplane-ophys_837568_2026-03-09_11-43-41"
+      ],
+      "832700": [
+        "multiplane-ophys_832700_2026-01-29_11-18-09",
+        "multiplane-ophys_832700_2026-01-30_09-32-25"
+      ],
+      "839909": [
+        "multiplane-ophys_839909_2026-02-26_15-11-01",
+        "multiplane-ophys_839909_2026-04-22_14-40-04"
+      ],
+      "843000": [],
+      "843001": [
+        "multiplane-ophys_843001_2026-03-12_12-24-55",
+        "multiplane-ophys_843001_2026-04-11_13-05-48"
+      ],
+      "845342": [
+        "multiplane-ophys_845342_2026-03-27_14-07-55"
+      ],
+      "846289": [],
+      "842971": [
+        "multiplane-ophys_842971_2026-04-29_09-39-57"
+      ],
+      "850399": [],
+      "853137": [
+        "multiplane-ophys_853137_2026-06-05_09-36-53"
+      ]
+    }
+  },
+  "results": {
+    "inputs": [
+      {
+        "path": "documentation/experiment_documentation/openscope_rf_session_inventory.csv",
+        "bytes": 554759,
+        "sha256": "04f3f27fd5b332e71d1c03764c11066dc07be38d6066837a3e41222ce1b958e9"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/832700/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6939,
+        "sha256": "c5001548e897cd7f6890f914062521847372df782934bc58174ea4f6c36d0dcb"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/832700/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 86823,
+        "sha256": "655dad0d83ac5898555380ca1931678eeda0cd8ddfb6f4fd9a98dc088f56b6f7"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/832700/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 15056,
+        "sha256": "786aff0055834e9e9a228497f06c7ea04b02558e43d1bdd9fcf754956f5f6327"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/832700/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 18290,
+        "sha256": "b1c6a4240bd79e84d67806f3313f6b086d060566f3cecccf7c2e1194702c45d1"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/frozen_cell_manifest__20261016__run_001/manifest.json",
+        "bytes": 4023,
+        "sha256": "b5a3f46844a911c164800de7ef11e11fb33e781b60b000c0c3b132d1bc219b9a"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/frozen_cell_manifest_visl__20261019__run_001/manifest.json",
+        "bytes": 4102,
+        "sha256": "4b28cf97a219e265b21e0f1209d1b860a83e19ea34cc79679e36636fe7c275d7"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/structural_registration_pilot__20261014__run_002/fov_correspondence_ncc.csv",
+        "bytes": 31073,
+        "sha256": "8caf517679b451f605c4ce982d7dddcc4a2c3c8fe1fe5cbc69676929635f65a9"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/structural_registration_pilot__20261014__run_002/manifest.json",
+        "bytes": 11913,
+        "sha256": "9b4ce08e8380a66cf41013c085ab90dd5fe00bf3c7a17b197f40f5e34f41c3e2"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/structural_registration_pilot__20261014__run_002/registration_transforms.csv",
+        "bytes": 12958,
+        "sha256": "a274c6ce3fe25129383445c75a5412bc33f3851edd95c6d4ac0e9e6cc24b2d18"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/structural_registration_pilot_visl__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 30943,
+        "sha256": "889dc22fd87b33f8bbe082866be796d90ecef0d9664e719fb62a5f91f4ef8b9f"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/structural_registration_pilot_visl__20261016__run_001/manifest.json",
+        "bytes": 12168,
+        "sha256": "6ecb35e2d10e4eaa2ed89c5fa046caf2d7f0274f828e79c8c60a77d441a0616b"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/837568/structural_registration_pilot_visl__20261016__run_001/registration_transforms.csv",
+        "bytes": 13181,
+        "sha256": "2c07fe45fa5a35e3c474fcfdd5a2a6aa307ed3a94576e3abd5a53dd57dfed60a"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/839909/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 4786,
+        "sha256": "0dbdd3bf6932f6d59b8d2af6721b7020537c64db35268e3766d9e8fd3301dd49"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/839909/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 98879,
+        "sha256": "0ad38541327b9fd145ea918f2556f6615215e8e52d4ec711ab3138c8048adfec"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/839909/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 14885,
+        "sha256": "9ff925b62db1401a7c28193af89ce5fbbcd3b5722268604089cea684eba7b2a7"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/839909/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 20835,
+        "sha256": "8897c2302705be2b5eacbc9a1ab4467709979021e8e300dfcaf23d6685cf57e2"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/842971/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6883,
+        "sha256": "227d613190ea43ce14c3e2898a6434a7b129011c6fb87668db55d781c0917a2b"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/842971/structural_registration_pilot__20261019__run_002/fov_correspondence_ncc.csv",
+        "bytes": 86602,
+        "sha256": "94ce30923f2cb8e2bd032ca099c5b157cc8234b324769cfda90c40aa06a6a569"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/842971/structural_registration_pilot__20261019__run_002/manifest.json",
+        "bytes": 14280,
+        "sha256": "97a1b8ed6d845c85751e99bb5bfd541c30d415fcb68d9bebe3c418af2f822f1f"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/842971/structural_registration_pilot__20261019__run_002/registration_transforms.csv",
+        "bytes": 18295,
+        "sha256": "4ab067ff1e3fc873ad97f1bbaafb5ae4a5a3399e4e2ba1ccd268fe5c6cf926cd"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843000/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6859,
+        "sha256": "7da3f8c2724369d4f38a567567078392d62554a6fc8f23a8409053c6c8dade8c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843000/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 86560,
+        "sha256": "356ecfbc187e052155dc2aeeaa124ed7d0edc1c5b37c29ef7695c5195663ba25"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843000/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 15824,
+        "sha256": "a03c95fa9dfdeaa0b58fcb348fb1642f3ffc3c064e1ac0408a03f34eaa8c72e3"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843000/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 17748,
+        "sha256": "46944864aa5de07d1c2e679be2840785d9f46d92cfcf6718fb90caea35687f6c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843001/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6946,
+        "sha256": "640efd3d21ca40f5eae102f51ed5d5bf0e77f83332da8810202f6b6f665c4f3b"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843001/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 136237,
+        "sha256": "6f6832218eec8c7537cd7405c0c2c93d22f7e886f64afe8d55073a88affd11b0"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843001/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 15539,
+        "sha256": "d41974e61170792df02e56a77ac00adc2fb4761987455295688ddf06b19230c8"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843001/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 27942,
+        "sha256": "cf338a3b1787343c715c599b12543c699032bbe2ec8fe7b23b24f7b32a2e4ba1"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/845342/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6900,
+        "sha256": "91d770c449c4350a87f5daee74e92ecc765b03a658411d4cf2e9b09c966ac329"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/845342/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 86595,
+        "sha256": "198b519af3c0caad8f89c911552fa745783171d8d315f5f0b00ced6da213929d"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/845342/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 15664,
+        "sha256": "a72241904ffe438b9fd6b4beb038fae0adef884a08eb6e98da3bd84b6c197cf4"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/845342/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 17877,
+        "sha256": "af151cfb7d3d0f6d00813ca3ba3b3ad8f4a369727162a68bc67bd74085905a5c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visl4.csv",
+        "bytes": 77968,
+        "sha256": "ceb08744324a858299e234449103d6885dbe0ee9062d08f549e9df86c9409d21"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visl5.csv",
+        "bytes": 118735,
+        "sha256": "f0716d61ad8de5f7e047c55543edf8e407afe0fe4229758279f50bf541c550c7"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visl6.csv",
+        "bytes": 99948,
+        "sha256": "21972fb728fa2fca98df1c086f99ac0e8077f3b625df476cf48bea94aba67572"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visl7.csv",
+        "bytes": 153105,
+        "sha256": "0d9392234e3ea99d2adb305eeea85e89abc541e4d5269c5c82601335506ae12c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visp0.csv",
+        "bytes": 190566,
+        "sha256": "6553420736073ea16d1e9cf5ad492a1634b2611ba88b8a1912cfe7a1fb095c64"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visp1.csv",
+        "bytes": 86311,
+        "sha256": "f5011561ee7dc932d1e33b16f323981ecb55aa04be6bb0f5dac194b803fd0d1c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visp2.csv",
+        "bytes": 62688,
+        "sha256": "35e478a426983bb6b12bb9ec959313f30813439e2c34d0dce9ec1dad209ce3e9"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/accepted_tracks_visp3.csv",
+        "bytes": 21221,
+        "sha256": "6c9a9b653518787a05aad8da55179a7bf84f0b6e544bc093ed9d38eab3231fcb"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6850,
+        "sha256": "39b931033562adfc34db3b4a8c0cea1c0970c4ccbc3318a07cb5d06ad2bd739a"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 86515,
+        "sha256": "6e83814bfa32c7d972dc8d556f0adba38900148d59d0ac236f4b15b4ee8b6d42"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 15849,
+        "sha256": "ae1b0b145884de8daa2608f0afaaf523d1230db126530b1f0e7122bde052fa44"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/846289/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 17389,
+        "sha256": "39b14d5949d816c0b8e4df4cb610ee644b30ac29307b3d5a248757edd758f741"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/850399/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6130,
+        "sha256": "90abe6e88169867151e81a33a0cdfbc8af8819078cd82ded40bd46ae7ead58c7"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/850399/structural_registration_pilot__20261016__run_001/fov_correspondence_ncc.csv",
+        "bytes": 86699,
+        "sha256": "7538e0ffac200abdeb4b1119f4b3579b9dc1030b99dd684adb04e17960e4e273"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/850399/structural_registration_pilot__20261016__run_001/manifest.json",
+        "bytes": 15837,
+        "sha256": "fe18c28850d75f2d5f24ca6c8d830f4bf5335931f9b092e76c371ae9df8cd457"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/850399/structural_registration_pilot__20261016__run_001/registration_transforms.csv",
+        "bytes": 17925,
+        "sha256": "f70f33e0395f894eb597e19d7d48a6015024818f19847ee22dcaa9570bd37626"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/853137/frozen_cell_manifest__20261020__run_001/manifest.json",
+        "bytes": 6903,
+        "sha256": "abaa2140d7f9c2de20998b2d2b47470ea619d1b8e3795f231d026dcce4ce05fb"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/853137/structural_registration_pilot__20261019__run_002/fov_correspondence_ncc.csv",
+        "bytes": 135895,
+        "sha256": "ef5d9612018af198113fc4b0b1ff0963a77686e393fdccde49208e9475eda5c9"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/853137/structural_registration_pilot__20261019__run_002/manifest.json",
+        "bytes": 16375,
+        "sha256": "2ac9ae470d89eaedcd80186c53137ee9b54aba67701fe58b1226f6b13c51c86a"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/853137/structural_registration_pilot__20261019__run_002/registration_transforms.csv",
+        "bytes": 27153,
+        "sha256": "07e89a4a75fe6b493db5134249daf9ba2d0f6ca6e13c7e959e3bc68c80315c65"
+      }
+    ]
+  },
+  "tracked_cells": [
+    {
+      "plane": "VISp_0",
+      "roi_id": 306,
+      "min_p_same": 0.9701545606638792
+    },
+    {
+      "plane": "VISp_0",
+      "roi_id": 167,
+      "min_p_same": 0.959286278050492
+    },
+    {
+      "plane": "VISp_1",
+      "roi_id": 254,
+      "min_p_same": 0.979069924300174
+    },
+    {
+      "plane": "VISp_1",
+      "roi_id": 28,
+      "min_p_same": 0.9455617450686088
+    },
+    {
+      "plane": "VISp_2",
+      "roi_id": 70,
+      "min_p_same": 1.0
+    },
+    {
+      "plane": "VISp_2",
+      "roi_id": 4,
+      "min_p_same": 0.9982837713005804
+    },
+    {
+      "plane": "VISp_3",
+      "roi_id": 185,
+      "min_p_same": 0.9762426140096936
+    },
+    {
+      "plane": "VISp_3",
+      "roi_id": 113,
+      "min_p_same": 0.974521716833149
+    },
+    {
+      "plane": "VISl_4",
+      "roi_id": 213,
+      "min_p_same": 0.9741954323223264
+    },
+    {
+      "plane": "VISl_4",
+      "roi_id": 40,
+      "min_p_same": 0.9483499426587344
+    },
+    {
+      "plane": "VISl_5",
+      "roi_id": 164,
+      "min_p_same": 0.99215679759591
+    },
+    {
+      "plane": "VISl_5",
+      "roi_id": 65,
+      "min_p_same": 0.9827827913719988
+    },
+    {
+      "plane": "VISl_6",
+      "roi_id": 84,
+      "min_p_same": 0.990462843433988
+    },
+    {
+      "plane": "VISl_6",
+      "roi_id": 206,
+      "min_p_same": 0.985259156213403
+    },
+    {
+      "plane": "VISl_7",
+      "roi_id": 156,
+      "min_p_same": 0.9977253416987334
+    },
+    {
+      "plane": "VISl_7",
+      "roi_id": 129,
+      "min_p_same": 0.9844113136410922
+    }
+  ],
+  "output": {
+    "path": "figure_sources/data/mesoscope-registration/mesoscope-registration.h5",
+    "bytes": 2060318,
+    "sha256": "e66637a46756883244fabbc495fd4715fb8b0c3ba7daeefb1de4f5cc55b9eae2"
+  }
+}

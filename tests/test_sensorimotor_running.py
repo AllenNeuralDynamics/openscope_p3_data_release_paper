@@ -216,7 +216,7 @@ class TestBlockWindow:
 
 
 class TestSensorimotorTrialMasks:
-    """The gate that gets applied to Figure 10's sensorimotor trials.
+    """The gate that gets applied to Figure 12's sensorimotor trials.
 
     The adjacency half of this rule was implemented per event type at first,
     which found only 6 of the 19 real violations in the released data, because

@@ -7048,6 +7048,8 @@ def main() -> None:
         write_mesoscope_plane_snr_html,
         write_mesoscope_plane_snr_svg,
     )
+    from .mesoscope_registration_figure import write_mesoscope_registration_svg
+    from .mesoscope_rf_stability_figure import write_mesoscope_rf_stability_svg
     from .mesoscope_standard_oddball_figure import build_mesoscope_standard_oddball
     from .neural_response_figure import (
         write_neuropixels_event_html,
@@ -7074,6 +7076,8 @@ def main() -> None:
     unit_extraction_plan_path = write_unit_extraction_plan_svg()
     unit_extraction_mesoscope_path = write_unit_extraction_mesoscope_svg()
     receptive_fields_path = write_receptive_fields_svg()
+    mesoscope_registration_path = write_mesoscope_registration_svg()
+    mesoscope_rf_stability_path = write_mesoscope_rf_stability_svg()
     html_path = write_interactive_html()
     data_explorer_path = write_data_explorer_html()
     nwb_file_contents_path = write_nwb_file_contents_html()
@@ -7123,6 +7127,8 @@ def main() -> None:
     print(f"Wrote {unit_extraction_plan_path.relative_to(REPO_ROOT)}")
     print(f"Wrote {unit_extraction_mesoscope_path.relative_to(REPO_ROOT)}")
     print(f"Wrote {receptive_fields_path.relative_to(REPO_ROOT)}")
+    print(f"Wrote {mesoscope_registration_path.relative_to(REPO_ROOT)}")
+    print(f"Wrote {mesoscope_rf_stability_path.relative_to(REPO_ROOT)}")
     print(f"Wrote {CONTEXT_CONTROLS_STATIC_OUTPUT.relative_to(REPO_ROOT)}")
     print(f"Wrote {html_path.relative_to(REPO_ROOT)}")
     print(f"Wrote {data_explorer_path.relative_to(REPO_ROOT)}")

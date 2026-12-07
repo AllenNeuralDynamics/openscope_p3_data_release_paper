@@ -525,9 +525,9 @@ def test_manuscript_local_assets_and_figure_metadata() -> None:
         assert (REPO_ROOT / relative_path).is_file(), relative_path
 
     figures = re.findall(r":::\{figure\} [^\n]+\n(?P<options>.*?)\n\n", manuscript, re.DOTALL)
-    assert len(figures) == 5
+    assert len(figures) == 7
     assert manuscript.count(":::{figure} ./images/figures/imported/") == 0
-    assert manuscript.count(":::{figure} ./images/figures/generated/") == 5
+    assert manuscript.count(":::{figure} ./images/figures/generated/") == 7
     assert "./images/figures/generated/figure-01-overview.svg" in manuscript
     assert "./images/figures/generated/figure-01-panel-c-cohorts.svg" not in manuscript
     assert ":label: fig-experimental-design" not in manuscript
@@ -590,7 +590,7 @@ def test_data_access_explains_archive_code_and_workflow_skills() -> None:
         assert (REPO_ROOT / ".claude" / "skills" / skill / "SKILL.md").is_file()
 
 
-def test_static_figure_reorganization_keeps_ten_main_and_six_supplementary_figures() -> None:
+def test_static_figure_reorganization_keeps_twelve_main_and_six_supplementary_figures() -> None:
     manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
     blocks = re.findall(
         r"^:::\{(?:figure|iframe)\} [^\n]+\n.*?^:::\s*$",
@@ -605,15 +605,15 @@ def test_static_figure_reorganization_keeps_ten_main_and_six_supplementary_figur
     assert labels == [
         "fig-graphical-abstract", "fig-recording-session-inventory", "fig-aligned-neural-signals",
         "fig-mesoscope-unit-extraction", "fig-unit-extraction-plan", "fig-ecephys-qc-dashboard",
-        "fig-basic-stimuli-plan", "fig-supp-wavemap", "fig-standard-oddball-responses",
-        "fig-behavior-tracking",
+        "fig-mesoscope-registration", "fig-basic-stimuli-plan", "fig-mesoscope-rf-stability",
+        "fig-supp-wavemap", "fig-standard-oddball-responses", "fig-behavior-tracking",
     ]
     for number in range(1, 7):
         assert manuscript.count(f"**Supplementary Figure {number}.**") == 1
     assert len(re.findall(r"\*\*Supplementary Figure \d+\.\*\*", manuscript)) == 6
     assert ":label: fig-supp-eye-tracking" not in manuscript
     assert ":label: fig-supp-pupil-event-responses" not in manuscript
-    assert main[7].index("**A,** Enlarged visual-cortex") < main[7].index("**B,** Saved regional")
+    assert main[9].index("**A,** Enlarged visual-cortex") < main[9].index("**B,** Saved regional")
     assert ":label: fig-supp-sensorimotor-running" not in manuscript
     assert ":::{iframe} ./interactive/unit-yield.html" not in manuscript
     assert "[Figure 6D](#fig-ecephys-qc-dashboard)" in manuscript
@@ -897,7 +897,7 @@ def test_supplementary_and_power_figures_are_current() -> None:
     assert "single recorded-brain view" in prose
     assert "rostral-left oblique orientation" in prose
     assert "**E,** A dorsal projection" not in prose
-    assert "[Figure 8](#fig-supp-wavemap)" in manuscript
+    assert "[Figure 10](#fig-supp-wavemap)" in manuscript
     assert "./interactive/optotagging-heatmaps.html" in manuscript
     assert "(fig-supp-optotagging-heatmaps)=" in manuscript
     assert ":label: fig-supp-optotagging-anatomy\n:enumerated: false" in manuscript
@@ -1448,10 +1448,10 @@ def test_figure_captions_and_interactive_placement() -> None:
     assert "cross-cohort class differences must not be interpreted" in prose
     assert "The stimulus design enables receptive field (RF) mapping" in manuscript
     assert all(
-        f"[Fig. 7{panels}](#fig-basic-stimuli-plan)" in manuscript
+        f"[Fig. 8{panels}](#fig-basic-stimuli-plan)" in manuscript
         for panels in ("A,B", "B", "C")
     )
-    assert "[Figure 7](#fig-basic-stimuli-plan) outlines a comparison" not in manuscript
+    assert "[Figure 8](#fig-basic-stimuli-plan) outlines a comparison" not in manuscript
     assert "fig-standard-oddball-plan" not in manuscript
     assert "./interactive/behavior-viewer.html" in manuscript
     assert ":placeholder: ./images/figures/generated/synchronized-behavior.svg" in manuscript
@@ -1476,7 +1476,7 @@ def test_figure_captions_and_interactive_placement() -> None:
     assert "Event-centered excerpts from real Neuropixels" not in manuscript
     assert "figure-06-behavior-tracking-plan.png" not in manuscript
     assert "continuous raw behavioral videos" in prose
-    assert "[Figure 10](#fig-behavior-tracking)" in manuscript
+    assert "[Figure 12](#fig-behavior-tracking)" in manuscript
     assert "[](#fig-behavior-tracking)" not in manuscript
     assert (
         manuscript.index("(fig-supp-optotagging-heatmaps)=")
@@ -1492,10 +1492,12 @@ def test_figure_captions_and_interactive_placement() -> None:
         (4, "fig-mesoscope-unit-extraction"),
         (5, "fig-unit-extraction-plan"),
         (6, "fig-ecephys-qc-dashboard"),
-        (7, "fig-basic-stimuli-plan"),
-        (8, "fig-supp-wavemap"),
-        (9, "fig-standard-oddball-responses"),
-        (10, "fig-behavior-tracking"),
+        (7, "fig-mesoscope-registration"),
+        (8, "fig-basic-stimuli-plan"),
+        (9, "fig-mesoscope-rf-stability"),
+        (10, "fig-supp-wavemap"),
+        (11, "fig-standard-oddball-responses"),
+        (12, "fig-behavior-tracking"),
     ):
         assert re.search(
             rf"\[(?:Figure|Fig\.) {number}[A-Z,–-]*\]\(#{re.escape(label)}\)", manuscript,
@@ -1529,8 +1531,10 @@ def test_main_figure_links_match_directive_order() -> None:
             labels.append(label.group(1))
     assert len(labels) == len(set(labels))
     numbers = {label: index for index, label in enumerate(labels, start=1)}
-    assert len(numbers) == 10
+    assert len(numbers) == 12
     assert numbers["fig-ecephys-qc-dashboard"] == 6
+    assert numbers["fig-mesoscope-registration"] == 7
+    assert numbers["fig-mesoscope-rf-stability"] == 9
     numbers["fig-interactive-experimental-design"] = numbers["fig-graphical-abstract"]
     numbers["fig-supp-optotagging-heatmaps"] = numbers["fig-supp-wavemap"]
     for number, label in re.findall(
