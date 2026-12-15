@@ -1094,7 +1094,7 @@ and a black line for all 2,521 sources with a measurable noise floor (median 4.4
 interquartile range 3.98-5.07 SD). The dashed line marks 2.5 SD, the median
 amplitude of detections on noise-only surrogates: for each glutamate-only source,
 detection windows were removed, the Fourier phases of the remaining trace were
-randomized, and the unchanged detector was run.
+randomized, and the same detector was run.
 **F,** Sources by imaging path, DMD1 (1,246 sources) and DMD2 (1,275 sources). Dots
 are sources, colored as in C and D; black bars mark the median and interquartile
 range. The proximal and apical labels follow the NWB imaging-plane metadata, which
@@ -1108,12 +1108,8 @@ are glutamate-only; the other eight also image calcium and contain only
 non-negative, denoised ΔF/F, so their noise SD is a denoiser residual. Their higher
 amplitudes (median 5.27 against 4.15 SD) therefore reflect processing, not
 preparation quality, and the noise-only reference uses the glutamate-only sessions
-only. The archive tables were recomputed with a nominal 5 ms sample interval. Source
-data are from [DANDI:001424](https://dandiarchive.org/dandiset/001424/draft/files),
-with the analysis originally contributed in
-[community PR #171](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/pull/171).
-The committed archive tables, noise-only reference and example snapshot regenerate
-every panel without network access.
+only. Source data are from
+[DANDI:001424](https://dandiarchive.org/dandiset/001424/draft/files).
 :::
 
 ### Neuropixels recordings
@@ -1213,7 +1209,7 @@ Three further quality questions remain in preparation: motion correction across 
 
 ### SLAP imaging
 
-The event-based glutamate QC analysis in [Figure 5](#fig-unit-extraction-plan) characterizes 2,540 extracted sources across 20 sessions from 8 mice. It separates event detection from amplitude measurement and summarizes each source by one continuous value, its median event amplitude in raw-noise SD. Across the 2,521 sources with a measurable noise floor, the median is 4.43 SD (interquartile range 3.98-5.07 SD), above the 2.5 SD median of detections on noise-only surrogates. Session medians range from 3.74 to 5.48 SD, and the two imaging paths are similar (DMD1, 4.41 SD; DMD2, 4.44 SD). One example raw trace and its individual footprint link detected events to a measured amplitude and a raw-noise reference band. The released tables also retain the within-session and archive-wide quality labels of the original analysis; the figure does not use them. Amplitudes describe the recorded traces, not cell identities, and are not a common preparation-quality scale across the two processing cohorts.
+The event-based glutamate QC analysis in [Figure 5](#fig-unit-extraction-plan) characterizes 2,540 extracted sources across 20 sessions from 8 mice. It separates event detection from amplitude measurement and summarizes each source by one continuous value, its median event amplitude in raw-noise SD. Across the 2,521 sources with a measurable noise floor, the median is 4.43 SD (interquartile range 3.98-5.07 SD), above the 2.5 SD median of detections on noise-only surrogates. Session medians range from 3.74 to 5.48 SD, and the two imaging paths are similar (DMD1, 4.41 SD; DMD2, 4.44 SD). One example raw trace and its individual footprint link detected events to a measured amplitude and a raw-noise reference band. Amplitudes describe the recorded traces, not cell identities, and are not a common preparation-quality scale across the two processing cohorts.
 
 Bleaching and remaining cross-session stability analyses are still in progress.
 
