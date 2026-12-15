@@ -7,6 +7,7 @@ source:
   contribution_form: "https://data.allenneuraldynamics.org/contributions/add?project=p3_data_release"
   commit: "ad46ab5beb3c4bc3af307946cfd93ed4"
   timestamp: "2026-12-15T23:45:24.957748+00:00"
+  reviewed: true
 portal:
   sections:
     - "Background"
@@ -1080,8 +1081,8 @@ project:
       is_admin: false
       from_asset: false
     -
-      id: "ruediger-s"
-      name: "Ruediger S"
+      id: "sarah-ruediger"
+      name: "Sarah Ruediger"
       avatar_url: "https://profiles.ucl.ac.uk/94356-sarah-ruediger-lee/thumbnail"
       orcid: "0000-0001-6684-4693"
       email: "s.ruediger@ucl.ac.uk"
