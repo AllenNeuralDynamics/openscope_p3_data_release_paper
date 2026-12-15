@@ -1442,6 +1442,7 @@ project:
     -
       id: "olivia-oritse-seundede-unokesan"
       name: "Olivia Oritse-SeunDede Unokesan"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82fd_Olivia_Unokesan_WB.jpg"
       orcid: "0009-0000-6229-9552"
       email: "oliviau36@gmail.com"
       affiliations:
@@ -1518,6 +1519,7 @@ project:
     -
       id: "lucas-rudelt"
       name: "Lucas Rudelt"
+      avatar_url: "https://www.ds.mpg.de/employee_images/54384-1747907050?t=ZXlKM2FXUjBhQ0k2TWpFekxDSm9aV2xuYUhRaU9qSTNOQ3dpWm1sMElqb2lZM0p2Y0NJc0ltWnBiR1ZmWlhoMFpXNXphVzl1SWpvaWFuQm5JaXdpYUdsbmFGOWtjR2tpT21aaGJITmxmUT09LS1jYjU3MWU3ZDZiMGMxYTZhZWYxYTRlMGRlMDNhYWJmY2NkMzNiMzkx"
       orcid: "0000-0002-5774-3759"
       email: "lucas.rudelt@ds.mpg.de"
       affiliations:
@@ -1612,6 +1614,7 @@ project:
     -
       id: "viola-priesemann"
       name: "Viola Priesemann"
+      avatar_url: "https://priesemann-group.github.io/assets/images/viola-priesemann-light.jpg"
       orcid: "0000-0001-8905-5873"
       affiliations:
         - "Max-Planck-Institute for Dynamics and Self-Organization"

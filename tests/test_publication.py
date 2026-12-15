@@ -389,6 +389,8 @@ def test_authorship_snapshot_is_portal_backed() -> None:
             "faculty-directory.dartmouth.edu",
             "ido4848.github.io",
             "profiles.ucl.ac.uk",
+            "www.ds.mpg.de",
+            "priesemann-group.github.io",
         }
         assert record["width"] >= 128
         assert record["height"] >= 128
