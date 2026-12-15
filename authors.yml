@@ -3,10 +3,10 @@
 version: 1
 source:
   project: "p3_data_release"
-  endpoint: "https://data.allenneuraldynamics.org/metadata-viz/contributions/project?project=p3_data_release&commit=eb669a82b8234e54b63b308f967b7196&format=json"
+  endpoint: "https://data.allenneuraldynamics.org/metadata-viz/contributions/project?project=p3_data_release&commit=ad46ab5beb3c4bc3af307946cfd93ed4&format=json"
   contribution_form: "https://data.allenneuraldynamics.org/contributions/add?project=p3_data_release"
-  commit: "eb669a82b8234e54b63b308f967b7196"
-  timestamp: "2026-12-14T15:56:42.539760+00:00"
+  commit: "ad46ab5beb3c4bc3af307946cfd93ed4"
+  timestamp: "2026-12-15T23:45:24.957748+00:00"
 portal:
   sections:
     - "Background"
@@ -1575,8 +1575,8 @@ project:
       is_admin: false
       from_asset: false
     -
-      id: "junlong"
-      name: "Junlong"
+      id: "junlong-shen"
+      name: "Junlong Shen"
       orcid: "0009-0009-2639-7601"
       email: "jlshen0252gmail.com"
       affiliations:
