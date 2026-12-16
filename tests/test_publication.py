@@ -382,9 +382,9 @@ def test_authorship_snapshot_is_portal_backed() -> None:
         assert urllib.parse.urlparse(record["avatar_url"]).netloc in {
             "cdn.prod.website-files.com",
             "static1.squarespace.com",
-            "faculty.eng.ufl.edu",
+            "ece.ufl.edu",
             "cdn.vanderbilt.edu",
-            "lh7-us.googleusercontent.com",
+            "research.gatech.edu",
             "robertodf.github.io",
             "faculty-directory.dartmouth.edu",
             "ido4848.github.io",
