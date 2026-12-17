@@ -435,7 +435,7 @@ A subset of mice that underwent mesoscope two-photon calcium imaging were subseq
 
 #### Perfusion
 
-Following the in-vivo two-photon calcium imaging experiments, 8 *Snap25-IRES2-Cre; Oi4* mice (three from the sensorimotor cohort, five from the sequence cohort) were transcardially perfused with 4% paraformaldehyde in DPBS while maintaining an RNase-free environment. Whole brains were then collected following perfusion. Full details of these procedures are available at [dx.doi.org/10.17504/protocols.io.8epv51bejl1b/v9](https://dx.doi.org/10.17504/protocols.io.8epv51bejl1b/v9).
+Following the in-vivo two-photon calcium imaging experiments, 8 *Snap25-IRES2-Cre; Oi4* mice (three from the sensorimotor cohort, five from the sequence cohort) were transcardially perfused with 4% paraformaldehyde in DPBS while maintaining an RNase-free environment. Whole brains were then collected following perfusion. Full details of these procedures are available on protocols.io [@allen2026perfusion].
 
 #### Tissue sectioning, microdissection, and preparation
 
@@ -443,7 +443,7 @@ Following perfusion and fixation, brains were hemi-sectioned, embedded in 4% aga
 
 #### Multi-round spatial transcriptomics
 
-Microdissected FOV tissue was processed for multi-round spatial transcriptomics, with three rounds per sample. RNA was anchored overnight with MelphaX, and the tissue was then embedded in a TREx hydrogel and cleared overnight. Each round consisted of overnight probe hybridization at 6 nM followed by overnight amplification with the corresponding fluorophore-labeled hybridization chain reaction (HCR) hairpins. Each round of HCR included *Rn28s* imaged in the 405 nm channel (used for round-to-round registration and ROI segmentation), and the first round included counterstaining with SYTO 59 (1:750,000 in 1× PBS) to facilitate ROI segmentation. Gene targets for all three rounds are listed in the table below. Full details of these procedures are available at [dx.doi.org/10.17504/protocols.io.m7vznmry5vx1/v1](https://dx.doi.org/10.17504/protocols.io.m7vznmry5vx1/v1).
+Microdissected FOV tissue was processed for multi-round spatial transcriptomics, with three rounds per sample. RNA was anchored overnight with MelphaX, and the tissue was then embedded in a TREx hydrogel and cleared overnight. Each round consisted of overnight probe hybridization at 6 nM followed by overnight amplification with the corresponding fluorophore-labeled hybridization chain reaction (HCR) hairpins. Each round of HCR included *Rn28s* imaged in the 405 nm channel (used for round-to-round registration and ROI segmentation), and the first round included counterstaining with SYTO 59 (1:750,000 in 1× PBS) to facilitate ROI segmentation. Gene targets for all three rounds are listed in the table below. Full details of these procedures are available on protocols.io [@campos2026mfish].
 
 | Round | Alexa 405 (405 nm) | Alexa 488 (488 nm) | Alexa 546 (561 nm) | (594 nm) | Alexa 647 (638 nm) |
 | --- | --- | --- | --- | --- | --- |
