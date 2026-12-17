@@ -186,6 +186,15 @@ and [mesoscope](https://dandiarchive.org/dandiset/001768/draft/files) Dandisets.
 The example CSVs define the protocol and schema; they are not a replay of a
 particular recorded session.
 
+The `Duration` and `Delay` values in these tables, and the durations in
+[Stimuli parameters](#stimuli-parameters), are requested (nominal) values; a
+row's `Delay` is the grey interval before its stimulus. On the Neuropixels and
+mesoscope rigs (measured refresh 59.95 Hz), presentations lasted whole numbers
+of frames: most 343 ms gratings were shown for 22 frames (367 ms) and the 250 ms
+elements for 16 frames (267 ms). The synchronized `start_time` and `stop_time`
+values in their NWB tables give this displayed timing. In the SLAP2 NWB tables,
+`stop_time` is `start_time` plus the nominal `Duration`.
+
 In the sensorimotor mismatch context, the phase of the drifting grating was coupled to the angular position of the running disc via a rotary encoder. The wheel-to-visual coupling was computed as: phase (radians) = 2π × R × θ / tan(1/f × π/180), where R is the wheel radius-to-screen ratio (0.36), θ is the wheel angle in degrees, and f is the spatial frequency (0.04 cpd). This coupling was calibrated so that the resulting visual flow approximated the optic flow a freely moving mouse would experience during forward locomotion.
 
 (stimuli-parameters)=
