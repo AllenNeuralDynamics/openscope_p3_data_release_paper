@@ -186,6 +186,15 @@ and [mesoscope](https://dandiarchive.org/dandiset/001768/draft/files) Dandisets.
 The example CSVs define the protocol and schema; they are not a replay of a
 particular recorded session.
 
+The `Duration` and `Delay` values in these tables, and the durations in
+[Stimuli parameters](#stimuli-parameters), are requested (nominal) values; a
+row's `Delay` is the grey interval before its stimulus. On the Neuropixels and
+mesoscope rigs (measured refresh 59.95 Hz), presentations lasted whole numbers
+of frames: most 343 ms gratings were shown for 22 frames (367 ms) and the 250 ms
+elements for 16 frames (267 ms). The synchronized `start_time` and `stop_time`
+values in their NWB tables give this displayed timing. In the SLAP2 NWB tables,
+`stop_time` is `start_time` plus the nominal `Duration`.
+
 In the sensorimotor mismatch context, the phase of the drifting grating was coupled to the angular position of the running disc via a rotary encoder. The wheel-to-visual coupling was computed as: phase (radians) = 2π × R × θ / tan(1/f × π/180), where R is the wheel radius-to-screen ratio (0.36), θ is the wheel angle in degrees, and f is the spatial frequency (0.04 cpd). This coupling was calibrated so that the resulting visual flow approximated the optic flow a freely moving mouse would experience during forward locomotion.
 
 (stimuli-parameters)=
@@ -297,9 +306,12 @@ Possible QC failure can come from these cases: white foam buildup on the edge of
 #### Neuropixels unit quality control
 
 The unit-quality analyses in [Figure 6](#fig-ecephys-qc-dashboard) used a committed
-pool of 192,273 sorted units from 59 CCF-aligned sessions across
-16 mice ([DANDI:001637](https://dandiarchive.org/dandiset/001637/draft)). Unit anatomy was
-assigned via the extremum electrode channel. Population panels B, C, F, and G
+pool of 192,273 sorted units from 59 sessions across
+16 mice ([DANDI:001637](https://dandiarchive.org/dandiset/001637/draft)). The excluded
+60th session, mouse 832691 on 2026-03-25, failed session-inventory QC because of
+mouse stress, whereas session `830851_2026-03-17` (also tagged for mouse stress in
+the inventory) was retained in the 59-session cohort. Unit anatomy was
+assigned via the extremum electrode channel. Population panels B, C, D, F, and G
 retained 23,045 units with ISI violations ratio < 0.01 (1.5 ms refractory
 threshold), presence ratio > 0.90, amplitude cutoff < 0.10, and peak-channel
 waveform SNR ≥ 3.0, together with non-negative depth from cortical entry and
@@ -309,9 +321,11 @@ of SNR, ISI violations ratio, and peak-to-peak unit-location drift.
 Zero-violation ratios are displayed at $10^{-6}$ on logarithmic axes; the drift
 display is limited to the 99th percentile without discarding retained values.
 These comparisons concern repeated acute insertions, not tracking the same
-neurons across days. Recording-day yield in panel D used broader gates:
-ISI violations ratio < 0.5, presence ratio > 0.8, and amplitude cutoff < 0.1,
-without an SNR threshold.
+neurons across days. Recording-day yield in panel D divides each session's
+retained units by the recorded probe count and normalizes to each mouse's
+day-1 baseline.
+
+Here, the ISI violations ratio is SpikeInterface's contamination estimate (Hill et al. formulation)—normalizing the observed rate of inter-spike intervals shorter than 1.5 ms by the rate expected from independent Poisson spikes at each unit's overall firing rate—rather than reporting the raw percentage of refractory-violating spikes. Presence ratio measures the fraction of 60 s recording bins containing spikes, amplitude cutoff estimates the fraction of spikes missed below the detection threshold from the spike-amplitude distribution, and waveform SNR and peak-to-peak unit-location drift are illustrated directly in panels A and E. For the depth profile in panel G, depth from cortical entry is measured downward from the shallowest CCFv3-annotated (non-`void`) electrode (0 µm), averaged per mouse in 50 µm bins, and plotted with the color scale capped at the 99th percentile across populated bins.
 
 #### Optotagging protocol
 
@@ -460,6 +474,10 @@ For more details, please refer to [@buccino2026pipelines]
 After brains are processed in the imaging pipeline, neuroglancer ([https://neuroglancer-demo.appspot.com](https://neuroglancer-demo.appspot.com/)) is used to reconstruct probe tracks in the brain. Points are placed along the length of the probe track and are closely inspected to ensure annotation of the probe tip and each track is assigned to a particular day of recording.
 
 Electrophysiology features recorded from neural probes are aligned with anatomical landmarks based on the Allen Mouse Brain Common Coordinate Framework (CCFv3) [@wang2020ccf]. For this, we use the IBL ephys alignment GUI ([https://github.com/AllenNeuralDynamics/ibl-ephys-alignment-gui](https://github.com/AllenNeuralDynamics/ibl-ephys-alignment-gui)). Based on firing rate, LFP power, as well as spike and LFP cross correlograms, we place reference lines delineating borders of areas. Through this procedure, we consistently align the top of the cortex (Layers 2/3, where we expect spiking activity) using cross correlograms. Other alignment locations such as white matter tracks, thalamus, and subcortical regions are only made when there are clear electrophysiological landmarks (i.e. a stark increase in firing rate for thalamus, a stark decrease in activity in white matter, etc). If features such as these are not present, the GUI’s probe track interpolation is accepted. Notably, this interpolation is accepted for cortical layer assignments between Layers 2/3 and the bottom of cortex. We also ensure that the channel assignments on the probe track are within 10% of the expected scaling factor.
+
+#### Neuropixels interactive quality viewer
+
+In addition to the static panels in [Figure 6](#fig-ecephys-qc-dashboard), the companion interactive viewer allows users to adjust QC metric thresholds and filter the full 192,273-unit pool across cohorts, contexts, mice, probes (A–F), and Allen CCFv3 anatomical hierarchies. Dedicated tabs provide interactive exploration of unit yield, metric distributions, depth and cortical-layer profiles (with optional alignment to either cortical entry or the estimated L1–L2/3 boundary), within-session firing-rate stability, pairwise metric relationships, and—across the 14 standard-oddball sessions—stimulus-aligned LFP/CSD depth profiles and spontaneous LFP frequency spectra.
 
 (neuropixels-response-summaries)=
 ### Neuropixels mismatch-response summaries
@@ -991,7 +1009,7 @@ measuring action potentials.
 
 For SLAP2 glutamate imaging, SILo localizes spatially sparse glutamate-release sources along dendrites, refines their spatial profiles, and extracts their fluorescence time courses. Multiple extracted sources can belong to the same neuron, so source counts are not neuron counts. [Figure 3](#fig-aligned-neural-signals) compares the spatial filters and matched activity traces from representative sessions. The preprocessing, segmentation, source-extraction, and curation procedures are described under [Data processing](#data-processing) in Methods.
 
-[Figure 4](#fig-mesoscope-unit-extraction) reports mesoscope event-amplitude signal quality; [Figure 5](#fig-unit-extraction-plan) presents the separate SLAP2 glutamate analysis. Their source counts and quality classes retain their modality-specific definitions.
+[Figure 4](#fig-mesoscope-unit-extraction) reports mesoscope event-amplitude signal quality; [Figure 5](#fig-unit-extraction-plan) presents the separate SLAP2 glutamate analysis. Their source counts and quality measures retain their modality-specific definitions: three event-amplitude classes for mesoscope ROIs, and median event amplitude for SLAP2 glutamate sources.
 
 :::{iframe} ./interactive/mesoscope-plane-snr.html
 :label: fig-mesoscope-unit-extraction
@@ -1069,74 +1087,53 @@ signal-to-noise definitions and 60 s trace excerpts. It does not contain the
 complete 81-session cohort.
 :::
 
-:::{figure} ./images/figures/generated/figure-07-unit-extraction-plan.svg
+:::{figure} ./images/figures/generated/figure-05-unit-extraction-plan.svg
 :label: fig-unit-extraction-plan
-:alt: One SLAP2 raw trace with detected events, an amplitude arrow, a noise-reference band and an individual footprint; three class histograms above one DMD2 dendritic map beside a grid-free full-archive scatter; shared-axis class compositions.
+:alt: One SLAP2 raw glutamate trace with detected events, an amplitude arrow and a noise-reference band, beside its source footprint; two dendritic maps with sources colored by median event amplitude; a cumulative distribution of median event amplitude with one gray line per session and a black line for all sources; source distributions for the two imaging paths and for each session.
 :width: 100%
 
-**SLAP2 glutamate signal-quality analysis.** Panels progress left to right and
-top to bottom. **A,** DMD1 source 9 from
+**SLAP2 glutamate signal quality.** **A,** DMD1 source 9 from
 `sub-794237_ses-20250508T145040`: its raw ΔF/F trace over the 900-920 s interval,
-with its individual footprint on the native mean image at right (**B**). Orange triangles
-mark detections from an exponential matched filter with a 20 ms decay
-constant and a 3 SD detection level; orange text identifies one detection directly.
-Sampling is approximately 200 Hz. The gray band is the full-recording raw median
-plus/minus three raw-noise SD: a noise reference, **not** the detection threshold,
-which applies to the filtered trace and its own noise scale.
-The single black arrow spans the largest measurable event amplitude in the
-displayed window, from its preceding local baseline to its raw peak. The baseline
-is the median 20-60 ms before detection; the peak search spans 40 ms after
-the detection. The plotted arrow is in ΔF/F; event-amplitude statistics divide
-that difference by raw-trace noise SD.
-**C–E,** Histograms show full-recording event amplitudes for DMD2 sources
-1 (High SNR; C), 21 (Intermediate; D), and 26 (Low SNR; E), selected near their
-example-session class medians. Gray bands and percentages highlight only
-amplitudes below 2 and at least 4 raw-noise SD, matching the scatter axes.
-Both percentages use all finite event amplitudes without renormalizing;
-the unshaded middle-range events remain in the complete histograms.
-Displayed histogram tails are clipped to the plotted range.
-**F,** The apical DMD2 map shows transparent filled ROIs
-on its native example-session mean image. It contains 59 sources:
-33 Low SNR (gold), 24 Intermediate (blue), and 2 High SNR (green).
-White rings and source IDs identify the three histogram
-examples. This map is from this session only, not a spatial pool across
-recordings. Both DMDs remain in the archive scatter and class-composition summaries.
-**G,** The scatter at right shows all 2,521 classified sources across
-20 sessions and 8 mice in the below-2 versus at-least-4-SD event-fraction plane;
-Matching white rings with dark edging and source IDs identify the same three
-histogram examples as in the map. Classes retain the original
-archive-wide k-means fit to the three event-amplitude fractions, ordered by
-their at-least-4-SD fraction, without refitting. These are full-recording
-statistics, not classifications of the short displayed excerpts.
-**H,** Three-class proportions on one shared vertical 0-100% stacked-bar axis.
-The first four bars pool classified sources within each DMD/cohort combination;
-the remaining 20 bars show individual sessions, grouped by cohort and mouse
-and ordered by acquisition date. Dates label individual bars; brackets underneath
-group their dates by mouse, with mouse IDs on a separate labeled row.
-The four compartment/cohort denominators are
-882 and 862 sources (Glu only, DMD1 and DMD2), and 364 and 413 sources
-(Glu + Ca, DMD1 and DMD2). Tick labels give DMDs or session dates;
-mouse identifiers appear above session groups. Each stack
-sums to 100%. The compartment pools and session bars reuse the same sources
-and are not independent samples. Stimulus-context event-rate plots are omitted.
-The archive contains 2,540 sources: 665 Low SNR, 1,026 Intermediate, 830 High SNR,
-and 19 sources excluded for undefined noise or event-amplitude features.
-Percentage denominators exclude those 19 sources. Sources are not neuron counts.
-Glu only denotes the 12 glutamate-only sessions; Glu + Ca denotes the 8
-glutamate-plus-calcium sessions. The latter contain non-negative, denoised ΔF/F
-and therefore a different noise scale: cross-cohort class differences
-must not be interpreted as differences in preparation quality. Source data are from
-[DANDI:001424](https://dandiarchive.org/dandiset/001424/draft/files), with the
-analysis and original results contributed in
-[community PR #171](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/pull/171).
-The committed archive tables and four-trace example snapshot regenerate every
-panel without network access.
+with its individual footprint on the native mean image at right (**B**). Orange
+triangles mark detections from an exponential matched filter with a 20 ms decay
+constant and a 3 SD detection level, applied to a nominal 200 Hz sample series.
+The gray band is the full-recording raw median plus/minus three raw-noise SD: a
+noise reference, **not** the detection threshold, which applies to the filtered
+trace and its own noise scale. The single black arrow spans the largest measurable
+event amplitude in the displayed window, from its preceding local baseline (the
+median 20-60 ms before detection) to its raw peak (the maximum within 40 ms after
+the detection). Event amplitudes divide that difference by the raw-trace noise SD.
+**C, D,** The DMD1 (proximal dendrites) and DMD2 (apical dendrites) maps of the same
+session, with each source filled by its median event amplitude on the shared color
+scale (2nd-98th percentile of all sources; arrowheads mark values beyond it). The
+white ring marks the source in A. The maps show this session only.
+**E,** Cumulative distribution of median event amplitude: one gray line per session
+and a black line for all 2,521 sources with a measurable noise floor (median 4.43 SD;
+interquartile range 3.98-5.07 SD). The dashed line marks 2.5 SD, the median
+amplitude of detections on noise-only surrogates: for each glutamate-only source,
+detection windows were removed, the Fourier phases of the remaining trace were
+randomized, and the same detector was run.
+**F,** Sources by imaging path, DMD1 (1,246 sources) and DMD2 (1,275 sources). Dots
+are sources, colored as in C and D; black bars mark the median and interquartile
+range. The proximal and apical labels follow the NWB imaging-plane metadata, which
+records them for mouse 794237. **G,** The same per session, ordered by cohort,
+mouse and acquisition date, with brackets grouping sessions by mouse. In F and G the
+axis ends at 8 SD; 30 sources with larger values (maximum 391 SD) are drawn at the
+top edge. The pools in F and the sessions in G reuse the same sources.
+The archive contains 2,540 sources from 20 sessions and 8 mice; 19 sources with an
+undefined noise floor are excluded. Sources are not neuron counts. Twelve sessions
+are glutamate-only; the other eight also image calcium and contain only
+non-negative, denoised ΔF/F, so their noise SD is a denoiser residual. Their higher
+amplitudes (median 5.27 against 4.15 SD) therefore reflect processing, not
+preparation quality, and the noise-only reference uses the glutamate-only sessions
+only. Source data are from
+[DANDI:001424](https://dandiarchive.org/dandiset/001424/draft/files).
 :::
 
 ### Neuropixels recordings
 
 (fig-supp-neuropixels-unit-yield)=
-To support repeated targeting while avoiding blood vessels, each probe's entry point was shifted slightly from its position on the previous day. Across 60 unit-bearing sessions from 16 mice, mean QC-passing unit yield per recorded probe declined from 100% of the day-1 baseline to 80.9% on day 4 ([Figure 6D](#fig-ecephys-qc-dashboard)). Unit-quality metrics and unit-location drift summaries are shown alongside this yield summary in [Figure 6](#fig-ecephys-qc-dashboard).
+To support repeated targeting while avoiding blood vessels, each probe's entry point was shifted slightly from its position on the previous day. Across 59 sessions from 16 mice, mean QC-passing unit yield per recorded probe declined from 100% of the day-1 baseline to 71.2% on day 4 ([Figure 6D](#fig-ecephys-qc-dashboard)). Unit-quality metrics and unit-location drift summaries are shown alongside this yield summary in [Figure 6](#fig-ecephys-qc-dashboard).
 
 :::{iframe} ./interactive/openscope_qc_dashboard.html
 :label: fig-ecephys-qc-dashboard
@@ -1184,22 +1181,22 @@ identify the source units, electrodes, raw AP chunks, sample intervals, sorting
 run, analyzer version, and measurement parameters.
 The electrode is the channel with the largest negative trough in the unit's
 recorded mean waveform, matched to the raw AP store by channel name.
-Population analyses (B, C, F, G) include 192,273 units from 59 CCF-aligned sessions
-across 16 mice. Displayed distributions retain units passing ISI-violations
+Population analyses (B, C, D, F, G) include 192,273 units from 59 sessions
+across 16 mice; the excluded 60th session (mouse 832691 on 2026-03-25) failed
+inventory QC because of mouse stress, while session `830851_2026-03-17` is retained.
+Displayed distributions retain units passing ISI-violations
 ratio <0.01, presence ratio >0.90, amplitude cutoff <0.10, SNR >=3.0, and
 localized cortical depth, excluding unlabeled ('void') channels.
 **B,** Empirical cumulative distribution functions (ECDFs) of unit SNR,
 comparing initial (first session, blue) and final (last session, orange)
 recordings. Bold lines denote pooled populations; faint lines show individual
 mice. **C,** ECDF of refractory-period ISI-violation ratios.
-**D,** Recording-day unit yield across 60 unit-bearing sessions from 16 mice.
+**D,** Recording-day unit yield across the same 59 sessions from 16 mice,
+using the same QC gates as B, C, F, and G.
 Light-gray lines connect each mouse's sessions, the bold black line shows the daily mean,
-and *n* is the number of sessions on each day. Units in this panel pass
-ISI-violations ratio <0.5, presence ratio >0.8, and amplitude cutoff <0.1;
-these broader gates differ from B, C, F and G. QC-passing units are divided by the
+and *n* is the number of sessions on each day. Retained QC-passing units are divided by the
 recorded probe count and normalized to each mouse's day-1 value. Mean yield
-declines from 100% on day 1 to 80.9% on day 4. The yield snapshot is from the
-public draft of Dandiset 001637 retrieved July 30, 2026.
+declines from 100% on day 1 to 71.2% on day 4.
 **E,** Measured unit-location drift for unit 201, reconstructing its saved
 `drift_ptp` (31.09 µm): median vertical spike location in each complete 60 s
 bin with at least 100 spikes, plotted relative to the unit's full-session
@@ -1243,7 +1240,7 @@ Because each mouse was imaged repeatedly in the same fields of view, ROIs can be
 
 ### SLAP imaging
 
-The event-based glutamate QC analysis in [Figure 5](#fig-unit-extraction-plan) characterizes 2,540 extracted sources across 20 sessions from 8 mice. It separates event detection from amplitude measurement and retains both within-session and archive-wide quality labels in the released tables. The figure preserves the original three archive-wide classes without refitting: 665 Low SNR, 1,026 Intermediate, and 830 High SNR sources; 19 sources are excluded. One example raw trace and its individual footprint link detected events to a measured amplitude and a raw-noise reference band. Three event-amplitude histograms and both example-session dendritic maps illustrate the classes, and the archive-wide feature space shows their full-recording event fractions. A shared percentage axis compares class composition across compartment/cohort pools and individual sessions. These signal-quality classes describe the recorded traces, not cell identities or a common preparation-quality scale across the two processing cohorts.
+The event-based glutamate QC analysis in [Figure 5](#fig-unit-extraction-plan) characterizes 2,540 extracted sources across 20 sessions from 8 mice. It separates event detection from amplitude measurement and summarizes each source by one continuous value, its median event amplitude in raw-noise SD. Across the 2,521 sources with a measurable noise floor, the median is 4.43 SD (interquartile range 3.98-5.07 SD), above the 2.5 SD median of detections on noise-only surrogates. Session medians range from 3.74 to 5.48 SD, and the two imaging paths are similar (DMD1, 4.41 SD; DMD2, 4.44 SD). One example raw trace and its individual footprint link detected events to a measured amplitude and a raw-noise reference band. Amplitudes describe the recorded traces, not cell identities, and are not a common preparation-quality scale across the two processing cohorts.
 
 Bleaching and remaining cross-session stability analyses are still in progress.
 
@@ -1425,6 +1422,13 @@ with pinned assets from Dandisets
 These exploratory illustrations do not establish predictive computation
 or cross-modality differences.
 :::
+
+The released local field potentials (LFP) offer a complementary population-level
+view of the same events. [Supplementary Figure 7](#fig-supp-lfp-spectral-mi)
+shows, across the Neuropixels mice, how LFP power changes with each standard-oddball
+mismatch event, by area and frequency, relative to both the standard and the same
+stimulus in the matched control block, and where these changes are reliable on
+single trials.
 
 ## Behavioral data analysis across modalities
 
@@ -1770,6 +1774,92 @@ Data come from the public draft of
 pinned asset IDs and checksums retained in provenance. Context-specific response
 definitions, exclusions, and multiple-comparison qualifications are given in the
 accompanying text.
+:::
+
+# Supplementary Figure 7: LFP power changes evoked by mismatch events
+
+[Supplementary Figure 7](#fig-supp-lfp-spectral-mi) asks how the LFP power spectrum
+changes when a standard-oddball mismatch event occurs, in which areas and at which
+frequencies, and whether the change is consistent enough to distinguish single
+trials. It uses the LFP series (`/processing/ecephys/LFP`) of the 15 standard-oddball
+Neuropixels sessions in the public draft of Dandiset 001637, one per mouse.
+
+For each mouse, up to 10 LFP channels were sampled at random from each main area,
+assigned from the CCF location of each channel's electrode. Each trial contributed a
+1 s chunk centred on the stimulus, multiplied by a Gaussian taper whose full width at
+half maximum equals the median standard duration of the session (about 0.34 s), so
+that neighbouring presentations do not leak in. Power was averaged into 50
+log-spaced bins from 4 to 100 Hz and over each area's channels. Each event type
+contributed 35 trials, and up to 400 standards were used, excluding the two
+presentations after any deviant. Matched-control trials are the presentations of
+the same stimulus in Control block 1 (`BlockType` `standard_control`), where the
+same gratings, halts and omissions appear in random order with the same timing:
+the same trial type and, for gratings, the same orientation and drift direction,
+up to 70 per stimulus, pooled from the two repetitions of the block before and
+after the mismatch block.
+
+For each mouse, area and frequency, the power difference (dB) between the event
+and its reference was averaged over 20 redraws with equal numbers of trials in the
+two classes, and then across mice. Whether a difference is reliable on single trials
+was assessed with the mutual information (MI) between log power and trial identity,
+estimated on the same balanced draws with Gaussian-copula MI [@ince2017gcmi] and
+corrected for bias by subtracting the mean MI of 200 label shuffles. MI is 0 when
+single-trial power has the same distribution for the two kinds of trial and grows
+as the distributions separate; for Gaussian distributions, 0.04, 0.16 and 0.5 bits
+correspond to d′ of 0.5, 1 and 2. Across mice, MI > 0 was tested with a one-sided
+Wilcoxon signed-rank test, with Benjamini–Hochberg correction across all
+area × frequency cells of each event and contrast; areas recorded in fewer than six
+mice were not tested. The figure shows the power differences and marks the cells
+that pass this test.
+
+Event versus standard mixes several effects that need no prediction: the deviant
+is a different stimulus, which drives differently tuned neurons, and the standard
+is adapted by repetition. Comparing each event with the same stimulus in the
+control block holds the stimulus constant, and comparing the standard with its
+control isolates adaptation, following the decomposition into prediction error and
+repetition suppression of [@parras2017prediction]. Control blocks are recorded at a
+different time in the session, so slow changes of state can also contribute. In V1,
+LM and LGN, the 45° and 90° deviants carry more 20–35 Hz power than the standard
+(**D**) but not reliably more than the same gratings in the control block (**E**),
+whereas the standard has less power than its own control in V1 (**E**, right). The
+deviant–standard difference in this band therefore mostly reflects adaptation of the
+frequent standard, not a response specific to deviance. These analyses are
+exploratory and descriptive.
+
+:::{figure} ./images/figures/generated/supplementary-lfp-spectral-mi.svg
+:label: fig-supp-lfp-spectral-mi
+:enumerated: false
+:alt: Top row, an example V1 LFP trace with its spectrogram and two plots of V1 power spectra; below, two rows of heatmaps of power differences by brain area and frequency, one column per mismatch event, red for more and blue for less power, with white dots on cells that are significant across mice.
+:width: 100%
+
+**Supplementary Figure 7.** Changes in LFP power evoked by standard-oddball
+mismatch events. **A,** Example V1 trial for the 45° orientation deviant: LFP low-passed
+at 100 Hz and aligned to stimulus onset (shading: standards blue, deviant in its
+colour), above the Morlet spectrogram averaged over 15 trials of the same
+event on the same channel (dB relative to the median over time). The example is
+chosen by a fixed rule: the band is half an octave around the frequency where
+single-trial discriminability (MI) in V1 peaks across mice (dotted lines), the
+channel is the V1 channel with the largest effect in that band in each mouse, the
+mouse is the one at the 75th percentile of that effect, and the trial is the one at
+the 80th percentile of band power among windows holding no other deviant
+(mouse 820454, a layer 2/3 channel, 22–32 Hz). **B,** V1 power spectrum of the
+standard and each event, mean ± SEM
+across 15 mice. **C,** V1 spectra of the standard and the 45° orientation deviant
+(solid) next to the same stimuli in the control block (dashed), mean ± SEM across
+mice. **D,** Power difference (dB), each event minus the standard, per area
+(recorded in at least three mice) and frequency (4–100 Hz, 50 log-spaced bins); red
+is more and blue less power on event trials. **E,** The same, each event minus the
+same stimulus in the control block, plus the standard minus its control
+(adaptation). In **D** and **E**, dots mark cells where single-trial power reliably
+distinguishes the event from its reference across mice (MI > 0; one-sided Wilcoxon
+signed-rank test, Benjamini–Hochberg *q* < 0.05); grey cells were not recorded.
+Data come from the public draft of
+[Dandiset 001637](https://dandiarchive.org/dandiset/001637/draft/files), with the
+pinned asset identifiers and checksums in
+`figure_sources/data/lfp-spectral-mi-standard.provenance.json`. The analysis
+notebook `figure_sources/python/lfp_spectral_mi.ipynb` computes every value and
+exports the plotted data to `figure_sources/data/lfp-spectral-mi-standard.json`,
+from which the figure is drawn.
 :::
 
 # Supplementary Text 1: Published oddball paradigms and sampling ranges

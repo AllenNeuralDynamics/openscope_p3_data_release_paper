@@ -3,10 +3,10 @@
 version: 1
 source:
   project: "p3_data_release"
-  endpoint: "https://data.allenneuraldynamics.org/metadata-viz/contributions/project?project=p3_data_release&commit=618c254515974e7faaa3438f4e6a45c7&format=json"
+  endpoint: "https://data.allenneuraldynamics.org/metadata-viz/contributions/project?project=p3_data_release&commit=ad46ab5beb3c4bc3af307946cfd93ed4&format=json"
   contribution_form: "https://data.allenneuraldynamics.org/contributions/add?project=p3_data_release"
-  commit: "618c254515974e7faaa3438f4e6a45c7"
-  timestamp: "2026-10-30T11:55:58.870131+00:00"
+  commit: "ad46ab5beb3c4bc3af307946cfd93ed4"
+  timestamp: "2026-12-15T23:45:24.957748+00:00"
   reviewed: true
 portal:
   sections:
@@ -771,7 +771,7 @@ project:
     -
       id: "karim-oweiss"
       name: "Karim Oweiss"
-      avatar_url: "https://faculty.eng.ufl.edu/oweisslab/wp-content/uploads/sites/675/2025/05/IMG_0816-2048x1585-1.jpeg"
+      avatar_url: "https://ece.ufl.edu/wp-content/uploads/sites/77/connections-images/karim-oweiss/oweiss-karim-c9450f7d51c5f152eefd15a961963e46-8c89ca7393d52aeb2a251141ddc5f734.jpg"
       orcid: "0000-0002-1175-7258"
       affiliations:
         - "University of Florida"
@@ -1018,10 +1018,10 @@ project:
       credit_levels:
         -
           role: "Data curation"
-          level: "supporting"
+          level: "equal"
         -
           role: "Formal analysis"
-          level: "supporting"
+          level: "equal"
         -
           role: "Software"
           level: "equal"
@@ -1040,7 +1040,7 @@ project:
           effort: "equal"
         -
           section: "Oddball-response analysis"
-          effort: "equal"
+          effort: "lead"
       social_links:
         -
           platform: "orcid"
@@ -1191,7 +1191,7 @@ project:
     -
       id: "farzaneh-najafi"
       name: "Farzaneh Najafi"
-      avatar_url: "https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72v8e8D6s6GJtdXrvfEjBISgEbBEiTpEXAaGUVgAyT3RMCDGKpC2DeCYgw1GTQmmsW2ypAIsEp-7JN92zPNuktFepGq7ciXQP_6hM2414tyda_bSnK92jkuy3N3rytd0omocxmqPhdnI4ws6DDraYSbrHlsg3ESA0BntYXzty3OuTET3VBLL2aEt3BjFZV1FTsg9iXUuDezxrgpDtLVaJukaDT5C-tUDWdsn32hpaps=w1280"
+      avatar_url: "https://research.gatech.edu/sites/default/files/photos/Farzaneh_Najafi-headshot.jpeg"
       orcid: "0000-0001-6454-2448"
       email: "fnajafi3@gatech.edu"
       affiliations:
@@ -1362,9 +1362,8 @@ project:
     -
       id: "ali-shamsnia"
       name: "Ali Shamsnia"
-      avatar_url: "https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72vvG8ikymrocggo36Sd1jo8GWPgtzkuClqjSgljLOO-sLA6ZHxol92pKE7zXrs1IN1ae6dFkPNIw1CS034j9VAPfAX22cDxYe5Yz0CfWZuBHsasWHgyv1_SkoGVq6ZEP9oOSjK5nm9ocWbiLWAgNi4yvtEpYNjxype_TOLWbmiomIudq5dnvWvplBLkhYi04UfrNz5uQoKoQYk3YZiW2T6wTRlDzsRVfrWmFEyrSTM=w1280"
       orcid: "0009-0000-1137-6132"
-      email: "alishamsniaaa@gmial.com"
+      email: "alishamsniaaa@gmail.com"
       affiliations:
         - "Georgia Institute of Technology"
       roles:
@@ -1381,7 +1380,7 @@ project:
           description: "Developed the initial open-source Python QC toolkit (github.com/Alishamsnia/Allen_OpenScope_Ophys_QC). It includes a command-line pipeline that streams processed NWB/Zarr sessions directly from the public aind-open-data S3 bucket, extracts plane and ROI metadata, computes trace and event QC metrics, and exports CSV/JSON summaries and diagnostic plots. It also includes a notebook for interactive inspection of session metadata, ROI tables and dF/F traces, and both tools support partial-frame loading for fast first-pass checks of large sessions."
       section_contributions:
         -
-          section: "Mesoscope data validation"
+          section: "Neuropixels data validation"
           effort: "supporting"
         -
           section: "Signal to Noise analysis"
@@ -1395,7 +1394,6 @@ project:
     -
       id: "davis-grubin"
       name: "Davis Grubin"
-      avatar_url: "https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72ucillO48RP9WLgkG1p0E2_f-pwZH7etZ0iinhTslaXZfhhA35q9H_rFIIhEn8QTxo7nAGQe9IfT9OiLTLnigjdAhNFdHlbbtHeJeyOnQKEyUhKIaxEgfRfzbEt-vNa99DdNXsFDeo6xLu0WxYCYj6t8k4pj3bWj6-psEfSWXFaa7X-eSUPKbRoKfCy2gEIydMGdF7GAxuFLHECnDdq_eMgr6K0qi4rEauMZdHF=w1280"
       orcid: "0009-0008-5337-4168"
       email: "grubin6@gatech.edu"
       affiliations:
@@ -1442,6 +1440,7 @@ project:
     -
       id: "olivia-oritse-seundede-unokesan"
       name: "Olivia Oritse-SeunDede Unokesan"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82fd_Olivia_Unokesan_WB.jpg"
       orcid: "0009-0000-6229-9552"
       email: "oliviau36@gmail.com"
       affiliations:
@@ -1513,6 +1512,152 @@ project:
         -
           platform: "orcid"
           url: "https://orcid.org/0009-0003-7990-5629"
+      is_admin: false
+      from_asset: false
+    -
+      id: "lucas-rudelt"
+      name: "Lucas Rudelt"
+      avatar_url: "https://www.ds.mpg.de/employee_images/54384-1747907050?t=ZXlKM2FXUjBhQ0k2TWpFekxDSm9aV2xuYUhRaU9qSTNOQ3dpWm1sMElqb2lZM0p2Y0NJc0ltWnBiR1ZmWlhoMFpXNXphVzl1SWpvaWFuQm5JaXdpYUdsbmFGOWtjR2tpT21aaGJITmxmUT09LS1jYjU3MWU3ZDZiMGMxYTZhZWYxYTRlMGRlMDNhYWJmY2NkMzNiMzkx"
+      orcid: "0000-0002-5774-3759"
+      email: "lucas.rudelt@ds.mpg.de"
+      affiliations:
+        - "Max-Planck-Institute for Dynamics and Self-Organization"
+        - "Max-Planck-Institute for Dynamics and Self-Organization"
+      roles:
+        - "Conceptualization"
+        - "Formal analysis"
+        - "Investigation"
+        - "Supervision"
+        - "Validation"
+        - "Visualization"
+        - "Writing – original draft"
+        - "Writing – review & editing"
+      credit_levels:
+        -
+          role: "Conceptualization"
+          level: "supporting"
+          description: "Contributed to stimulus design to study contextual modulation and test specific predictive processing hypotheses."
+        -
+          role: "Formal analysis"
+          level: "equal"
+          description: "Pilot analysis of SLAP2 data and contributed to receptive field map analysis."
+        -
+          role: "Investigation"
+          level: "supporting"
+          description: "Supported experiments through contributions to stimulus design based on pilot analyses."
+        -
+          role: "Supervision"
+          level: "supporting"
+          description: "Supervised Marcel Raabe during the receptive field mapping analysis and an intern for the SLAP2 pilot analysis."
+        -
+          role: "Validation"
+          level: "equal"
+          description: "Conducted  statistical power analysis to determine the number of trials required for analysis of deviant and control responses. Validated receptive field analysis with Zebra movie and local Gabors."
+        -
+          role: "Visualization"
+          level: "equal"
+          description: "Creating receptive field mapping figure panels together with Marcel Raabe."
+        -
+          role: "Writing – original draft"
+          level: "equal"
+          description: "Drafting of the receptive field analysis section and the corresponding figure caption and methods text."
+        -
+          role: "Writing – review & editing"
+          level: "supporting"
+          description: "Review of text and figures."
+      section_contributions:
+        -
+          section: "Receptive field analysis"
+          effort: "lead"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0002-5774-3759"
+      is_admin: false
+      from_asset: false
+    -
+      id: "junlong-shen"
+      name: "Junlong Shen"
+      orcid: "0009-0009-2639-7601"
+      email: "jlshen0252gmail.com"
+      affiliations:
+        - "University of Alberta"
+      roles:
+        - "Formal analysis"
+        - "Validation"
+      credit_levels:
+        -
+          role: "Formal analysis"
+          level: "supporting"
+          description: "Diagnosed a bias in the SLAP2 glutamate event QC: sampling_interval() took the median timestamp spacing instead of the nominal 5 ms (paper #59). The fix was adopted in PR #64, which updates Figure 5."
+        -
+          role: "Validation"
+          level: "supporting"
+          description: "SLAP2 data validation\n Fixed validate_nwb_slap2.py so it plots all current DANDI 001424 sessions (PR #193, merged 2026-11-10, fixes #127). Audited timestamps in the released SLAP2 files against the Methods' synchronization claims (#107; paper issue #58)."
+      section_contributions:
+        -
+          section: "SLAP2 data validation"
+          effort: "supporting"
+          description: "Fixed validate_nwb_slap2.py failures on sessions 776270 and 801381 (community #127, PR #193, merged). Reported per-trial timing errors in the released SLAP2 NWBs (community #107, paper #58)."
+        -
+          section: "Signal to Noise analysis"
+          effort: "supporting"
+          description: "Diagnosed a bias in the SLAP2 glutamate event QC: the sampling interval was estimated from the median timestamp spacing instead of the nominal 5 ms (paper issue #59). The fix was adopted in PR #64 (ido4848), which updates Figure 5. I independently checked the regenerated table: all 2,540 class labels match."
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0009-0009-2639-7601"
+      is_admin: false
+      from_asset: false
+    -
+      id: "viola-priesemann"
+      name: "Viola Priesemann"
+      avatar_url: "https://priesemann-group.github.io/assets/images/viola-priesemann-light.jpg"
+      orcid: "0000-0001-8905-5873"
+      affiliations:
+        - "Max-Planck-Institute for Dynamics and Self-Organization"
+        - "Georg-August-University Göttingen"
+      roles:
+        - "Conceptualization"
+        - "Funding acquisition"
+        - "Investigation"
+        - "Supervision"
+        - "Visualization"
+        - "Writing – review & editing"
+      credit_levels:
+        -
+          role: "Conceptualization"
+          level: "supporting"
+          description: "Receptive field analysis (currently Fig.7)"
+        -
+          role: "Funding acquisition"
+          level: "equal"
+          description: "Funding of the work of LR and MCR via DFG, SPP 2205."
+        -
+          role: "Investigation"
+          level: "supporting"
+          description: "Receptive field analysis (currently Fig.6)"
+        -
+          role: "Supervision"
+          level: "equal"
+          description: "Receptive field analysis (currently Fig.6)"
+        -
+          role: "Visualization"
+          level: "supporting"
+          description: "Receptive field analysis"
+        -
+          role: "Writing – review & editing"
+          level: "supporting"
+          description: "Specifically receptive field analysis, also full manuscript."
+      section_contributions:
+        -
+          section: "Receptive field analysis"
+          effort: "equal"
+          description: "RF analysis is from the Göttingen team"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0001-8905-5873"
       is_admin: false
       from_asset: false
   affiliations: []

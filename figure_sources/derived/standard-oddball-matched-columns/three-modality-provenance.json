@@ -79,7 +79,7 @@
     },
     {
       "path": "figure_sources/derived/neuropixels-standard-oddball-90-column/provenance.json",
-      "sha256": "e464c108aaf1f5e245875134b4e396808f3e33b89c6fc220ad6b96781837c5cb"
+      "sha256": "49b53a7b6c42fc15a984ceb08c48fa070d745b558d1509a337abc18661677efc"
     },
     {
       "path": "images/figures/generated/mesoscope-standard-oddball-90-dff.svg",
@@ -87,7 +87,7 @@
     },
     {
       "path": "figure_sources/derived/mesoscope-standard-oddball-90/provenance.json",
-      "sha256": "3633838d6008b796238a80ffa15f8b385932aae1afd2e092eb2301ff3f92f111"
+      "sha256": "35472f17af5d58f1bfe9c9b5b382739201387f0fe3eb030990da52197bd8b64d"
     },
     {
       "path": "images/figures/generated/slap2-standard-oddball-90-glutamate.svg",

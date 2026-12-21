@@ -110,10 +110,11 @@
     },
     "karim-oweiss": {
       "name": "Karim Oweiss",
-      "source_page": "https://faculty.eng.ufl.edu/oweisslab/principal-investigator/",
-      "avatar_url": "https://faculty.eng.ufl.edu/oweisslab/wp-content/uploads/sites/675/2025/05/IMG_0816-2048x1585-1.jpeg",
-      "width": 2048,
-      "height": 1585
+      "source_page": "https://www.ece.ufl.edu/people/faculty/name/karim-oweiss/",
+      "avatar_url": "https://ece.ufl.edu/wp-content/uploads/sites/77/connections-images/karim-oweiss/oweiss-karim-c9450f7d51c5f152eefd15a961963e46-8c89ca7393d52aeb2a251141ddc5f734.jpg",
+      "width": 300,
+      "height": 400,
+      "verified_on": "2026-12-15"
     },
     "alexander-maier": {
       "name": "Alexander Maier",
@@ -163,27 +164,11 @@
     },
     "farzaneh-najafi": {
       "name": "Farzaneh Najafi",
-      "source_page": "https://www.najafilab.org/people",
-      "avatar_url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72v8e8D6s6GJtdXrvfEjBISgEbBEiTpEXAaGUVgAyT3RMCDGKpC2DeCYgw1GTQmmsW2ypAIsEp-7JN92zPNuktFepGq7ciXQP_6hM2414tyda_bSnK92jkuy3N3rytd0omocxmqPhdnI4ws6DDraYSbrHlsg3ESA0BntYXzty3OuTET3VBLL2aEt3BjFZV1FTsg9iXUuDezxrgpDtLVaJukaDT5C-tUDWdsn32hpaps=w1280",
-      "width": 1280,
-      "height": 1419,
-      "verified_on": "2026-10-05"
-    },
-    "ali-shamsnia": {
-      "name": "Ali Shamsnia",
-      "source_page": "https://www.najafilab.org/people",
-      "avatar_url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72vvG8ikymrocggo36Sd1jo8GWPgtzkuClqjSgljLOO-sLA6ZHxol92pKE7zXrs1IN1ae6dFkPNIw1CS034j9VAPfAX22cDxYe5Yz0CfWZuBHsasWHgyv1_SkoGVq6ZEP9oOSjK5nm9ocWbiLWAgNi4yvtEpYNjxype_TOLWbmiomIudq5dnvWvplBLkhYi04UfrNz5uQoKoQYk3YZiW2T6wTRlDzsRVfrWmFEyrSTM=w1280",
-      "width": 853,
-      "height": 885,
-      "verified_on": "2026-10-05"
-    },
-    "davis-grubin": {
-      "name": "Davis Grubin",
-      "source_page": "https://www.najafilab.org/people",
-      "avatar_url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72ucillO48RP9WLgkG1p0E2_f-pwZH7etZ0iinhTslaXZfhhA35q9H_rFIIhEn8QTxo7nAGQe9IfT9OiLTLnigjdAhNFdHlbbtHeJeyOnQKEyUhKIaxEgfRfzbEt-vNa99DdNXsFDeo6xLu0WxYCYj6t8k4pj3bWj6-psEfSWXFaa7X-eSUPKbRoKfCy2gEIydMGdF7GAxuFLHECnDdq_eMgr6K0qi4rEauMZdHF=w1280",
-      "width": 1280,
-      "height": 1153,
-      "verified_on": "2026-10-05"
+      "source_page": "https://research.gatech.edu/people/farzaneh-najafi",
+      "avatar_url": "https://research.gatech.edu/sites/default/files/photos/Farzaneh_Najafi-headshot.jpeg",
+      "width": 1500,
+      "height": 1000,
+      "verified_on": "2026-12-15"
     },
     "roberto-de-filippo": {
       "name": "Roberto De Filippo",
@@ -216,13 +201,61 @@
       "width": 180,
       "height": 180,
       "verified_on": "2026-10-05"
+    },
+    "olivia-oritse-seundede-unokesan": {
+      "name": "Olivia Oritse-SeunDede Unokesan",
+      "source_page": "https://www.allenneuraldynamics.org/people/olivia-unokesan",
+      "avatar_url": "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82fd_Olivia_Unokesan_WB.jpg",
+      "width": 1500,
+      "height": 1000,
+      "verified_on": "2026-12-15"
+    },
+    "lucas-rudelt": {
+      "name": "Lucas Rudelt",
+      "source_page": "https://www.ds.mpg.de/person/54384/2253",
+      "avatar_url": "https://www.ds.mpg.de/employee_images/54384-1747907050?t=ZXlKM2FXUjBhQ0k2TWpFekxDSm9aV2xuYUhRaU9qSTNOQ3dpWm1sMElqb2lZM0p2Y0NJc0ltWnBiR1ZmWlhoMFpXNXphVzl1SWpvaWFuQm5JaXdpYUdsbmFGOWtjR2tpT21aaGJITmxmUT09LS1jYjU3MWU3ZDZiMGMxYTZhZWYxYTRlMGRlMDNhYWJmY2NkMzNiMzkx",
+      "width": 213,
+      "height": 274,
+      "verified_on": "2026-12-15"
+    },
+    "viola-priesemann": {
+      "name": "Viola Priesemann",
+      "source_page": "https://priesemann-group.github.io/group/",
+      "avatar_url": "https://priesemann-group.github.io/assets/images/viola-priesemann-light.jpg",
+      "width": 400,
+      "height": 400,
+      "verified_on": "2026-12-15"
     }
   },
   "unresolved": {
+    "ali-shamsnia": {
+      "name": "Ali Shamsnia",
+      "source_page": "https://www.najafilab.org/people",
+      "reason": "Google Sites serves najafilab.org portraits via expiring lh7-us.googleusercontent.com URLs that return HTTP 403; no stable non-Google-Sites institutional portrait was found.",
+      "verified_on": "2026-12-15"
+    },
     "casey-lennon-jones": {
       "name": "Casey Lennon-Jones",
       "source_page": "https://www.allenneuraldynamics.org/people/casey-lennon-jones",
       "reason": "The authoritative staff profile currently uses the generic people placeholder."
+    },
+    "davis-grubin": {
+      "name": "Davis Grubin",
+      "source_page": "https://www.najafilab.org/people",
+      "reason": "Google Sites serves najafilab.org portraits via expiring lh7-us.googleusercontent.com URLs that return HTTP 403; no stable non-Google-Sites institutional portrait was found.",
+      "verified_on": "2026-12-15"
+    },
+    "junlong-shen": {
+      "name": "Junlong Shen",
+      "source_page": "https://jlshen.com/",
+      "reason": "No authoritative public portrait was verified on the researcher's personal site or University of Alberta pages.",
+      "verified_on": "2026-12-15"
+    },
+    "marcel-christian-raabe": {
+      "name": "Marcel Christian Raabe",
+      "source_page": "https://www.ds.mpg.de/staff/144412",
+      "reason": "The authoritative MPI-DS staff profile uses a generic silhouette placeholder and no portrait appears on the University of Göttingen lab page.",
+      "verified_on": "2026-12-15"
     },
     "maria-anna-sidiropoulou": {
       "name": "Maria Anna Sidiropoulou",
