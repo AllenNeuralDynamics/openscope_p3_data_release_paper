@@ -1,10 +1,10 @@
-# Figure 9: standard-oddball explorer
+# Figure 11: standard-oddball explorer
 
 The manuscript uses the existing
 [Delta F/F + glutamate composite](../images/figures/generated/standard-oddball-three-modality-dff-glutamate.svg)
 as its complete static counterpart. The original four-context Neuropixels
 explorer and its discussion are preserved as Supplementary Figure 6, with the
-stable `fig-neuropixels-event-responses` anchor. Main Figure 9 now uses
+stable `fig-neuropixels-event-responses` anchor. Main Figure 11 now uses
 `fig-standard-oddball-responses`; Figure 10 remains the behavior figure.
 
 The new [explorer](../interactive/standard-oddball-explorer.html) is generated

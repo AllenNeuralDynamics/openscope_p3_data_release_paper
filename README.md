@@ -158,9 +158,9 @@ The consecutive-mismatch analysis remains available in its committed
 [provenance](figure_sources/data/mismatch-adjacency.provenance.json); its
 publication summary is now in Limitations rather than a supplementary figure.
 
-### Standard-oddball Figure 9
+### Standard-oddball Figure 11
 
-[Figure 9's build and data reference](docs/standard-oddball-explorer.md) documents
+[Figure 11's build and data reference](docs/standard-oddball-explorer.md) documents
 the Neuropixels / mesoscope Delta F/F / SLAP2 glutamate static figure and explorer.
 All three modalities have committed time courses and source statistics for
 45 degrees, 90 degrees, halt and omission. The explorer selects event, area/DMD,
