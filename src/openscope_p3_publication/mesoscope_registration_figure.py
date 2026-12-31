@@ -33,6 +33,7 @@ from matplotlib.lines import Line2D
 
 from .figure_typography import normalize_figure_svg
 from .image_encoding import canonical_svg_images
+from .slap2_figure5 import stable_svg_ids
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "figure_sources" / "data" / "mesoscope-registration"
@@ -379,7 +380,7 @@ def build_figure(data: dict) -> plt.Figure:
         3,
         1,
         figure=fig,
-        height_ratios=[2.0, 0.55 * n_cells, 4.0],
+        height_ratios=[200, 55 * n_cells, 400],
         left=0.06,
         right=0.99,
         top=0.95,
@@ -407,6 +408,7 @@ def write_mesoscope_registration_svg(
         plt.close(fig)
     svg = canonical_svg_images(buffer.getvalue())
     svg = normalize_figure_svg(svg)
+    svg = stable_svg_ids(svg, "mesoscope-reg")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(svg, encoding="utf-8", newline="\n")
     return output

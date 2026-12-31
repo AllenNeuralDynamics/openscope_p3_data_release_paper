@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterator
 from pathlib import Path
 from xml.etree import ElementTree
@@ -165,3 +166,4 @@ def test_svg_is_deterministic_and_normalized(tmp_path: Path) -> None:
     letters = [node for node in root.iter(f"{SVG_NS}text") if node.get("data-panel-letter")]
     assert sorted(node.get("data-panel-letter") for node in letters) == ["A", "B", "C"]
     assert all("Arial" in node.get("font-family", "") for node in root.iter(f"{SVG_NS}text"))
+    assert not re.search(r'id="(?:p|m)[0-9a-f]{10}"', first.read_text(encoding="utf-8"))

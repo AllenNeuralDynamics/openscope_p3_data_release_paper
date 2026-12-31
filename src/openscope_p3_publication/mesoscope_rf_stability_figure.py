@@ -33,6 +33,7 @@ from matplotlib.lines import Line2D
 
 from .figure_typography import normalize_figure_svg
 from .image_encoding import canonical_svg_images
+from .slap2_figure5 import stable_svg_ids
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "figure_sources" / "data" / "mesoscope-rf-stability"
@@ -311,7 +312,7 @@ def _draw_example(
     t_grid = data["t_grid_s"]
     n_days = len(dates)
     grid = GridSpecFromSubplotSpec(
-        3, n_days, subplot_spec=spec, height_ratios=[2.4, 1.7, 1.9], hspace=0.5, wspace=0.12
+        3, n_days, subplot_spec=spec, height_ratios=[24, 17, 19], hspace=0.5, wspace=0.12
     )
     roi = int(example["attrs"]["roi_id"])
     area, plane = data["example_attrs"]["plane"].split("_")[0], data["example_attrs"]["plane"]
@@ -443,7 +444,7 @@ def build_figure(data: dict) -> plt.Figure:
         2 + n_examples,
         1,
         figure=fig,
-        height_ratios=[3.0, 0.5] + [3.1] * n_examples,
+        height_ratios=[30, 5] + [31] * n_examples,
         left=0.105,
         right=0.985,
         top=0.965,
@@ -472,6 +473,7 @@ def write_mesoscope_rf_stability_svg(
         plt.close(fig)
     svg = canonical_svg_images(buffer.getvalue())
     svg = normalize_figure_svg(svg)
+    svg = stable_svg_ids(svg, "mesoscope-rf")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(svg, encoding="utf-8", newline="\n")
     return output
