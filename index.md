@@ -438,6 +438,34 @@ Quality control metrics were evaluated after each session. Sessions failing any 
 
 Metrics used for each criteria are available on the AWS S3 bucket in a qc.json file
 
+### Post-two-photon imaging spatial transcriptomics
+
+A subset of mice that underwent mesoscope two-photon calcium imaging were subsequently processed for ex-vivo multi-round spatial transcriptomics to assign molecular cell types to functionally recorded neurons.
+
+#### Perfusion
+
+Following the in-vivo two-photon calcium imaging experiments, 8 *Snap25-IRES2-Cre; Oi4* mice (three from the sensorimotor cohort, five from the sequence cohort) were transcardially perfused with 4% paraformaldehyde in DPBS while maintaining an RNase-free environment. Whole brains were then collected following perfusion. Full details of these procedures are available on protocols.io [@allen2026perfusion].
+
+#### Tissue sectioning, microdissection, and preparation
+
+Following perfusion and fixation, brains were hemi-sectioned, embedded in 4% agarose, and sectioned tangentially to the cranial window at approximately 350 µm. Tissue was held in 70% ethanol at 4 °C between steps. The imaged field of view (FOV) was identified by comparing the two-photon images to the surface vasculature of the section, and the FOV was microdissected under a stereomicroscope using a printed sizing guide. Microdissected tissue was then index-matched in 80% 2,2'-thiodiethanol (TDE) and the surface vasculature was imaged on a spinning-disk confocal microscope (488 nm excitation, 20× objective, 100% laser power, 100 ms exposure).
+
+#### Multi-round spatial transcriptomics
+
+Microdissected FOV tissue was processed for multi-round spatial transcriptomics, with three rounds per sample. RNA was anchored overnight with MelphaX, and the tissue was then embedded in a TREx hydrogel and cleared overnight. Each round consisted of overnight probe hybridization at 6 nM followed by overnight amplification with the corresponding fluorophore-labeled hybridization chain reaction (HCR) hairpins. Each round of HCR included *Rn28s* imaged in the 405 nm channel (used for round-to-round registration and ROI segmentation), and the first round included counterstaining with SYTO 59 (1:750,000 in 1× PBS) to facilitate ROI segmentation. Gene targets for all three rounds are listed in the table below. Full details of these procedures are available on protocols.io [@campos2026mfish].
+
+| Round | Alexa 405 (405 nm) | Alexa 488 (488 nm) | Alexa 546 (561 nm) | (594 nm) | Alexa 647 (638 nm) |
+| --- | --- | --- | --- | --- | --- |
+| Round 1 | *Rn28s* | *GFP*-B1 (GCaMP transcript) | *Slc17a7*-B2 | SYTO 59 | — |
+| Round 2 | *Rn28s* | *Calb2*-B2 | *Npy*-B5 | — | *Pvalb*-B1 |
+| Round 3 | *Rn28s* | *Gad2*-B1 | *Vip*-B3 | — | *Sst*-B2 |
+
+Because these *Snap25-IRES2-Cre* mice express GCaMP pan-neuronally, *GFP* identifies neurons but not their molecular class and was not used for cell typing.
+
+#### Lightsheet image acquisition
+
+After each round, the gels were imaged on a ZEISS Lightsheet 7 microscope. Gelled samples were mounted on custom holders onto a coverslip with 20 µL of poly-L-lysine/Photo-Flo solution and equilibrated in 2× PBS in the sample chamber for 1 h prior to imaging. The center of the two-photon FOV was located on the sample, and a 5 × 5 tile grid (25 tiles, 5% overlap) was positioned with the FOV at its center. Z-stacks were acquired at 1 µm steps spanning the full thickness of the sample, using a W Plan-Apochromat 20×/1.0 Corr water-immersion objective ($n = 1.333$), 0.93× zoom, 30 ms exposure, and pivot scan enabled, giving a pixel size of 0.25 µm. Samples were illuminated from a single side with 405, 488, 561, and 638 nm lasers at 5–40% power; 594 nm was used in the first round only to image the nuclear stain SYTO 59 for segmentation. Raw tiles were stored as OME-Zarr, and all subsequent steps were run in the AIND Z1 processing pipeline on Code Ocean and AWS.
+
 ### SLAP2 dendritic imaging
 
 Dual-color imaging of synaptic glutamate and somatic calcium in single neurons was performed using SLAP2. SLAP2 allows for simultaneous measurement of arbitrarily-shaped ROIs across two imaging planes. We recorded from Layer 2/3 pyramidal neurons in the visual cortex. We imaged from soma and several peri-somatic dendritic segments in one plane, and imaged several apical dendritic segments on the second plane, typically achieving recordings of \>100 synapses at \>200 Hz each. Imaging was motion stabilized by using SLAP2’s image-based online motion correction.
@@ -511,6 +539,56 @@ Raw two-photon calcium imaging data were processed using the AIND planar optical
 - ΔF/F computation: Baseline-corrected fluorescence traces (ΔF/F) were computed from the neuropil-corrected traces using the aind-ophys-dff capsule ([https://github.com/AllenNeuralDynamics/aind-ophys-dff](https://github.com/AllenNeuralDynamics/aind-ophys-dff)). The algorithm proceeded as follows: (1) the noise standard deviation σ was estimated using the median absolute deviation (MAD) method; (2) an initial baseline b was estimated; (3) active frames were identified as outliers exceeding b + 3σ and masked; (4) the baseline fluorescence F₀ was obtained by median-filtering the trace over a 60 s sliding window using only inactive frames, with interpolation across masked segments; (5) ΔF/F was computed as (F − F₀) / F₀. A short window of 3.333 s was used for local noise estimation, and the inactive percentile was set to 10.
 
 - Event detection: Deconvolved neural events were extracted from the ΔF/F traces using the OASIS algorithm [@friedrich2017fast]; ([https://github.com/j-friedrich/OASIS](https://github.com/j-friedrich/OASIS)), implemented in the aind-ophys-oasis-event-detection capsule ([https://github.com/AllenNeuralDynamics/aind-ophys-oasis-event-detection](https://github.com/AllenNeuralDynamics/aind-ophys-oasis-event-detection)). OASIS performs nonnegative deconvolution of calcium fluorescence traces to infer the underlying spike-related activity, modeling the calcium dynamics as an autoregressive process with an exponential decay kernel. The decay time constant, baseline, and sparsity penalty (Lagrange multiplier for the noise constraint) were automatically estimated from the data's autocovariance. The outputs include the inferred deconvolved activity (event rates), the denoised fluorescence trace, and the estimated model parameters for each ROI.
+
+### Post-two-photon spatial transcriptomics processing
+
+#### Radial correction
+
+The detection optics produce a small radial (barrel-type) distortion at the tile periphery. Each tile plane was resampled with a piecewise-linear radial warp using the aind-z1-radial-correction capsule ([https://github.com/AllenNeuralDynamics/aind-z1-radial-correction](https://github.com/AllenNeuralDynamics/aind-z1-radial-correction)), alongside flatfield correction using aind-flatfield-correction ([https://github.com/AllenNeuralDynamics/aind-flatfield-correction](https://github.com/AllenNeuralDynamics/aind-flatfield-correction)). Pixels within a cutoff radius $r_c$ of the tile center were unchanged; beyond it, a pixel at radius $r$ was mapped to
+
+$$
+r' = r + (r - r_c)\frac{s}{r_{\max} - r_c},
+$$
+
+with $r_c = 0.5$ of the half-width, a corner shift $s = 4.3$ pixels at the maximum radius $r_{\max}$, and linear interpolation (`scipy.ndimage.map_coordinates`, order 1). The same warp was applied to every channel and plane.
+
+#### Camera alignment
+
+Channels recorded on different cameras are offset and slightly scaled relative to each other. The camera transform was estimated between spectrally adjacent channel pairs using the aind-z1-camera-alignment capsule (v1.0.0; [https://github.com/AllenNeuralDynamics/aind-z1-camera-alignment](https://github.com/AllenNeuralDynamics/aind-z1-camera-alignment)). Within each tile, blobs were detected in both channels by difference of Gaussians ($\sigma = 1\text{--}2$ pixels), matched, and a 2-D affine transform was fitted by RANSAC [@fischler1981ransac] (residual threshold 1 pixel, minimum sample 5, up to 5,000 trials). The per-tile estimates were combined into one inlier-weighted affine per channel pair and applied to every tile of that channel. Transforms were chained across adjacent channels (488 → 561 → 638 nm) so that every spot channel shared one frame; the 405 nm channel was registered to the spot channels through stitching rather than through this step.
+
+#### Tile stitching
+
+Tiles were aligned on the 405 nm channel in two stages using the z1-ph-corr-bigstitcher capsule (alignment v1.2.7; block affine from release 1296164; [https://github.com/AllenNeuralDynamics/z1-ph-corr-bigstitcher](https://github.com/AllenNeuralDynamics/z1-ph-corr-bigstitcher)). First, starting from the stage coordinates, pairwise shifts between overlapping tiles were measured by phase correlation and resolved into one transform per tile by global optimization in BigStitcher [@horl2019bigstitcher] ([https://github.com/JaneliaSciComp/BigStitcher](https://github.com/JaneliaSciComp/BigStitcher)), discarding weak or inconsistent links. Because phase correlation yields a single translation per seam, small rotations, scales, and shears between tiles remain. This placement was therefore refined with local measurements: blocks along every seam were phase-correlated, unreliable measurements were rejected, and one robust, regularized near-identity affine correction was fitted per tile. The refined placement was adopted only if it reduced the residual on held-out seam blocks; otherwise the BigStitcher placement was kept. On two 5 × 5 mosaics, refinement reduced the median seam error from 0.78 to 0.33 µm and from 0.53 to 0.18 µm. The tile corrections were composed with the camera and stitching transforms, so each channel was resampled only once, at fusion.
+
+#### Fusion
+
+The aligned tiles of every channel were fused into one volume per channel with BigStitcher-Spark ([https://github.com/JaneliaSciComp/BigStitcher-Spark](https://github.com/JaneliaSciComp/BigStitcher-Spark); affine fusion) on Amazon EMR and written as a multiscale OME-Zarr pyramid (level 0 at the acquisition voxel size, 0.245 × 0.245 × 1 µm). The fused images (`image_tile_fusing/fused/channel_<λ>.zarr`) served as input to segmentation, round-to-round registration, and spot detection.
+
+#### Segmentation
+
+Cell bodies were segmented in 3-D in the fused round-1 volume with Cellpose [@stringer2021cellpose] ([https://github.com/MouseLand/cellpose](https://github.com/MouseLand/cellpose); generalist `cyto` model), using the 405 nm *Rn28s* channel as the cytoplasmic input and the 594 nm SYTO 59 channel as the nuclear input, on data downsampled approximately 4-fold in XY to near-isotropic (~1 µm) voxels. Because whole volumes do not fit in GPU memory, Cellpose was run block-wise using the aind-large-scale-cellpose capsule ([https://github.com/AllenNeuralDynamics/aind-large-scale-cellpose](https://github.com/AllenNeuralDynamics/aind-large-scale-cellpose)), with intensity normalization computed once over the whole volume and blocks overlapping by twice the mean cell diameter so that no cell was cut at a block boundary. The resulting label volume was upsampled by nearest-neighbor interpolation to the fused grid (0.245 × 0.245 × 1 µm). Every segmented cell, neuronal or not, received a label serving as its `cell_id` in all downstream tables.
+
+#### ROI quality classification
+
+Automatic segmentation of dense tissue produces fragments, merged cells, and out-of-focus objects. Every segmented object was therefore classified by a 3-D ROI-quality classifier using the capsule-3D-FISH-ROI-classifier capsule ([https://github.com/AllenNeuralDynamics/capsule-3D-FISH-ROI-classifier](https://github.com/AllenNeuralDynamics/capsule-3D-FISH-ROI-classifier)) into four classes: `good`, `bad_ok` (usable with minor errors), `bad`, and `merged`. Each object was assigned the class of highest predicted probability.
+
+#### Round registration and label propagation
+
+Each later round was registered to round 1 on the shared 405 nm (*Rn28s*) channel, with round 1 as the moving image so that later-round images and their spots were never resampled, using the `aind-hcr-r2r-registration` pipeline (`aind-hcr-r2r-registration-capsule` release v2.0), BigStitcher (v2.5.3; [https://github.com/JaneliaSciComp/BigStitcher](https://github.com/JaneliaSciComp/BigStitcher); `multiview-reconstruction` v7.0.7), and bigstream ([https://github.com/JaneliaSciComp/bigstream](https://github.com/JaneliaSciComp/bigstream)). A global affine alignment was followed by progressively finer block-wise affine refinements, each estimated from difference-of-Gaussians interest points matched between rounds by geometric descriptors and RANSAC [@preibisch2010bead], and the block transforms were blended into a smooth displacement field. The round-1 segmentation was warped through this field with nearest-neighbor interpolation so that every round shared the same cell labels.
+
+#### Spot detection
+
+Spots were detected independently in each spot channel of the fused image using the aind-z1-spot-detection capsule ([https://github.com/AllenNeuralDynamics/aind-z1-spot-detection](https://github.com/AllenNeuralDynamics/aind-z1-spot-detection)) and aind-spot-get-multichannel ([https://github.com/AllenNeuralDynamics/aind-spot-get-multichannel](https://github.com/AllenNeuralDynamics/aind-spot-get-multichannel); Code Ocean pipeline `aind-hcr-spot-detection-pipeline`, with Parquet spot tables cached via `hcr-cache-spot-table`), restricted to segmented cells (round 1: the segmentation; later rounds: the propagated round-1 labels). Images were filtered with a Laplacian of Gaussian ($\sigma_{zyx} = 1.8, 1, 1$ voxels) [@marr1980edge; @raj2008mrna], and spots were identified as local maxima of the filtered image above fixed response and raw-intensity thresholds, identical across all channels and rounds. Nearby candidates were merged, and each spot was localized to sub-voxel precision with an iterative Gaussian-mask estimator [@thompson2002precise]. For every spot, background-subtracted intensity was recorded in every channel of the round as input to downstream steps. Each spot was assigned to the cell whose label it fell in, and spots were counted per cell and gene to construct the cell × gene table using hcr-unmix-to-cells ([https://github.com/AllenNeuralDynamics/hcr-unmix-to-cells](https://github.com/AllenNeuralDynamics/hcr-unmix-to-cells)). Two filters were applied: *Slc17a7* spots, whose dense expression in excitatory neurons spills into neighboring cells, were counted only above a minimum intensity, and per-cell counts below 5 were set to zero for every gene. Only cells of ROI-quality class `good` or `bad_ok` were analyzed.
+
+#### Ophys–HCR co-registration
+
+Each ophys ROI was mapped to a segmented HCR cell through the in-vivo cortical z-stack using the Code Ocean pipeline `HCR FOV Direct` (`ophys-zstack-to-fov`, `hcr-fov-direct-coreg`, `hcr-fov-direct-coreg-dispatch`, and `hcr-fov-direct-coreg-aggregate`), `2p-3DFISH autocoreg` (`2p2fish`), and SciPy [@virtanen2020scipy] (Powell optimization, `linear_sum_assignment`, and `RBFInterpolator`). The mean image of each imaging plane was first located in the z-stack by normalized cross-correlation and registered to its best-matching plane (`ophys-zstack-to-fov`). The z-stack was registered to HCR round 1 by matching segmented cells between the two volumes (`2p-3DFISH autocoreg`), and a thin-plate-spline map fitted to the matched cells near each plane carried the plane into the HCR volume. This starting pose was refined against the HCR data by fitting an axial tilt and an in-plane affine transform that maximized the overlap between the ophys ROI masks and the HCR segmentation; the HCR *GFP* image, which was not used in the fit, served as an independent check [@powell1964efficient].
+
+ROIs were then assigned one-to-one to HCR cells by maximizing mask overlap (intersection over union, IoU) using the Hungarian algorithm [@kuhn1955hungarian]. Each pair received a confidence tier (`high`, `medium`, or `low`) from its IoU, its margin over competing cells, and the consistency of its offset with those of neighboring confident pairs; ROIs whose soma lay just above or below the fitted HCR plane were assigned in a second, stricter pass. Sessions were processed independently against the same HCR volume and merged into one identity per HCR cell (captured in the AIND data asset `openscope_fov-direct-coreg_2026-11-17_23-32-20`). In one sample, 1,215 HCR cells were matched across nine sessions and three planes (608 high, 415 medium, and 192 low confidence).
+
+#### Cell typing
+
+Cells were typed from per-cell spot counts for cells of ROI-quality class `good` or `bad_ok` (68,194 cells in mouse 839909) using hcr-unmix-to-cells ([https://github.com/AllenNeuralDynamics/hcr-unmix-to-cells](https://github.com/AllenNeuralDynamics/hcr-unmix-to-cells)), aind-hcr-qc ([https://github.com/AllenNeuralDynamics/aind-hcr-qc](https://github.com/AllenNeuralDynamics/aind-hcr-qc)), and scikit-learn [@pedregosa2011scikit] (Gaussian mixtures, k-means, and silhouette scores [@rousseeuw1987silhouettes]). Counts below 5 were set to zero, and for each marker gene a positive/negative threshold was set by a two-component Gaussian mixture model on $\log_2(\text{count} + 1)$ [@pedregosa2011scikit]; the *Gad2* threshold was refitted on cells positive for another inhibitory marker, where its positive mode is well defined. Cells positive for any of *Pvalb*, *Sst*, *Vip*, *Npy*, or *Gad2* and carrying at most 150 *Slc17a7* spots were classified as inhibitory, and the remaining *Slc17a7*-positive cells as excitatory. Inhibitory cells were assigned to the *Pvalb*, *Sst*, or *Vip* subclass by the marker they exceeded by the largest factor, or otherwise to a remaining class labeled *Lamp5* (the panel has no *Lamp5* probe, so this class is defined by exclusion) [@tasic2018shared]. Within each subclass, subtypes were defined by k-means clustering of $\log(1 + \text{count})$ of *Calb2*, *Npy*, *Pvalb*, *Sst*, and *Vip*, and named after their most distinguishing gene. In one sample, 7,350 cells were inhibitory and 56,625 excitatory.
 
 ### SLAP2 glutamate imaging
 

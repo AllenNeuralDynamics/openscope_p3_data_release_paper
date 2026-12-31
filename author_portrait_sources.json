@@ -225,6 +225,46 @@
       "width": 400,
       "height": 400,
       "verified_on": "2026-12-15"
+    },
+    "michael-e-xie": {
+      "name": "Michael E. Xie",
+      "source_page": "https://www.allenneuraldynamics.org/people/michael-xie",
+      "avatar_url": "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82d3_66fb3809dddae0ee5035ad73_Michael_Xie_SQUARE.jpeg",
+      "width": 800,
+      "height": 800,
+      "verified_on": "2026-12-17"
+    },
+    "kaspar-podgorski": {
+      "name": "Kaspar Podgorski",
+      "source_page": "https://www.allenneuraldynamics.org/people/kaspar-podgorski",
+      "avatar_url": "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82c6_66fb36e31fc022dcf734bd50_Kaspar_Podgorski_QUARE.jpeg",
+      "width": 700,
+      "height": 700,
+      "verified_on": "2026-12-17"
+    },
+    "matthew-james-davis": {
+      "name": "Matthew James Davis",
+      "source_page": "https://www.allenneuraldynamics.org/people/matt-davis",
+      "avatar_url": "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82d1_67002339a70b05d80bfeca2c_Matthew_Davis_SQUARE%2520WHITE.jpeg",
+      "width": 800,
+      "height": 800,
+      "verified_on": "2026-12-17"
+    },
+    "carson-berry": {
+      "name": "Carson Berry",
+      "source_page": "https://www.allenneuraldynamics.org/people/carson-berry",
+      "avatar_url": "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b829c_66fb36184575dca531034d76_Carson_Berry_SQUARE%2520WHITE.jpeg",
+      "width": 800,
+      "height": 800,
+      "verified_on": "2026-12-17"
+    },
+    "jinho-kim": {
+      "name": "Jinho Kim",
+      "source_page": "https://www.allenneuraldynamics.org/people/jinho-kim",
+      "avatar_url": "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82a4_66fb369bbaa66fe79390030f_Jinho_Kim_SQUARE%2520WHITE.jpeg",
+      "width": 800,
+      "height": 800,
+      "verified_on": "2026-12-17"
     }
   },
   "unresolved": {

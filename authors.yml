@@ -3,10 +3,10 @@
 version: 1
 source:
   project: "p3_data_release"
-  endpoint: "https://data.allenneuraldynamics.org/metadata-viz/contributions/project?project=p3_data_release&commit=ad46ab5beb3c4bc3af307946cfd93ed4&format=json"
+  endpoint: "https://data.allenneuraldynamics.org/metadata-viz/contributions/project?project=p3_data_release&commit=c854180cbc0f4d3a8f79cd28c4e3604d&format=json"
   contribution_form: "https://data.allenneuraldynamics.org/contributions/add?project=p3_data_release"
-  commit: "ad46ab5beb3c4bc3af307946cfd93ed4"
-  timestamp: "2026-12-15T23:45:24.957748+00:00"
+  commit: "c854180cbc0f4d3a8f79cd28c4e3604d"
+  timestamp: "2026-12-17T05:12:39.418858+00:00"
   reviewed: true
 portal:
   sections:
@@ -32,6 +32,8 @@ portal:
     - "Oddball-response analysis"
     - "Surgical implant design"
     - "Data sharing infrastructure"
+    - "Spatial transcriptomic recording"
+    - "Spatial transcriptomic processing"
   doi: []
   assets: []
   edit_locked: false
@@ -1658,6 +1660,239 @@ project:
         -
           platform: "orcid"
           url: "https://orcid.org/0000-0001-8905-5873"
+      is_admin: false
+      from_asset: false
+    -
+      id: "michael-e-xie"
+      name: "Michael E. Xie"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82d3_66fb3809dddae0ee5035ad73_Michael_Xie_SQUARE.jpeg"
+      orcid: "0000-0002-4026-9181"
+      email: "michael.xie@alleninstitute.org"
+      affiliations:
+        - "Allen Institute for Neural Dynamics, Seattle, WA"
+        - "Johns Hopkins University, Baltimore, MD"
+      roles:
+        - "Data curation"
+        - "Software"
+      credit_levels:
+        -
+          role: "Data curation"
+          level: "equal"
+          description: "Led the effort to update aind-data-schema to include the SLAP2 imaging modality and created the GUI to edit/curate metadata for SLAP2 experiments"
+        -
+          role: "Software"
+          level: "equal"
+          description: "Wrote the software to process SLAP2 data (motion correction, source extraction) on the cloude with CodeOcean using the GIAnT library. For the GIAnT publication, also validated these tools"
+      section_contributions:
+        -
+          section: "SLAP2 data processing"
+          effort: "equal"
+        -
+          section: "Data sharing infrastructure"
+          effort: "equal"
+        -
+          section: "Stimulus implementation"
+          effort: "supporting"
+      timeline:
+        joined: "2025-12-01"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0002-4026-9181"
+      is_admin: false
+      from_asset: false
+    -
+      id: "kaspar-podgorski"
+      name: "Kaspar Podgorski"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82c6_66fb36e31fc022dcf734bd50_Kaspar_Podgorski_QUARE.jpeg"
+      orcid: "0000-0002-0374-2005"
+      email: "kaspar.podgorski@alleninstitute.org"
+      affiliations:
+        - "Allen Institute for Neural Dynamics, Seattle, WA"
+      roles:
+        - "Data curation"
+        - "Funding acquisition"
+        - "Methodology"
+        - "Project administration"
+        - "Resources"
+        - "Software"
+        - "Supervision"
+      credit_levels:
+        -
+          role: "Data curation"
+          level: "equal"
+        -
+          role: "Funding acquisition"
+          level: "equal"
+        -
+          role: "Methodology"
+          level: "equal"
+        -
+          role: "Project administration"
+          level: "equal"
+        -
+          role: "Resources"
+          level: "equal"
+        -
+          role: "Software"
+          level: "equal"
+        -
+          role: "Supervision"
+          level: "equal"
+      section_contributions:
+        -
+          section: "SLAP2 neuronal recordings"
+          effort: "equal"
+        -
+          section: "Experimental design"
+          effort: "supporting"
+        -
+          section: "SLAP2 data processing"
+          effort: "equal"
+        -
+          section: "SLAP2 data validation"
+          effort: "equal"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0002-0374-2005"
+      is_admin: false
+      from_asset: false
+    -
+      id: "matthew-james-davis"
+      name: "Matthew James Davis"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82d1_67002339a70b05d80bfeca2c_Matthew_Davis_SQUARE%2520WHITE.jpeg"
+      orcid: "0000-0001-9147-3353"
+      email: "mattjdavis@gmail.com"
+      affiliations:
+        - "Allen Institute for Neural Dynamics, Seattle, WA"
+      roles:
+        - "Data curation"
+        - "Methodology"
+        - "Software"
+        - "Validation"
+        - "Visualization"
+        - "Writing – original draft"
+        - "Writing – review & editing"
+      credit_levels:
+        -
+          role: "Data curation"
+          level: "equal"
+          description: "Ran HCR processing across the mice (fusion, segmentation, round registration, spot detection, autocoreg, co-registration). Built the dataset index and published the public hcr-release assets."
+        -
+          role: "Methodology"
+          level: "equal"
+          description: "Refined the HCR co-registration method) and the GMM-based inhibitory class/subclass/subtype scheme"
+        -
+          role: "Software"
+          level: "lead"
+          description: "Wrote the ophys–HCR co-registration capsules and pipeline, the cell-typing package (hcr-unmix-to-cells), the release packaging (hcr-data-packaging) and the P3 analysis code. Co-developed ophys-zstack-to-fov and ophys-zstack-segmentation."
+        -
+          role: "Validation"
+          level: "equal"
+          description: "Audited and fixed cz-stack registration (found the unregistered volume averaging), diagnosed autocoreg failures, checked spot detection against the pipeline, and cross-checked co-registration."
+        -
+          role: "Visualization"
+          level: "equal"
+          description: "Analysis figures and the Neuroglancer views of co-registered cell types. Use Lead if you make the paper figures."
+        -
+          role: "Writing – original draft"
+          level: "equal"
+          description: "Methods for HCR processing, co-registration and cell typing."
+        -
+          role: "Writing – review & editing"
+          level: "equal"
+      section_contributions:
+        -
+          section: "Data sharing infrastructure"
+          effort: "equal"
+        -
+          section: "Spatial transcriptomic processing"
+          effort: "lead"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0001-9147-3353"
+      is_admin: false
+      from_asset: false
+    -
+      id: "carson-berry"
+      name: "Carson Berry"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b829c_66fb36184575dca531034d76_Carson_Berry_SQUARE%2520WHITE.jpeg"
+      orcid: "0000-0002-5905-8202"
+      email: "carson.berry@allensinstitute.org"
+      affiliations:
+        - "Allen Institute for Neural Dynamics, Seattle, WA"
+      roles:
+        - "Data curation"
+        - "Resources"
+        - "Software"
+        - "Validation"
+        - "Writing – review & editing"
+      credit_levels:
+        -
+          role: "Data curation"
+          level: "equal"
+          description: "Built and updated data and metadata system for HCR data processing."
+        -
+          role: "Resources"
+          level: "equal"
+          description: "Manage HCR data storage on premise and built/maintain S3 uploader."
+        -
+          role: "Software"
+          level: "lead"
+          description: "HCR processing data processing pipeline lead."
+        -
+          role: "Validation"
+          level: "equal"
+          description: "Comprehensively tested HCR data processing methods."
+        -
+          role: "Writing – review & editing"
+          level: "supporting"
+      section_contributions:
+        -
+          section: "Spatial transcriptomic processing"
+          effort: "equal"
+      timeline:
+        joined: "2022-01-31"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0002-5905-8202"
+      is_admin: false
+      from_asset: false
+    -
+      id: "jinho-kim"
+      name: "Jinho Kim"
+      avatar_url: "https://cdn.prod.website-files.com/691fabdb8ba70248dd5b7fa8/691fabdb8ba70248dd5b82a4_66fb369bbaa66fe79390030f_Jinho_Kim_SQUARE%2520WHITE.jpeg"
+      orcid: "0000-0001-8711-960X"
+      email: "jinho.kim@alleninstitute.org"
+      affiliations:
+        - "Allen Institute for Neural Dynamics, Seattle, WA"
+      roles:
+        - "Software"
+      credit_levels:
+        -
+          role: "Software"
+          level: "equal"
+          description: "Developed and applied the automated co-registration protocol between in vivo calcium imaging and lightsheet HCR"
+      section_contributions:
+        -
+          section: "Mesoscope data validation"
+          effort: "supporting"
+        -
+          section: "Spatial transcriptomic processing"
+          effort: "equal"
+        -
+          section: "Mesoscope data processing"
+          effort: "equal"
+      timeline:
+        joined: "2022-03-28"
+        left: "2026-10-30"
+      social_links:
+        -
+          platform: "orcid"
+          url: "https://orcid.org/0000-0001-8711-960X"
       is_admin: false
       from_asset: false
   affiliations: []
