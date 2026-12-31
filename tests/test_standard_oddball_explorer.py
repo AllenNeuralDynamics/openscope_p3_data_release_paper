@@ -142,7 +142,7 @@ def test_manuscript_figure9_and_supplement6_are_distinct() -> None:
         < manuscript.index("# Supplementary Figure 6:")
         < manuscript.index(":label: fig-neuropixels-event-responses")
     )
-    assert "[Figure 9](#fig-standard-oddball-responses)" in manuscript
+    assert "[Figure 11](#fig-standard-oddball-responses)" in manuscript
     assert "[Supplementary Figure 6](#fig-neuropixels-event-responses)" in manuscript
 
 

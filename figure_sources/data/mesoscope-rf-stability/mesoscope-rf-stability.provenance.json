@@ -1,0 +1,420 @@
+{
+  "description": "Mesoscope receptive-field stability intermediate: gated cross-validated RF-center displacement per animal, plane and session pair for 10 mice, and three example VISl_5 cells of mouse 843000 across eight sessions.",
+  "generator": "scripts/extract_mesoscope_rf_stability.py",
+  "retrieved": "2026-12-07",
+  "pipeline": {
+    "repository": "https://github.com/Dedalus9/openscope-ophys-qc",
+    "commit": "712680f0aea03fc0b601cfa6b1cbc34069c9e12b",
+    "code": [
+      "scripts/rf_mapping_pipeline/generate_gated_displacement_days_apart_by_area.py",
+      "scripts/rf_mapping_pipeline/generate_displacement_bias_corrected_figures.py"
+    ],
+    "toolbox": {
+      "package": "toolboxes.rf_analysis_toolbox",
+      "run_script": "run_scripts/drift_raster_trace_catalog.py",
+      "commit": "adbbffbb556e92893076ac249628373c3ef56ca2"
+    },
+    "methods": "https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195"
+  },
+  "parameters": {
+    "rf_variant": "gabor_window",
+    "n_partitions": 6,
+    "displacement_runs": {
+      "input_root": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor",
+      "half_run": "rf_field_temporal_halves__20261025__run_001",
+      "cells_run": "rf_field_gabor_window__20261109__run_001"
+    },
+    "day_bin_edges": [
+      0,
+      3,
+      6,
+      9,
+      15,
+      40
+    ],
+    "gate": {
+      "name": "permissive",
+      "statistic": "odd/even split-half map correlation on both days",
+      "null": "correlation of half-difference maps across days, 75th percentile",
+      "gate_threshold": 0.14845430748836852,
+      "retained_fraction": 0.5158613383556
+    },
+    "examples": {
+      "animal": "843000",
+      "plane": "VISl_5",
+      "rois": [
+        24,
+        104,
+        134
+      ],
+      "dates": [
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-17",
+        "2026-03-18",
+        "2026-03-19",
+        "2026-03-20"
+      ],
+      "rf_near_radius_deg": 15.0,
+      "signal": "observed dF/F"
+    }
+  },
+  "results": {
+    "gate_threshold": 0.14845430748836852,
+    "retained_fraction": 0.5158613383556,
+    "n_finite_pairs": 152919,
+    "n_gated_pairs": 78885,
+    "examples": [
+      {
+        "roi_id": 24,
+        "centers_deg": [
+          [
+            3.9700000286102295,
+            9.039999961853027
+          ],
+          [
+            -1.5099999904632568,
+            12.229999542236328
+          ],
+          [
+            9.579999923706055,
+            10.569999694824219
+          ],
+          [
+            8.100000381469727,
+            9.369999885559082
+          ],
+          [
+            8.470000267028809,
+            12.15999984741211
+          ],
+          [
+            7.320000171661377,
+            12.5600004196167
+          ],
+          [
+            4.820000171661377,
+            12.920000076293945
+          ],
+          [
+            8.0600004196167,
+            15.350000381469727
+          ]
+        ],
+        "reliability": [
+          0.5929999947547913,
+          0.37400001287460327,
+          0.6620000004768372,
+          0.6970000267028809,
+          0.75,
+          0.7549999952316284,
+          0.6759999990463257,
+          0.8019999861717224
+        ],
+        "n_trials": [
+          105,
+          120,
+          135,
+          105,
+          120,
+          120,
+          90,
+          105
+        ]
+      },
+      {
+        "roi_id": 104,
+        "centers_deg": [
+          [
+            16.899999618530273,
+            5.159999847412109
+          ],
+          [
+            11.979999542236328,
+            3.569999933242798
+          ],
+          [
+            21.0,
+            4.590000152587891
+          ],
+          [
+            13.470000267028809,
+            0.9599999785423279
+          ],
+          [
+            16.540000915527344,
+            3.430000066757202
+          ],
+          [
+            14.770000457763672,
+            3.2699999809265137
+          ],
+          [
+            14.279999732971191,
+            4.559999942779541
+          ],
+          [
+            15.819999694824219,
+            5.590000152587891
+          ]
+        ],
+        "reliability": [
+          0.47200000286102295,
+          0.5149999856948853,
+          0.5429999828338623,
+          0.6140000224113464,
+          0.6769999861717224,
+          0.6100000143051147,
+          0.515999972820282,
+          0.6430000066757202
+        ],
+        "n_trials": [
+          90,
+          105,
+          105,
+          105,
+          120,
+          90,
+          75,
+          90
+        ]
+      },
+      {
+        "roi_id": 134,
+        "centers_deg": [
+          [
+            17.549999237060547,
+            -1.6699999570846558
+          ],
+          [
+            6.789999961853027,
+            -1.5
+          ],
+          [
+            14.029999732971191,
+            -1.3300000429153442
+          ],
+          [
+            13.229999542236328,
+            -1.649999976158142
+          ],
+          [
+            11.829999923706055,
+            -1.899999976158142
+          ],
+          [
+            9.84000015258789,
+            -1.5499999523162842
+          ],
+          [
+            9.6899995803833,
+            0.8399999737739563
+          ],
+          [
+            10.319999694824219,
+            0.7599999904632568
+          ]
+        ],
+        "reliability": [
+          0.6320000290870667,
+          0.7160000205039978,
+          0.5929999947547913,
+          0.6159999966621399,
+          0.628000020980835,
+          0.5960000157356262,
+          0.6859999895095825,
+          0.5860000252723694
+        ],
+        "n_trials": [
+          120,
+          105,
+          105,
+          105,
+          120,
+          105,
+          135,
+          135
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "path": "documentation/experiment_documentation/openscope_rf_session_inventory.csv",
+        "bytes": 554759,
+        "sha256": "04f3f27fd5b332e71d1c03764c11066dc07be38d6066837a3e41222ce1b958e9"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-03.npz",
+        "bytes": 9609662,
+        "sha256": "b265953dc11ca266ad5fae2c0df39047dd716b0052b9342203b274ef2ff45acc"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-04.npz",
+        "bytes": 9611345,
+        "sha256": "8466a7ca73373b48e226f5fd32e4e5f9d9cebce711e643e3527aada4f47c5526"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-10.npz",
+        "bytes": 9608872,
+        "sha256": "672ff42e3d053eb13321bb55f572ff2bb6bfff16bf4faa7276e240982f08e8d4"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-11.npz",
+        "bytes": 9608569,
+        "sha256": "6515433f361f1421ae01d875c338e9cf82c6d1b71d805575917930d1a6a52b4f"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-17.npz",
+        "bytes": 9613884,
+        "sha256": "de16bf36ada14b88e0aff31d614d7ab7326e43736b72d7cab6c45e4e143e271a"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-18.npz",
+        "bytes": 9614683,
+        "sha256": "5cc1a7586c420abd86820ee4082fa4166991b85bab87e39c408ed8af179e8082"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-19.npz",
+        "bytes": 9614893,
+        "sha256": "8e138aeb403be7ad8217df758fc7a670a5fabd9aa0ebfad29d9101617bb87597"
+      },
+      {
+        "path": "experimental_outputs/figures/stimulus_sorted_rasters/843000/stimulus_sorted_rasters__20261102__run_001/cache/VISl_5__2026-03-20.npz",
+        "bytes": 9609022,
+        "sha256": "3565553ea5b16d4186e48565807c052254731be7205644f3fc5aba10e8bb0887"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/832700/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 511851,
+        "sha256": "7330c029abeb4ee8a7d30029265859e8a04cdaf67b57dbd1c9fa4ec0c7c0a0cb"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/837568/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 3290405,
+        "sha256": "6954fd3d870eb47558c8e7e1d82e12ad840b37ecf9f842e2585d02509a7618e7"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/839909/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 305233,
+        "sha256": "ab24719d730d04af7ed3db28a7a8d6bef447d0ebd58e6ea0847f097e31f5ae02"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/842971/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 381868,
+        "sha256": "ba6e40388e45821c6a92533d2e10c6f0592d2c30b7243473795a6fb99c7ee44b"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/843000/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 5008752,
+        "sha256": "f87d4655762ed00995b72abdde236e9d6ce9ac41988c51548ac06820eed2eda5"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/843000/rf_field_gabor_window_partitions__20261109__run_001/rf_field_partition_maps.npz",
+        "bytes": 16927131,
+        "sha256": "e288646719c38ecbee641e6593e85509f476da6794f3bc9aead2945f4600fb1c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/843001/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 4088259,
+        "sha256": "32800e593aad68d78040c87b4588182ce6de929235ab604e7bce3572c1d1841b"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/845342/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 2887279,
+        "sha256": "6e57de520f96458cbf8581e9fe0be2370551a8ce44168e297e5302ef02272378"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/846289/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 3719088,
+        "sha256": "902b567e28f87330913d8be0b0fe319ecb85e79c3e6b493437aea9c6cf63b355"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/850399/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 2211021,
+        "sha256": "e1a19496871cca145cfbf81cbc3682ca38585e2da0a4ad436e12cf933d0c0bfe"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session/853137/rf_field_gabor_window__20261109__run_001/rf_field_cells.csv",
+        "bytes": 4392536,
+        "sha256": "0231bfe48a8d2c95d2b30fefd30054f594d2feff0a2e33817019d69148d48998"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/832700/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 754912,
+        "sha256": "195922c1d82ab49ae29dc7835f9b604e7f642cbdfabb31690c0685e8cd917974"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/837568/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 4516106,
+        "sha256": "fb22d0418ff565df676a8929486717bc0eb488fb79805b62aaa12ba9ee74ce66"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/839909/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 394397,
+        "sha256": "e50454658c51317b559080aa23501e231fede7366f5edbcf045a211627461b27"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/842971/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 546423,
+        "sha256": "e554248d24f08bae823a3426e261aa9a46c4577fbfa73a43b7e0db7176838e5f"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/843000/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 6631915,
+        "sha256": "51b21fed79f1869ee94d59b9e9e1faf08340fcd96c5bb248f049e1169be33f7c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/843001/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 5536602,
+        "sha256": "95c855d2eca2074665001839a6efcce925360003c94742b93eb9f5146dad0bd4"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/845342/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 3909219,
+        "sha256": "15ce79bfab94abaf9596c22e707495052efc8b8ed294423a9b607b1d2862c745"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/846289/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 4858234,
+        "sha256": "66433d4e899d0c87917860c3a9854a00a355e2c50272df64945525e03b078248"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/850399/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 2939422,
+        "sha256": "98448ad0ac01c6dc4de9a1e9558ea942a2aa333714bce700c7f9e7f978cafb3b"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/cka_cross_session_k6shadow_gabor/853137/rf_field_temporal_halves__20261025__run_001/rf_field_half_maps.npz",
+        "bytes": 5853169,
+        "sha256": "7db06d129cc18c856b28f813453cee27ad41017a32ff24998a3f88e66655da12"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/rf_quadratic_koopman/843000/frozen_cell_manifest__20261019__run_001/manifest.json",
+        "bytes": 6859,
+        "sha256": "7da3f8c2724369d4f38a567567078392d62554a6fc8f23a8409053c6c8dade8c"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/stimulus_sorted_rasters/843000/gabor_center_traces__20261124__run_001/rf_center_traces__gabor_window__observed__VISl_5__roi0024.npz",
+        "bytes": 5135,
+        "sha256": "8f0782320b316ee88dd1dee970bafea56a7a011427fdb6f90237d84ec6cedf9e"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/stimulus_sorted_rasters/843000/gabor_center_traces__20261124__run_001/rf_center_traces__gabor_window__observed__VISl_5__roi0104.npz",
+        "bytes": 5141,
+        "sha256": "0fc79cfd7996ea25eb1f0e7f27ce6db06e49bd1f7debff9944ef463d6d982432"
+      },
+      {
+        "path": "experimental_outputs/numerical_outputs/stimulus_sorted_rasters/843000/gabor_center_traces__20261124__run_001/rf_center_traces__gabor_window__observed__VISl_5__roi0134.npz",
+        "bytes": 5135,
+        "sha256": "55d2bda3c456df84d28723695379178170d3c3b08339861f6c3e6d6a90c5a2db"
+      }
+    ]
+  },
+  "output": {
+    "path": "figure_sources/data/mesoscope-rf-stability/mesoscope-rf-stability.h5",
+    "bytes": 103426,
+    "sha256": "45b1a9bc0afed9d06fed269d0ee9a7e6abe9dda2d84e77764da0ff3b9bbe6bc3"
+  }
+}

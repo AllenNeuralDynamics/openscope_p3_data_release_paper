@@ -1,4 +1,4 @@
-"""Compact Figure 9 inputs preserve exact floats and avoid analysis-scale tables."""
+"""Compact Figure 11 inputs preserve exact floats and avoid analysis-scale tables."""
 
 import json
 import runpy
