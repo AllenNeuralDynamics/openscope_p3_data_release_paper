@@ -59,8 +59,6 @@ html[data-theme="dark"] .manuscript-wip-inline {
 }
 
 #fig-graphical-abstract {
-  grid-column: body-outset-start / body-outset-end;
-  width: 100%;
   container-type: inline-size;
 }
 
@@ -69,29 +67,22 @@ html[data-theme="dark"] .manuscript-wip-inline {
   padding-bottom: 0 !important;
 }
 
-#fig-recording-session-inventory,
-#fig-behavior-tracking,
-#fig-supp-wavemap,
-#fig-ecephys-qc-dashboard,
-#fig-supp-optotagging-anatomy {
+article > figure.fig-figure:not(.table-hover-source),
+#nwb-file-contents-viewer {
   grid-column: screen-start / screen-end;
   justify-self: center;
+  box-sizing: border-box;
   width: 100%;
   max-width: 1200px;
+  padding-inline: 0.75rem;
 }
 
-#fig-recording-session-inventory > figcaption,
-#fig-behavior-tracking > figcaption,
-#fig-supp-wavemap > figcaption,
-#fig-ecephys-qc-dashboard > figcaption,
-#fig-supp-optotagging-anatomy > figcaption {
+article > figure.fig-figure:not(.table-hover-source) > figcaption {
   max-width: 80ch;
   margin-inline: auto;
 }
 
 #fig-supp-neuropixels-implant-trajectories {
-  width: 100%;
-  max-width: 1800px;
   container-type: inline-size;
 }
 
