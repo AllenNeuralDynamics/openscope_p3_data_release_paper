@@ -329,7 +329,7 @@ Here, the ISI violations ratio is SpikeInterface's contamination estimate (Hill 
 
 #### Optotagging protocol
 
-At the end of every experiment, an optotagging protocol is run during which the cortical surface is stimulated with blue light. In Sst-IRES-Cre/wt;Ai32(RCL-ChR2(H134R)\_EYFP)/wt mice, this protocol allowes us to identify putative Sst+ cortical interneurons by an increase in spiking activity time-locked to laser stimulation (and consequent ChR2 activation). Blue light is delivered by a 473 nm laser (Laser Quantum, model Ciel or Cobolt model 06-MLD). The light source is coupled to a 400 μm diameter fiber optic cable (Thorlabs) or bifurcated fiber bundle (Thorlabs, BFYL4LF01), with the tip(s) positioned such that blue light illuminates the entire cranial window. Two types of stimuli at 3 different light levels are randomly interleaved: a 10 ms pulse, and a 1s raised cosine ramp. For the pulse stimulus, a 0.5 ms ramp is applied at the beginning and end of the pulse. Stimuli are presented at intervals of 1.5 s plus a uniformly distributed delay between 0 and 0.5 s. Representative laser-aligned responses and session-level yield summaries are shown in [Figure 10](#fig-supp-optotagging-heatmaps).
+At the end of every experiment, an optotagging protocol is run during which the cortical surface is stimulated with blue light. In Sst-IRES-Cre/wt;Ai32(RCL-ChR2(H134R)\_EYFP)/wt mice, this protocol allowes us to identify putative Sst+ cortical interneurons by an increase in spiking activity time-locked to laser stimulation (and consequent ChR2 activation). Blue light is delivered by a 473 nm laser (Laser Quantum, model Ciel or Cobolt model 06-MLD). The light source is coupled to a 400 μm diameter fiber optic cable (Thorlabs) or bifurcated fiber bundle (Thorlabs, BFYL4LF01), with the tip(s) positioned such that blue light illuminates the entire cranial window. Two types of stimuli at 3 different light levels are randomly interleaved: a 10 ms pulse, and a 1s raised cosine ramp. For the pulse stimulus, a 0.5 ms ramp is applied at the beginning and end of the pulse. Stimuli are presented at intervals of 1.5 s plus a uniformly distributed delay between 0 and 0.5 s. Representative laser-aligned responses and session-level yield summaries are shown in [Figure 9](#fig-supp-optotagging-heatmaps).
 
 #### Clearing with life canvas
 
@@ -711,7 +711,7 @@ span −2 to 4 s. Standard-oddball trials use the complete recorded preceding
 interstimulus interval as baseline, sequence trials use the preceding sequence
 element, and sensorimotor trials use the preceding 343 ms of visual flow. To
 exclude the manipulated delay, duration trials use the earlier unmanipulated
-interval from row i−2 `stop_time` to row i−1 `start_time`, matching Figure 12.
+interval from row i−2 `stop_time` to row i−1 `start_time`, matching Figure 11.
 Standard-oddball events are matched to the same physical event in both repeats
 of standard control C1, sequence events to sequential control C2, duration events
 to the same delay or omission in jitter control C3, and sensorimotor events to the
@@ -769,7 +769,7 @@ strongest mesoscope session, 843000, retains 35, 34, 35, and 35 trials across th
 four event types. Neuropixels 848387 retains 137 of 140 trials with 33 in its
 weakest event type, and 830794 retains 124 with 29. In contrast, 830846, used in
 the previously released Figure 10, averages 1.12 cm/s with a median of 0.00 and
-retains 2, 4, 4, and 4 trials; Figure 12 therefore uses mouse 830794. Availability
+retains 2, 4, 4, and 4 trials; Figure 11 therefore uses mouse 830794. Availability
 is per event type rather than per session: 832691 falls below the minimum only
 for motor halt, and 830849 falls below it for motor omission and the 45° change
 while clearing motor halt and the 90° change. The matched open-loop control
@@ -1362,24 +1362,14 @@ the [committed source snapshot and provenance](https://github.com/AllenNeuralDyn
 
 ### Receptive-field stability across sessions
 
-The mesoscope cohort also allows receptive fields of the same cells to be compared across days. For the registered VISp and VISl ROIs of all 10 mice, a receptive-field map was estimated on each session from the local Gabor-patch responses and its center was tracked across sessions ([Figure 9](#fig-mesoscope-rf-stability)). Because a single-day center estimate is noisy, displacement between two sessions was estimated from two independent temporal halves of each session, which removes the within-day noise contribution from the squared displacement, and only cell-days whose receptive field reproduced within the day (split-half correlation above a noise-only null; about 52% of cell-day pairs) were kept. Under this permissive gate, the across-animal mean squared displacement grows with the time between sessions, from approximately 10 deg² at 1–3 days to 24 deg² at 16–40 days in VISp (10 and 8 animals) and from 25 deg² to 63 deg² in VISl (9 and 7 animals), while the within-day noise reference stays flat ([Figure 9A](#fig-mesoscope-rf-stability)). These are descriptive bin summaries whose animal composition changes across bins, not a paired trend or area-difference test. Example cells show the range of behaviour behind these averages: compact receptive fields whose center moves by a few degrees over weeks while the response to stimuli near the center is retained ([Figure 9B](#fig-mesoscope-rf-stability)).
-
-:::{figure} ./images/figures/generated/mesoscope-rf-stability.svg
-:label: fig-mesoscope-rf-stability
-:alt: Squared receptive-field center displacement against days between sessions for VISp and VISl, and three example VISl cells with position rasters, daily receptive-field maps, and near-center responses across eight sessions.
-:width: 100%
-
-**Receptive-field centers of registered mesoscope ROIs drift slowly over weeks.**
-**A)** Cross-validated squared displacement of the receptive-field (RF) center between pairs of sessions (blue) against the number of days between them, for VISp (left) and VISl (right); grey dashed, the within-day noise reference (squared distance between the two half-session centers, averaged over the two sessions). Session pairs are binned by days apart (bin ranges and number of contributing animals above each panel; x position is the median days apart in the bin). Points are animal means over all gated cell pairs in the bin (one marker per animal); lines are across-animal means with animal-bootstrap 95% confidence intervals (10,000 resamples). Only cell-days whose odd- and even-presentation RF maps correlated above the 75th percentile of a smoothed-noise null (r > 0.15) on both days enter the estimate (51.6% of finite pairs; 10 mice).
-**B)** Three VISl ROIs of mouse 843000 (plane VISl_5) across eight sessions over 17 days. Top of each block: repeat-averaged, baseline-subtracted dF/F per stimulus position (81 positions sorted by azimuth block, then elevation; rows are sessions, each scaled to its own 99.5th percentile) with that session's within-day split-half reliability r; red triangles mark the daily RF center. Middle: the daily RF map (mean of six temporal-partition maps, rectified at zero, shared color scale within a cell) with its center (triangle) and the center coordinates in degrees. Bottom: mean ± 95% CI of the standardized dF/F response to presentations within 15° of that day's RF center (grey band, stimulus on; n, trials). The RF estimator, the reliability gate, the cross-validated displacement estimator, and additional example cells are described in [community discussion #195](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195); the committed per-pair table, example-cell arrays, and provenance are in the [source snapshot](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/mesoscope-rf-stability).
-:::
+The mesoscope cohort also allows receptive fields of the same cells to be compared across days. For the registered VISp and VISl ROIs of all 10 mice, a receptive-field map was estimated on each session from the local Gabor-patch responses and its center was tracked across sessions ([Supplementary Figure 8](#fig-mesoscope-rf-stability)). Because a single-day center estimate is noisy, displacement between two sessions was estimated from two independent temporal halves of each session, which removes the within-day noise contribution from the squared displacement, and only cell-days whose receptive field reproduced within the day (split-half correlation above a noise-only null; about 52% of cell-day pairs) were kept. Under this permissive gate, the across-animal mean squared displacement grows with the time between sessions, from approximately 10 deg² at 1–3 days to 24 deg² at 16–40 days in VISp (10 and 8 animals) and from 25 deg² to 63 deg² in VISl (9 and 7 animals), while the within-day noise reference stays flat ([Supplementary Figure 8A](#fig-mesoscope-rf-stability)). These are descriptive bin summaries whose animal composition changes across bins, not a paired trend or area-difference test. Example cells show the range of behaviour behind these averages: compact receptive fields whose center moves by a few degrees over weeks while the response to stimuli near the center is retained ([Supplementary Figure 8B](#fig-mesoscope-rf-stability)).
 
 ## Cell-type characterization
 
 (fig-supp-optotagging-heatmaps)=
-Optotagging and extracellular waveform structure provide complementary ways to characterize the Neuropixels populations. In the SST-targeted recordings, laser-evoked firing identifies putative optotagged units. [Figure 10](#fig-supp-wavemap) compares regional waveform maps and visual-cortex phenotypes; the optotagging response, overall yield, and anatomical yield serve as controls in [Supplementary Figure 5](#fig-supp-optotagging-anatomy). This functional identification is distinct from spike-sorting quality control and does not by itself describe a unit's response to a visual mismatch.
+Optotagging and extracellular waveform structure provide complementary ways to characterize the Neuropixels populations. In the SST-targeted recordings, laser-evoked firing identifies putative optotagged units. [Figure 9](#fig-supp-wavemap) compares regional waveform maps and visual-cortex phenotypes; the optotagging response, overall yield, and anatomical yield serve as controls in [Supplementary Figure 5](#fig-supp-optotagging-anatomy). This functional identification is distinct from spike-sorting quality control and does not by itself describe a unit's response to a visual mismatch.
 
-WaveMAP groups waveforms independently within six anatomical groups and places putative fast-spiking/PV-like and optotagged SST populations within that waveform space. [Figure 10](#fig-supp-wavemap) combines visual-cortex detail with all six regional embeddings; [Supplementary Figure 3](#fig-supp-wavemap-regions) retains the complete regional waveforms, and [Supplementary Figure 4](#fig-supp-wavemap-composition) shows class composition and enrichment. Waveform communities are not molecular cell identities, and community labels are not shared across regions. Together, these characterizations provide context for the cell-type comparisons in the following mismatch-response analysis. The figures retain their stated analysis-specific quality and tagging criteria, so their class counts should not be equated across analyses.
+WaveMAP groups waveforms independently within six anatomical groups and places putative fast-spiking/PV-like and optotagged SST populations within that waveform space. [Figure 9](#fig-supp-wavemap) combines visual-cortex detail with all six regional embeddings; [Supplementary Figure 3](#fig-supp-wavemap-regions) retains the complete regional waveforms, and [Supplementary Figure 4](#fig-supp-wavemap-composition) shows class composition and enrichment. Waveform communities are not molecular cell identities, and community labels are not shared across regions. Together, these characterizations provide context for the cell-type comparisons in the following mismatch-response analysis. The figures retain their stated analysis-specific quality and tagging criteria, so their class counts should not be equated across analyses.
 
 :::{iframe} ./interactive/wavemap-supplement.html
 :label: fig-supp-wavemap
@@ -1418,7 +1408,7 @@ classifications are not recomputed by the publication build.
 
 ## Standard-oddball responsiveness across recording modalities
 
-[Figure 11](#fig-standard-oddball-responses) illustrates standard-oddball
+[Figure 10](#fig-standard-oddball-responses) illustrates standard-oddball
 responsiveness across Neuropixels, mesoscope calcium imaging, and SLAP2 glutamate
 imaging. Separate example sessions show trial variability and population time
 courses; cohorts quantify two complementary comparisons. Q1 compares the deviant
@@ -1510,7 +1500,7 @@ single trials.
 
 ## Behavioral data analysis across modalities
 
-All three recording modalities include continuous raw behavioral videos together with synchronized running-wheel signals and stimulus-presentation intervals. [Figure 12](#fig-behavior-tracking) presents the available body or behavior, face, eye, and nose camera views for the Neuropixels, mesoscope, and SLAP2 examples, alongside their running profiles and stimulus state. The common timing information makes these records a behavioral context for the neural measurements, rather than a separate acquisition stream without alignment.
+All three recording modalities include continuous raw behavioral videos together with synchronized running-wheel signals and stimulus-presentation intervals. [Figure 11](#fig-behavior-tracking) presents the available body or behavior, face, eye, and nose camera views for the Neuropixels, mesoscope, and SLAP2 examples, alongside their running profiles and stimulus state. The common timing information makes these records a behavioral context for the neural measurements, rather than a separate acquisition stream without alignment.
 
 The released eye-camera videos, NWB-packaged pupil, corneal-reflection, and
 eye-ellipse fits, and likely-blink flags support analyses of behavioral state
@@ -1714,7 +1704,7 @@ class numbers, colors, and embedding distances are not identities shared between
 regions. Waveforms are baseline-subtracted and maximum-absolute-amplitude-normalized;
 the horizontal axis is waveform sample index, not an inferred time calibration.
 The six groups contain 15,155 displayed units from the 22,878-unit, 59-session,
-16-mouse snapshot. Selection thresholds are defined in [Figure 10](#fig-supp-wavemap).
+16-mouse snapshot. Selection thresholds are defined in [Figure 9](#fig-supp-wavemap).
 Regional FS/SST overlays and the different optotagging-yield criterion are shown
 in [Supplementary Figure 5](#fig-supp-optotagging-anatomy). The excluded
 mouse-832691 session (2026-03-25) failed inventory QC because of mouse stress.
@@ -1938,6 +1928,17 @@ pinned asset identifiers and checksums in
 notebook `figure_sources/python/lfp_spectral_mi.ipynb` computes every value and
 exports the plotted data to `figure_sources/data/lfp-spectral-mi-standard.json`,
 from which the figure is drawn.
+:::
+
+:::{figure} ./images/figures/generated/mesoscope-rf-stability.svg
+:label: fig-mesoscope-rf-stability
+:enumerated: false
+:alt: Squared receptive-field center displacement against days between sessions for VISp and VISl, and three example VISl cells with position rasters, daily receptive-field maps, and near-center responses across eight sessions.
+:width: 100%
+
+**Supplementary Figure 8.** **Receptive-field centers of registered mesoscope ROIs drift slowly over weeks.**
+**A)** Cross-validated squared displacement of the receptive-field (RF) center between pairs of sessions (blue) against the number of days between them, for VISp (left) and VISl (right); grey dashed, the within-day noise reference (squared distance between the two half-session centers, averaged over the two sessions). Session pairs are binned by days apart (bin ranges and number of contributing animals above each panel; x position is the median days apart in the bin). Points are animal means over all gated cell pairs in the bin (one marker per animal); lines are across-animal means with animal-bootstrap 95% confidence intervals (10,000 resamples). Only cell-days whose odd- and even-presentation RF maps correlated above the 75th percentile of a smoothed-noise null (r > 0.15) on both days enter the estimate (51.6% of finite pairs; 10 mice).
+**B)** Three VISl ROIs of mouse 843000 (plane VISl_5) across eight sessions over 17 days. Top of each block: repeat-averaged, baseline-subtracted dF/F per stimulus position (81 positions sorted by azimuth block, then elevation; rows are sessions, each scaled to its own 99.5th percentile) with that session's within-day split-half reliability r; red triangles mark the daily RF center. Middle: the daily RF map (mean of six temporal-partition maps, rectified at zero, shared color scale within a cell) with its center (triangle) and the center coordinates in degrees. Bottom: mean ± 95% CI of the standardized dF/F response to presentations within 15° of that day's RF center (grey band, stimulus on; n, trials). The RF estimator, the reliability gate, the cross-validated displacement estimator, and additional example cells are described in [community discussion #195](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195); the committed per-pair table, example-cell arrays, and provenance are in the [source snapshot](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/mesoscope-rf-stability).
 :::
 
 # Supplementary Text 1: Published oddball paradigms and sampling ranges
