@@ -69,17 +69,16 @@ html[data-theme="dark"] .manuscript-wip-inline {
 
 article > figure.fig-figure:not(.table-hover-source),
 #nwb-file-contents-viewer {
-  grid-column: screen-start / screen-end;
-  justify-self: center;
-  box-sizing: border-box;
+  grid-column: body-start / body-end;
+  justify-self: stretch;
   width: 100%;
-  max-width: 1200px;
-  padding-inline: 0.75rem;
+  max-width: none;
 }
 
 article > figure.fig-figure:not(.table-hover-source) > figcaption {
-  max-width: 80ch;
-  margin-inline: auto;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
 }
 
 #fig-supp-neuropixels-implant-trajectories {
@@ -114,7 +113,8 @@ article > figure.fig-figure:not(.table-hover-source) > figcaption {
 
 article > figure:not(.table-hover-source) img {
   display: block;
-  max-width: min(100%, 1200px);
+  width: 100%;
+  max-width: 100%;
   height: auto;
   margin-inline: auto;
 }
