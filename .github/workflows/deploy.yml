@@ -48,11 +48,11 @@ jobs:
         timeout-minutes: 2
         run: git --no-pager diff --exit-code --name-only -- interactive images/figures/generated figure_sources/media/optotagging/optotagging-static-composite.svg
 
-      - name: Describe mesoscope SVG drift
+      - name: Describe generated figure drift
         if: failure() && steps.generated-figures.outcome == 'failure'
         shell: pwsh
         run: |
-          git --no-pager diff --unified=1 -- images/figures/generated/figure-06-unit-extraction-mesoscope.svg |
+          git --no-pager diff --unified=1 -- interactive images/figures/generated figure_sources/media/optotagging/optotagging-static-composite.svg |
             ForEach-Object { if ($_.Length -gt 300) { $_.Substring(0, 200) + ' ... [long SVG line]' } else { $_ } } |
             Select-Object -First 150
 
