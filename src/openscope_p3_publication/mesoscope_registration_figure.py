@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 
 import h5py
@@ -396,6 +397,15 @@ def build_figure(data: dict) -> plt.Figure:
     return fig
 
 
+def _normalize_path_signed_zero(svg: str) -> str:
+    """Replace signed zero (-0) in SVG path data so marker paths match across libm builds."""
+    return re.sub(
+        r' d="([^"]+)"',
+        lambda m: ' d="' + re.sub(r"(?<=[ ,])-0(?=[ ,]|$)", "0", m.group(1)) + '"',
+        svg,
+    )
+
+
 def write_mesoscope_registration_svg(
     output: Path = OUTPUT_PATH, data_path: Path = DATA_PATH
 ) -> Path:
@@ -409,6 +419,7 @@ def write_mesoscope_registration_svg(
     svg = canonical_svg_images(buffer.getvalue())
     svg = normalize_figure_svg(svg)
     svg = stable_svg_ids(svg, "mesoscope-reg")
+    svg = _normalize_path_signed_zero(svg)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(svg, encoding="utf-8", newline="\n")
     return output

@@ -158,4 +158,6 @@ def test_svg_is_deterministic_and_normalized(tmp_path: Path) -> None:
     letters = [node for node in root.iter(f"{SVG_NS}text") if node.get("data-panel-letter")]
     assert sorted(node.get("data-panel-letter") for node in letters) == ["A", "B"]
     assert all("Arial" in node.get("font-family", "") for node in root.iter(f"{SVG_NS}text"))
-    assert not re.search(r'id="(?:p|m)[0-9a-f]{10}"', first.read_text(encoding="utf-8"))
+    svg_text = first.read_text(encoding="utf-8")
+    assert not re.search(r'id="(?:p|m)[0-9a-f]{10}"', svg_text)
+    assert not re.search(r' d="[^"]*(?<=[ ,])-0(?=[ ,"])', svg_text)

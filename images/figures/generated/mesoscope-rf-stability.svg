@@ -240,7 +240,7 @@
    </g>
    <g id="PathCollection_4">
     <defs>
-     <path id="mesoscope-rf-5" d="M -0 3.316625  L 3.316625 0  L 0 -3.316625  L -3.316625 -0  z " />
+     <path id="mesoscope-rf-5" d="M 0 3.316625  L 3.316625 0  L 0 -3.316625  L -3.316625 0  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-5" x="143.671493" y="235.324743" style="fill: #4477aa; fill-opacity: 0.5" />
@@ -251,7 +251,7 @@
    </g>
    <g id="PathCollection_5">
     <defs>
-     <path id="mesoscope-rf-6" d="M -0 2.345208  L 2.345208 -2.345208  L -2.345208 -2.345208  z " />
+     <path id="mesoscope-rf-6" d="M 0 2.345208  L 2.345208 -2.345208  L -2.345208 -2.345208  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-6" x="146.838914" y="228.512815" style="fill: #4477aa; fill-opacity: 0.5" />
@@ -285,7 +285,7 @@
    </g>
    <g id="PathCollection_8">
     <defs>
-     <path id="mesoscope-rf-9" d="M -2.345208 -0  L 2.345208 2.345208  L 2.345208 -2.345208  z " />
+     <path id="mesoscope-rf-9" d="M -2.345208 0  L 2.345208 2.345208  L 2.345208 -2.345208  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-9" x="156.341176" y="231.216892" style="fill: #4477aa; fill-opacity: 0.5" />
@@ -308,7 +308,7 @@
    </g>
    <g id="PathCollection_10">
     <defs>
-     <path id="mesoscope-rf-11" d="M 0 -2.345208  L -0.526532 -0.724709  L -2.230425 -0.724709  L -0.851947 0.276814  L -1.378479 1.897313  L -0 0.89579  L 1.378479 1.897313  L 0.851947 0.276814  L 2.230425 -0.724709  L 0.526532 -0.724709  z " />
+     <path id="mesoscope-rf-11" d="M 0 -2.345208  L -0.526532 -0.724709  L -2.230425 -0.724709  L -0.851947 0.276814  L -1.378479 1.897313  L 0 0.89579  L 1.378479 1.897313  L 0.851947 0.276814  L 2.230425 -0.724709  L 0.526532 -0.724709  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-11" x="162.676018" y="198.415565" style="fill: #4477aa; fill-opacity: 0.5" />
@@ -364,7 +364,7 @@
    </g>
    <g id="PathCollection_14">
     <defs>
-     <path id="mesoscope-rf-16" d="M -0 3.316625  L 3.316625 0  L 0 -3.316625  L -3.316625 -0  z " />
+     <path id="mesoscope-rf-16" d="M 0 3.316625  L 3.316625 0  L 0 -3.316625  L -3.316625 0  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-16" x="143.671493" y="133.875463" style="fill: #737373; fill-opacity: 0.5" />
@@ -375,7 +375,7 @@
    </g>
    <g id="PathCollection_15">
     <defs>
-     <path id="mesoscope-rf-17" d="M -0 2.345208  L 2.345208 -2.345208  L -2.345208 -2.345208  z " />
+     <path id="mesoscope-rf-17" d="M 0 2.345208  L 2.345208 -2.345208  L -2.345208 -2.345208  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-17" x="146.838914" y="125.563509" style="fill: #737373; fill-opacity: 0.5" />
@@ -409,7 +409,7 @@
    </g>
    <g id="PathCollection_18">
     <defs>
-     <path id="mesoscope-rf-20" d="M -2.345208 -0  L 2.345208 2.345208  L 2.345208 -2.345208  z " />
+     <path id="mesoscope-rf-20" d="M -2.345208 0  L 2.345208 2.345208  L 2.345208 -2.345208  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-20" x="156.341176" y="127.983273" style="fill: #737373; fill-opacity: 0.5" />
@@ -432,7 +432,7 @@
    </g>
    <g id="PathCollection_20">
     <defs>
-     <path id="mesoscope-rf-22" d="M 0 -2.345208  L -0.526532 -0.724709  L -2.230425 -0.724709  L -0.851947 0.276814  L -1.378479 1.897313  L -0 0.89579  L 1.378479 1.897313  L 0.851947 0.276814  L 2.230425 -0.724709  L 0.526532 -0.724709  z " />
+     <path id="mesoscope-rf-22" d="M 0 -2.345208  L -0.526532 -0.724709  L -2.230425 -0.724709  L -0.851947 0.276814  L -1.378479 1.897313  L 0 0.89579  L 1.378479 1.897313  L 0.851947 0.276814  L 2.230425 -0.724709  L 0.526532 -0.724709  z " />
     </defs>
     <g clip-path="url(#mesoscope-rf-66)">
      <use xlink:href="#mesoscope-rf-22" x="162.676018" y="123.073955" style="fill: #737373; fill-opacity: 0.5" />
@@ -6041,7 +6041,7 @@
    </g>
    <g id="line2d_615">
     <defs>
-     <path id="mesoscope-rf-59" d="M -0 3.535534  L 3.535534 0  L 0 -3.535534  L -3.535534 -0  z " style="stroke: #595959; stroke-linejoin: miter" />
+     <path id="mesoscope-rf-59" d="M 0 3.535534  L 3.535534 0  L 0 -3.535534  L -3.535534 0  z " style="stroke: #595959; stroke-linejoin: miter" />
     </defs>
     <g>
      <use xlink:href="#mesoscope-rf-59" x="691.016923" y="335.31625" style="fill: #595959; stroke: #595959; stroke-linejoin: miter" />
@@ -6052,7 +6052,7 @@
    </g>
    <g id="line2d_616">
     <defs>
-     <path id="mesoscope-rf-60" d="M -0 2.5  L 2.5 -2.5  L -2.5 -2.5  z " style="stroke: #595959; stroke-linejoin: miter" />
+     <path id="mesoscope-rf-60" d="M 0 2.5  L 2.5 -2.5  L -2.5 -2.5  z " style="stroke: #595959; stroke-linejoin: miter" />
     </defs>
     <g>
      <use xlink:href="#mesoscope-rf-60" x="759.956923" y="323.315625" style="fill: #595959; stroke: #595959; stroke-linejoin: miter" />
@@ -6085,7 +6085,7 @@
    </g>
    <g id="line2d_619">
     <defs>
-     <path id="mesoscope-rf-63" d="M -2.5 -0  L 2.5 2.5  L 2.5 -2.5  z " style="stroke: #595959; stroke-linejoin: miter" />
+     <path id="mesoscope-rf-63" d="M -2.5 0  L 2.5 2.5  L 2.5 -2.5  z " style="stroke: #595959; stroke-linejoin: miter" />
     </defs>
     <g>
      <use xlink:href="#mesoscope-rf-63" x="828.896923" y="335.31625" style="fill: #595959; stroke: #595959; stroke-linejoin: miter" />
@@ -6107,7 +6107,7 @@
    </g>
    <g id="line2d_621">
     <defs>
-     <path id="mesoscope-rf-65" d="M 0 -2.5  L -0.561285 -0.772542  L -2.377641 -0.772542  L -0.908178 0.295085  L -1.469463 2.022542  L -0 0.954915  L 1.469463 2.022542  L 0.908178 0.295085  L 2.377641 -0.772542  L 0.561285 -0.772542  z " style="stroke: #595959; stroke-linejoin: bevel" />
+     <path id="mesoscope-rf-65" d="M 0 -2.5  L -0.561285 -0.772542  L -2.377641 -0.772542  L -0.908178 0.295085  L -1.469463 2.022542  L 0 0.954915  L 1.469463 2.022542  L 0.908178 0.295085  L 2.377641 -0.772542  L 0.561285 -0.772542  z " style="stroke: #595959; stroke-linejoin: bevel" />
     </defs>
     <g>
      <use xlink:href="#mesoscope-rf-65" x="897.836923" y="335.31625" style="fill: #595959; stroke: #595959; stroke-linejoin: bevel" />
