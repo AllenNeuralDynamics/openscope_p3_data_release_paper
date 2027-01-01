@@ -2228,8 +2228,8 @@ def test_static_inventory_and_behavior_fit_available_width() -> None:
     publication_styles = (REPO_ROOT / "styles.css").read_text(encoding="utf-8")
     assert "article > figure.fig-figure:not(.table-hover-source)" in publication_styles
     assert "#nwb-file-contents-viewer" in publication_styles
-    assert "grid-column: screen-start / screen-end" in publication_styles
-    assert "max-width: 80ch" in publication_styles
+    assert "grid-column: body-start / body-end" in publication_styles
+    assert "max-width: none" in publication_styles
     for name in ("data-explorer.css", "behavior-viewer.css", "optotagging-heatmaps.css"):
         stylesheet = (REPO_ROOT / "figure_sources/javascript" / name).read_text(encoding="utf-8")
         assert "min-width: 900px" not in stylesheet
