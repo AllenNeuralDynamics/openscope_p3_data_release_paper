@@ -11,7 +11,7 @@ import pytest
 from openscope_p3_publication.pdf_export import REPO_ROOT, prepare_pdf_assets, verify_pdf
 
 
-def test_pdf_manifest_preserves_literature_without_processing_figures(tmp_path: Path) -> None:
+def test_pdf_manifest_preserves_literature_and_nwb_tables(tmp_path: Path) -> None:
     data = tmp_path / "figure_sources" / "data"
     data.mkdir(parents=True)
     rows = [
@@ -22,14 +22,37 @@ def test_pdf_manifest_preserves_literature_without_processing_figures(tmp_path: 
     source = data / "other-oddball-studies.csv"
     with source.open("w", encoding="utf-8", newline="") as stream:
         csv.writer(stream).writerows(rows)
+    javascript = tmp_path / "figure_sources" / "javascript"
+    javascript.mkdir()
+    shutil.copyfile(
+        REPO_ROOT / "figure_sources" / "javascript" / "nwb-file-contents.html",
+        javascript / "nwb-file-contents.html",
+    )
     manifest_path = prepare_pdf_assets(tmp_path)
     first = manifest_path.read_bytes()
     manifest = json.loads(first)
     assert manifest["literature"]["rows"] == rows
     assert manifest["literature"]["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    tables = manifest["nwb_contents"]
+    assert [table["heading"] for table in tables] == [
+        "Common fields", "Neuropixels-specific fields", "Mesoscope-specific fields",
+        "SLAP2-specific fields",
+    ]
+    assert all(
+        table["rows"][0] == ["Name", "Description", "Format", "NWB Path"] for table in tables
+    )
+    assert tables[0]["rows"][1][0] == "Session identity"
+    assert "nwbfile.session_id" in tables[0]["rows"][1][3]
     assert "figures" not in manifest
     assert list(manifest_path.parent.iterdir()) == [manifest_path]
     assert prepare_pdf_assets(tmp_path).read_bytes() == first
+    template = javascript / "nwb-file-contents.html"
+    template.write_text(
+        template.read_text(encoding="utf-8").replace("<th>NWB Path</th>", "<th>Path</th>", 1),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="four valid static tables"):
+        prepare_pdf_assets(tmp_path)
 
 
 def run_node_check(code: str) -> dict:
@@ -256,6 +279,38 @@ console.log(JSON.stringify({values, serialized: JSON.stringify(tree)}));
         assert value in result["values"]
     assert "table.header" in result["serialized"]
     assert "tablex" not in result["serialized"]
+
+
+def test_print_nwb_contents_preserves_fields_and_paths() -> None:
+    result = run_node_check("""
+import {preparePrintTree} from './pdf/print.mjs';
+const tree = {children: [{type: 'container', kind: 'figure',
+  identifier: 'nwb-file-contents-viewer', children: [
+    {type: 'iframe', src: './interactive/nwb-file-contents.html', children: []},
+    {type: 'caption', children: [{type: 'text', value: 'Supplementary Table 2.'}]},
+  ]}]};
+const nwb_contents = ['Common', 'Neuropixels', 'Mesoscope', 'SLAP2'].map(name => ({
+  heading: `${name} fields`,
+  rows: [['Name', 'Description', 'Format', 'NWB Path'],
+    [`${name} field`, `${name} description`, `${name} format`, `nwbfile.${name}["value"]`]],
+}));
+preparePrintTree(tree, {nwb_contents});
+const paths = [];
+function visit(node) {
+  if (node.type === 'inlineCode') paths.push(node.value);
+  (node.children ?? []).forEach(visit);
+}
+visit(tree);
+console.log(JSON.stringify({serialized: JSON.stringify(tree), paths}));
+""")
+    for name in ("Common", "Neuropixels", "Mesoscope", "SLAP2"):
+        for value in (f"{name} fields", f"{name} field", f"{name} description",
+                      f"{name} format"):
+            assert value in result["serialized"]
+        assert f'nwbfile.{name}["value"]' in result["paths"]
+    assert '#label(\\"nwb-file-contents-viewer\\")' in result["serialized"]
+    assert "Supplementary Table 2." in result["serialized"]
+    assert "table.header" in result["serialized"]
 
 
 def test_pdf_profile_is_separate_from_the_website() -> None:

@@ -90,6 +90,51 @@ function printLiterature(node, manifest) {
   return { ...node, type: 'div', children };
 }
 
+function printNwbContents(node, manifest) {
+  const sections = manifest.nwb_contents;
+  if (!Array.isArray(sections) || sections.length !== 4) {
+    throw new Error('Prepare the PDF assets before exporting the NWB contents tables.');
+  }
+  const caption = node.children.find((child) => child.type === 'caption');
+  const identifier = node.identifier ?? node.label;
+  const children = [
+    raw('#block[\n'),
+    ...(caption?.children ?? []),
+    raw(`\n] #label(${JSON.stringify(identifier)})\n\n`),
+  ];
+  for (const section of sections) {
+    children.push({
+      type: 'paragraph',
+      children: [{type: 'strong', children: [text(section.heading)]}],
+    });
+    const cell = (children, header = false) => ({type: 'tableCell', header, children});
+    const paragraph = (children) => ({type: 'paragraph', children});
+    const rows = [{
+      type: 'tableRow',
+      children: ['Field', 'Description, format, and NWB path'].map((value) =>
+        cell([paragraph([text(value)])], true)),
+    }, ...section.rows.slice(1).map(([name, description, format, path]) => ({
+      type: 'tableRow',
+      children: [
+        cell([paragraph([text(name)])]),
+        cell([
+          paragraph([text(description)]),
+          paragraph([text(`Format: ${format}`)]),
+          ...path.split('\n').map((value, index) => paragraph([
+            ...(index === 0 ? [text('NWB path: ')] : []),
+            {type: 'inlineCode', value},
+          ])),
+        ]),
+      ],
+    }))];
+    children.push(printTable({
+      type: 'table',
+      children: rows,
+    }));
+  }
+  return {...node, type: 'div', children};
+}
+
 export function authorNodes(model, settings = {}) {
   const { primary: contributors } = JSON.parse(model.authors);
   if (!Array.isArray(contributors) || contributors.length === 0) {
@@ -183,6 +228,9 @@ export function preparePrintTree(tree, manifest = {}) {
       if (node.type === 'container' && node.kind === 'figure') {
         if ((node.identifier ?? node.label) === 'table-supplementary-oddball-studies') {
           return [printLiterature(node, manifest)];
+        }
+        if ((node.identifier ?? node.label) === 'nwb-file-contents-viewer') {
+          return [printNwbContents(node, manifest)];
         }
         return [printFigure(node)];
       }

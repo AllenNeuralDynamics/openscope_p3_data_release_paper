@@ -11,13 +11,85 @@ import re
 import shutil
 import subprocess
 import time
+from html.parser import HTMLParser
 from pathlib import Path
+from typing import TypedDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+class _NWBTable(TypedDict):
+    heading: str
+    rows: list[list[str]]
+
+
+class _NWBTableParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sections: list[_NWBTable] = []
+        self.section: _NWBTable | None = None
+        self.row: list[str] | None = None
+        self.cell: list[str] | None = None
+        self.heading: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "section" and "static-section" in (dict(attrs).get("class") or "").split():
+            self.section = {"heading": "", "rows": []}
+        elif self.section is not None:
+            if tag == "h2":
+                self.heading = []
+            elif tag == "tr":
+                self.row = []
+            elif tag in {"th", "td"} and self.row is not None:
+                self.cell = []
+            elif tag == "br" and self.cell is not None:
+                self.cell.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if self.heading is not None:
+            self.heading.append(data)
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.section is None:
+            return
+        if tag == "h2" and self.heading is not None:
+            self.section["heading"] = " ".join("".join(self.heading).split())
+            self.heading = None
+        elif tag in {"th", "td"} and self.cell is not None and self.row is not None:
+            self.row.append(
+                "\n".join(" ".join(line.split()) for line in "".join(self.cell).splitlines())
+            )
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.section["rows"].append(self.row)
+            self.row = None
+        elif tag == "section":
+            self.sections.append(self.section)
+            self.section = None
+
+
+def _nwb_tables(repo_root: Path) -> list[_NWBTable]:
+    template = repo_root / "figure_sources" / "javascript" / "nwb-file-contents.html"
+    parser = _NWBTableParser()
+    parser.feed(template.read_text(encoding="utf-8"))
+    parser.close()
+    sections = parser.sections
+    header = ["Name", "Description", "Format", "NWB Path"]
+    if len(sections) != 4 or any(
+        not section["heading"]
+        or not section["rows"]
+        or section["rows"][0] != header
+        or any(len(row) != len(header) for row in section["rows"])
+        for section in sections
+    ):
+        raise ValueError("The NWB contents viewer must contain four valid static tables.")
+    return sections
+
+
 def prepare_pdf_assets(repo_root: Path = REPO_ROOT) -> Path:
-    """Prepare the literature table; figures are exported unchanged by MyST."""
+    """Prepare the literature and NWB contents tables for print."""
     output_dir = repo_root / "_build" / "pdf-assets"
     output_dir.mkdir(parents=True, exist_ok=True)
     table_path = repo_root / "figure_sources" / "data" / "other-oddball-studies.csv"
@@ -31,6 +103,7 @@ def prepare_pdf_assets(repo_root: Path = REPO_ROOT) -> Path:
             "sha256": hashlib.sha256(table_path.read_bytes()).hexdigest(),
             "rows": rows,
         },
+        "nwb_contents": _nwb_tables(repo_root),
     }
     authorship_settings = repo_root / "pdf" / "authorship-extractor.json"
     if authorship_settings.exists():
@@ -65,6 +138,8 @@ def verify_pdf(path: Path) -> dict:
             "Neuronal recording modalities",
             "Neuropixels", "mesoscope", "SLAP2",
             "Supplementary Table 1",
+            "Supplementary Table 2", "Common fields", "Neuropixels-specific fields",
+            "Mesoscope-specific fields", "SLAP2-specific fields",
             "References",
             *[f"Supplementary Figure {number}" for number in range(1, 6)],
         ]

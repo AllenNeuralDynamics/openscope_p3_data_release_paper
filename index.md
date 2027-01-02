@@ -928,20 +928,6 @@ indigo, teal, brown, and gold
 denote sensorimotor, standard oddball, sequence, and duration sessions,
 respectively. Mice are ordered by cohort; where both are present, whitespace
 separates the motor-first and sequence-first groups defined in [Figure 1C](#fig-graphical-abstract).
-Failed, repeated, and aborted acquisition attempts are retained.
-:::
-
-## NWB file contents
-
-All datasets from this project are packaged as Neurodata Without Borders (NWB) files [@rubel2022nwb] and deposited on the DANDI Archive. Each modality is associated with a single DANDI set. Neuropixels electrophysiology sessions are available at [DANDI:001637](https://dandiarchive.org/dandiset/001637), mesoscope two-photon imaging sessions at [DANDI:001768](https://dandiarchive.org/dandiset/001768), and SLAP2 dendritic-imaging sessions at [DANDI:001424](https://dandiarchive.org/dandiset/001424). NWB files can be streamed directly from DANDI without downloading the complete asset; see [Accessing the data and code](#data-access) below. The [OpenScope Databook](https://alleninstitute.github.io/openscope_databook) provides companion analysis notebooks for selecting sessions and working with the electrophysiology, imaging, and behavioral objects introduced here. The **Interactive** view presents the native collapsible PyNWB structure of one pinned public file per modality. The **Static** view maps scientific questions
-to corresponding NWB objects and PyNWB entry points. Object names can differ
-slightly among sessions; the paths shown here reflect representative files in
-these Dandisets.
-
-:::{iframe} ./interactive/nwb-file-contents.html
-:label: nwb-file-contents-viewer
-:width: 100%
-:title: Interactive NWB structures and static question tables
 :::
 
 <!-- Retained temporarily as the source reference for the upcoming table redesign.
@@ -1321,6 +1307,24 @@ Because each mouse was imaged repeatedly in the same fields of view, ROIs can be
 The event-based glutamate QC analysis in [Figure 5](#fig-unit-extraction-plan) characterizes 2,540 extracted sources across 20 sessions from 8 mice. It separates event detection from amplitude measurement and summarizes each source by one continuous value, its median event amplitude in raw-noise SD. Across the 2,521 sources with a measurable noise floor, the median is 4.43 SD (interquartile range 3.98-5.07 SD), above the 2.5 SD median of detections on noise-only surrogates. Session medians range from 3.74 to 5.48 SD, and the two imaging paths are similar (DMD1, 4.41 SD; DMD2, 4.44 SD). One example raw trace and its individual footprint link detected events to a measured amplitude and a raw-noise reference band. Amplitudes describe the recorded traces, not cell identities, and are not a common preparation-quality scale across the two processing cohorts.
 
 Bleaching and remaining cross-session stability analyses are still in progress.
+
+## NWB file contents
+
+The extracted neural data are packaged as Neurodata Without Borders (NWB) files
+[@rubel2022nwb] and deposited on the DANDI Archive. Neuropixels files contain
+spike times, waveforms, and unit-quality metrics; mesoscope files contain ROI
+masks, fluorescence traces, and inferred events; and SLAP2 files contain source
+masks and fluorescence traces. The files also include synchronized stimulus and
+behavioral measurements where available.
+
+Each modality has its own Dandiset: [DANDI:001637](https://dandiarchive.org/dandiset/001637)
+for Neuropixels, [DANDI:001768](https://dandiarchive.org/dandiset/001768) for
+mesoscope, and [DANDI:001424](https://dandiarchive.org/dandiset/001424) for
+SLAP2. NWB files can be streamed without downloading the complete asset; see
+[Accessing the data and code](#data-access). The
+[OpenScope Databook](https://alleninstitute.github.io/openscope_databook) provides
+companion analysis notebooks. [Supplementary Table 2](#nwb-file-contents-viewer)
+summarizes the contents and provides an interactive view of representative files.
 
 ## Receptive field analysis across modalities
 The stimulus design enables receptive field (RF) mapping with local Gabor patches and Zebra noise in Neuropixels, mesoscope and SLAP2 recordings. Both stimuli gave well-localized RFs in all three modalities. However, for some units only the Zebra or Gabor stimulus detected a significant RF ([Fig. 8A,B](#fig-basic-stimuli-plan)). When both stimuli revealed a receptive field, the receptive field location was typically consistent between the two approaches.
@@ -1932,6 +1936,18 @@ parameters.
 The paradigms span visuomotor decoupling and local or global deviations in visual sequences. Three studies used two-photon calcium imaging, one used local field potentials, and one used Neuropixels recordings.
 
 Reported oddball probabilities ranged from 0.07 to 0.20, the reported number of oddball repeats required ranged from 10 to 144, and session durations ranged from 6 minutes to 2 hours. This comparison informed the mismatch repeat count and session duration used in the present dataset; differences in stimuli, response definitions, and significance tests should be considered when comparing responsive-neuron fractions across studies.
+
+:::{iframe} ./interactive/nwb-file-contents.html
+:label: nwb-file-contents-viewer
+:enumerated: false
+:width: 100%
+:title: NWB file contents
+
+**Supplementary Table 2.** NWB fields shared across modalities and specific to
+Neuropixels, mesoscope, and SLAP2 recordings. The online interactive view shows
+the collapsible structure of a representative file for each modality. Object
+names and paths may differ among sessions.
+:::
 
 # Glossary
 

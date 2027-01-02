@@ -1022,23 +1022,29 @@ def test_supplementary_and_power_figures_are_current() -> None:
     assert "Simulation of responsive-neuron detection rate" not in manuscript
 
 
-def test_nwb_file_contents_are_in_data_records() -> None:
+def test_nwb_file_contents_are_in_the_supplement() -> None:
     manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
 
     records_start = manuscript.index("# Data records")
     nwb_contents = manuscript.index("## NWB file contents")
     raw_data_start = manuscript.index("## Raw data across recording modalities")
+    extraction_start = manuscript.index("## Units extraction")
+    receptive_fields = manuscript.index("## Receptive field analysis across modalities")
     glossary_start = manuscript.index("# Glossary")
-    assert records_start < nwb_contents < raw_data_start < glossary_start
+    assert records_start < raw_data_start < extraction_start < nwb_contents < receptive_fields
+    assert receptive_fields < glossary_start
     assert "# Data validation" not in manuscript
 
-    records = manuscript[nwb_contents:raw_data_start]
+    records = manuscript[nwb_contents:receptive_fields]
     assert "DANDI:001424" in records
-    assert "./interactive/nwb-file-contents.html" in records
-    assert ":label: nwb-file-contents-viewer" in records
-    assert "native collapsible PyNWB structure" in records
-    assert "The **Static** view" in records
-    assert ":title: Interactive NWB structures and static question tables" in records
+    for data_type in ("spike times", "waveforms", "ROI", "inferred events", "source"):
+        assert data_type in records
+    assert "[Supplementary Table 2](#nwb-file-contents-viewer)" in records
+    assert "./interactive/nwb-file-contents.html" not in records
+    supplement = manuscript[manuscript.index("## Supplementary figures"):glossary_start]
+    assert "./interactive/nwb-file-contents.html" in supplement
+    assert ":label: nwb-file-contents-viewer" in supplement
+    assert "**Supplementary Table 2.**" in supplement
 
 
 def test_nwb_file_contents_explorer_uses_pinned_native_snapshots() -> None:
@@ -1396,7 +1402,7 @@ def test_figure_captions_and_interactive_placement() -> None:
     assert "Rows compare Neuropixels electrophysiology" in manuscript
     assert "Columns show each rig geometry" in manuscript
     assert "Neuropixels uses six acute trajectories" in manuscript
-    assert "Failed, repeated, and aborted acquisition attempts are retained" in manuscript
+    assert "These include failed, repeated, and aborted attempts" in manuscript
     assert "./interactive/neural-viewer.html" in manuscript
     assert ":label: fig-aligned-neural-signals" in manuscript
     assert ":placeholder: ./images/figures/generated/raw-neural-recordings.svg" in manuscript
