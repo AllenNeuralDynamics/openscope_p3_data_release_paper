@@ -605,10 +605,6 @@ Source extraction was performed with a custom algorithm (SILo; [AllenNeuralDynam
 The source-extraction procedure above applies to glutamate imaging. Processing
 details for SLAP2 voltage recordings are not specified here.
 
-The Neuropixels source assets were revised upstream in August 2026; pinned asset
-IDs and checksums are retained in provenance. Filtering a Rastermap view retains
-a subsequence of its fixed order and does not recompute the embedding.
-
 (recording-display-methods)=
 ### Representative recording displays
 
