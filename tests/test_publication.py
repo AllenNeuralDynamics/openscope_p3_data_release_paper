@@ -999,7 +999,9 @@ def test_supplementary_and_power_figures_are_current() -> None:
     )
     assert "hatched, not shaded" in manuscript
     assert "selected on the statistical test rather than on the plotted effect" in prose
-    assert "revised upstream in August 2026" in manuscript
+    assert "pinned asset IDs and checksums retained in provenance" in " ".join(
+        figure_caption.split()
+    )
     # Responsiveness is defined in prose, not in the caption.
     assert "### Defining responsiveness per mismatch event" in manuscript
     assert "paired Wilcoxon signed-rank test across" in manuscript
