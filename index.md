@@ -72,7 +72,7 @@ The mismatch repeat count and session length were informed by the five published
 
 The three recording platforms sampled complementary spatial scales during the shared visual-stimulation paradigm ([Figure 3](#fig-aligned-neural-signals)). Six acute Neuropixels probes targeted distributed cortical and subcortical structures, while mesoscope two-photon calcium imaging sampled eight chronic imaging planes across VISp and VISlm. SLAP2 imaging targeted proximal and apical dendritic compartments of layer II/III pyramidal neurons in VISp. Recordings were collected in separate animals with modality-specific implants; the shared stimulus protocol, rather than simultaneous acquisition, provides the basis for comparisons across platforms. Rig geometry and mouse platforms are shown in [Supplementary Figure 2](#fig-multimodal-pipelines).
 
-## Cell-type characterization
+## Cell-type identification approaches
 
 The dataset includes complementary approaches to characterize cell types. In the Neuropixels recordings, optogenetic tagging identifies putative somatostatin-expressing interneurons. In a subset of mesoscope mice, post hoc multiplexed fluorescence in situ hybridization (FISH) was used to characterize the molecular identities of functionally imaged neurons. This provides a way to relate responses to cell types identified using a targeted gene panel [@campos2026mfish].
 
