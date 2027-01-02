@@ -609,175 +609,6 @@ The Neuropixels source assets were revised upstream in August 2026; pinned asset
 IDs and checksums are retained in provenance. Filtering a Rastermap view retains
 a subsequence of its fixed order and does not recompute the embedding.
 
-(recording-display-methods)=
-### Representative recording displays
-
-Representative raw-data excerpts from one public session per modality are shown
-with their extracted sources and activity traces. Source sessions are Neuropixels
-[ecephys_830846_2026-03-09_10-32-54](https://open.quiltdata.com/b/aind-open-data/tree/ecephys_830846_2026-03-09_10-32-54/) ([DANDI:001637](https://dandiarchive.org/dandiset/001637/draft/files));
-mesoscope [multiplane-ophys_832700_2026-01-29_11-18-09](https://open.quiltdata.com/b/aind-open-data/tree/multiplane-ophys_832700_2026-01-29_11-18-09/) ([DANDI:001768](https://dandiarchive.org/dandiset/001768/draft/files));
-and SLAP2
-[796630_2025-08-28_14-25-34](https://open.quiltdata.com/b/aind-open-data/tree/796630_2025-08-28_14-25-34/) ([DANDI:001424](https://dandiarchive.org/dandiset/001424/draft/files)).
-
-Neuropixels views contain 100 ms of calibrated, unaveraged 30-kHz voltage from
-96 regularly spaced contacts in the raw AP acquisition stream supplied to spike
-sorting. The AP samples are not median-corrected in the acquisition overview,
-so common-mode fluctuations across contacts remain visible as vertical stripes.
-The extraction view overlays sorted spikes on common-mode-corrected AP voltage.
-Sampled areas are listed above each probe, with CCF regions and layers available
-for every probe in the interactive display.
-
-Mesoscope views use unprocessed 512 × 512 ScanImage channel frames. Static stills
-are independently stretched to their 1st–99.5th max-channel percentiles and shown
-in grayscale. Overlapping raw-image cards retain exposed labels and image strips,
-with narrow white gaps separating probes or planes. Optical contrast is scaled
-independently for display and does not support intensity comparisons across
-modalities. The interactive contrast control applies black-referenced display gain.
-
-SLAP2 acquisition overviews use a reference-stack maximum projection at each
-of two remote-focus depths below pia: 91 µm for DMD1 and 123.75 µm for DMD2.
-The projections are spatially downsampled by two and contrast-scaled between
-their 1st and 99.8th percentiles with gamma 0.6. The six raster-region masks per
-plane define the cyan acquisition bands, not fluorescence intensity or
-extracted-source segmentation. Projection and mask are transposed together from
-their stored portrait representation to native acquisition orientation, with
-blank reference padding cropped identically from both layers. The bands contain
-every displayed raw-sample location across all 60 frames of each committed raw
-movie; their pixel indices agree with the acquisition-plan pixel-replacement
-maps without an additional offset.
-
-Interactive SLAP2 raw views map native sparse detector samples onto
-acquisition-plan superpixels and reduce the 1280 × 800 raster by 2× spatial
-maximum pooling. The resulting 640 × 400 lossless grayscale frames retain the
-native orientation, with the fast-scanning x axis horizontal. Each displayed
-frame comes from one acquisition cycle; unsampled pixels are black, with no
-structural reference or temporally averaged image blended into the raw signal.
-The two detector channels are displayed separately, with a fixed 1st–99.5th
-percentile contrast range per clip. Microscopy playback uses elapsed time within
-each four-second excerpt. Raw pixels are shown without segmentation overlays,
-because raw and registered images occupy different coordinate systems.
-
-The imaging extraction panels show the complete NWB segmentation over registered
-reference images. The somatic band in the SLAP2 DMD1 panel is marked from the
-saved user-drawn `soma` ROI, verified against the processing-summary mask. Static
-activity traces use ten activity-bearing filters sampled evenly across filter
-order, with colors matching the source maps and shared within-modality scales.
-Traces span 12 s for Neuropixels (spikes/s) and 30 s for imaging (delta F/F, %);
-SLAP2 trace samples are approximately 200 Hz. White bars in the Neuropixels
-acquisition and extraction panels indicate 20 ms and 1000 µm; imaging bars
-indicate 50 µm for mesoscope and 25 µm for SLAP2. These are display-only
-adjustments, not changes to extracted signals.
-
-Behavioral running metrics use 50 ms bins, with negative velocity set to zero
-before summarization. SLAP2 encoder values are converted to cm/s using the pinned
-acquisition convention of 8192 counts/revolution, an 8.255 cm disc radius, and a
-2/3 effective running radius. Each camera image is independently illuminated using
-its 1st–99th luminance percentiles and a bounded gamma that maps median luminance
-to 35%, with exact parameters retained in provenance. Behavior-camera video is
-range-streamed from the public `aind-open-data` S3 bucket. For Neuropixels and
-mesoscope sessions, NWB running speed and stimulus rows share the sync-file clock
-with 100-kHz camera exposure/readout edges; reported dropped frames are removed
-before mapping hardware frame indices to MP4 presentation time. SLAP2 camera
-frames use per-frame Harp timestamps on the acquisition clock.
-
-(registered-movie-excerpts)=
-### Registered movie excerpts for source visualization
-
-Movie excerpts displayed beneath segmentation masks were taken from the
-processed source recordings, not reconstructed from extracted traces. Mesoscope
-clips use the motion-corrected, decrosstalked HDF5 movies. Extraction verifies
-that their ROI masks match the pinned NWB masks pixel-for-pixel and that their
-frame counts and initial trace values agree with the NWB data. SLAP2 clips use
-the registered 80 Hz TIFF movies and their saved alignment records; the
-processing-summary mean images must match the pinned NWB reference images,
-including missing pixels. The green-channel TIFF frames are transposed into
-the same display coordinates as the SLAP2 source masks.
-
-Four-second excerpts are stored as lossless WebP sprite sheets, with spatial
-downsampling by two and display contrast set from the 1st and 99.5th percentiles
-across each excerpt. Mesoscope retains each recorded frame; SLAP2 samples the
-registered movie at 10 Hz. The movie and activity inspector show separate
-elapsed-time windows. Source identities, frame indices, recorded timing,
-coordinate transforms, decoded-frame checksums, and sprite checksums are
-committed with the movie manifest. Routine figure builds validate and use these
-local excerpts without downloading primary data.
-
-(pupil-running-response-summaries)=
-### Pupil and running event summaries
-
-Pupil and running traces use the same selected context and matched-control
-stimulus-table rows, align to each row's display-synchronized `start_time`, and
-span −2 to 4 s. Standard-oddball trials use the complete recorded preceding
-interstimulus interval as baseline, sequence trials use the preceding sequence
-element, and sensorimotor trials use the preceding 343 ms of visual flow. To
-exclude the manipulated delay, duration trials use the earlier unmanipulated
-interval from row i−2 `stop_time` to row i−1 `start_time`, matching Figure 11.
-Standard-oddball events are matched to the same physical event in both repeats
-of standard control C1, sequence events to sequential control C2, duration events
-to the same delay or omission in jitter control C3, and sensorimotor events to the
-same motor event in open-loop control C4. Scalar responses use the display-recorded
-stimulus interval from `start_time` through `stop_time` for standard-oddball,
-sequence, and sensorimotor events. Duration responses use the following commanded
-interstimulus interval from 0.343 s through 0.343 s plus that row's `Delay`, relative
-to `start_time`.
-
-Pupil area was masked during likely blinks with 100 ms padding; nonfinite and
-nonpositive ellipse fits were rejected; isolated one- to three-sample outliers
-exceeding three rolling standard deviations in a 3 s window were linearly
-interpolated. Pupil percent-change traces use each trial's median baseline.
-Running comes from the NWB processed running-speed series in cm/s; negative
-velocities are set to zero to report forward speed, and baseline-change traces
-subtract each trial's mean baseline speed. Non-increasing running timestamps are
-discarded only when they comprise at most 0.1% of the source series. Both signals
-are linearly sampled on a common 20 Hz grid without any temporal filtering, and
-interpolation across gaps longer than 200 ms is prohibited. Valid trials require
-at least 80% of the expected native samples in the baseline and 75% coverage across
-both the complete peri-event trace and response window.
-
-Trials are averaged within session, paired event and control session means are
-averaged within mouse, and mice are the population sampling unit. Baseline-change
-summaries show pupil percent change and running Δ cm/s; raw source diagnostics
-show pupil px² and forward speed for one mouse. Individual traces show means
-±1 SEM across valid trials; repeated sessions are combined within mouse.
-Population trace bands show ±1 SEM across mice, while response-window effect bars
-retain 95% mouse-bootstrap intervals. Mouse 830846's duration running panel is
-explicitly unavailable because that NWB contains no processed running series.
-SLAP2 duration pupil responses are marked unavailable because each event or
-control retained fewer than three valid trials or less than 10% of presented
-trials after pupil quality control; running remains independently displayed where
-its source coverage is sufficient.
-
-(sensorimotor-running-inclusion)=
-### Sensorimotor running inclusion
-
-The sensorimotor block is a closed-loop visuomotor paradigm in which optic flow is
-generated by the animal's own locomotion and a mismatch transiently decouples the
-two. A stationary animal generates no flow, so there is nothing to decouple;
-running gating is therefore a validity requirement. Forward speed comes from the
-NWB processed running series at 60 Hz in cm/s, with negative velocities set to zero.
-Both Neuropixels and mesoscope package the sensorimotor interval table and running
-series identically. A trial qualifies as running only when mean forward speed
-reaches the threshold in both the 343 ms pre-event baseline window and the mismatch
-window. Requiring only the mismatch window would admit trials in which the animal
-began moving in response to the event. Each window contains at least 20 native
-samples. Block statistics span the full sensorimotor block, and block running
-fractions use a strict comparison, consistent with the other running summaries.
-
-The saved session summaries have a median block mean speed of 1.57 cm/s overall,
-2.35 cm/s for mesoscope and 1.00 cm/s for Neuropixels. At the 5 cm/s gate, the
-strongest mesoscope session, 843000, retains 35, 34, 35, and 35 trials across the
-four event types. Neuropixels 848387 retains 137 of 140 trials with 33 in its
-weakest event type, and 830794 retains 124 with 29. In contrast, 830846, used in
-the previously released Figure 10, averages 1.12 cm/s with a median of 0.00 and
-retains 2, 4, 4, and 4 trials; Figure 11 therefore uses mouse 830794. Availability
-is per event type rather than per session: 832691 falls below the minimum only
-for motor halt, and 830849 falls below it for motor omission and the 45° change
-while clearing motor halt and the 90° change. The matched open-loop control
-contributes only 8 trials per mismatch type, 32 in total, so every session is
-trial-limited on the control side. SLAP2 is not included in this NWB-based
-summary because its running data is packaged as Harp encoder files on project S3
-and requires wheel calibration and stimulus alignment.
-
 ### NWB data packaging
 
 #### Eye tracking
@@ -892,6 +723,70 @@ The packaging procedure includes the following steps:
 - Generating synchronization, running, eye-tracking, receptive-field, and stimulus-tuning quality-control outputs. The capsule also writes structured processing provenance that records the stimulus-table conversion, SLAP2-HARP synchronization, and ophys NWB packaging steps and their dependencies.
 
 Completed SLAP2 NWB files were deposited in [DANDI:001424](https://dandiarchive.org/dandiset/001424) alongside the Neuropixels and mesoscope releases.
+
+## Data analysis and visualization
+
+(recording-display-methods)=
+### Representative recording displays
+
+Representative raw recordings, extracted sources, and activity traces are shown
+for one public session per modality: Neuropixels
+[ecephys_830846_2026-03-09_10-32-54](https://open.quiltdata.com/b/aind-open-data/tree/ecephys_830846_2026-03-09_10-32-54/) ([DANDI:001637](https://dandiarchive.org/dandiset/001637/draft/files));
+mesoscope [multiplane-ophys_832700_2026-01-29_11-18-09](https://open.quiltdata.com/b/aind-open-data/tree/multiplane-ophys_832700_2026-01-29_11-18-09/) ([DANDI:001768](https://dandiarchive.org/dandiset/001768/draft/files));
+and SLAP2 [796630_2025-08-28_14-25-34](https://open.quiltdata.com/b/aind-open-data/tree/796630_2025-08-28_14-25-34/) ([DANDI:001424](https://dandiarchive.org/dandiset/001424/draft/files)).
+The Neuropixels acquisition view shows unaveraged voltage without common-mode
+correction; the extraction view overlays sorted spikes on common-mode-corrected
+voltage. Imaging extraction panels show NWB segmentations over registered reference
+images. SLAP2 acquisition bands indicate sampled regions, not extracted sources;
+raw and registered images occupy different coordinate systems. Display contrast
+is adjusted independently and does not support intensity comparisons across
+modalities. Synchronized behavioral displays use running and camera timestamps
+from each modality's acquisition clock.
+
+(registered-movie-excerpts)=
+### Registered movie excerpts for source visualization
+
+Movie excerpts beneath segmentation masks come from processed recordings, not
+reconstructed traces. Mesoscope excerpts use motion-corrected, decrosstalked
+movies; SLAP2 excerpts use registered movies and their alignment records.
+Mesoscope masks and SLAP2 mean images are checked against the pinned NWB files.
+The movie and activity inspectors show separate elapsed-time windows. Display
+parameters, calibration, source identities, and checksums are documented in the
+[analysis and visualization details](./docs/analysis-visualization-details.md).
+
+(pupil-running-response-summaries)=
+### Pupil and running event summaries
+
+Pupil and running traces are aligned to display-synchronized `start_time` over
+−2 to 4 s, using matched control events and context-specific baselines. The
+baselines are the preceding interstimulus interval for standard oddball, the
+preceding sequence element for sequence, the preceding 343 ms of visual flow for
+sensorimotor mismatch, and the unmanipulated interval from row i−2 `stop_time` to
+row i−1 `start_time` for duration mismatch. Responses use the display-recorded
+stimulus interval, except for duration mismatches, which use the following
+commanded interstimulus interval.
+
+Pupil traces exclude invalid fits and likely blinks and interpolate short outliers;
+running traces use forward speed. Both signals are interpolated to 20 Hz without
+temporal filtering, with gaps over 200 ms excluded. Trials require at least 80%
+baseline coverage and 75% coverage of the trace and response window. Trials are
+averaged within session, paired context and control session means are averaged
+within mouse, and mice are the population sampling unit. Population trace bands
+show ±1 SEM across mice; response-window effects use 95% mouse-bootstrap intervals.
+Control matching, response windows, and quality-control details are specified in
+the [analysis and visualization details](./docs/analysis-visualization-details.md).
+
+(sensorimotor-running-inclusion)=
+### Sensorimotor running inclusion
+
+Sensorimotor mismatch depends on locomotion-generated optic flow. A trial qualifies
+as running only when mean forward speed reaches the selected threshold in both the
+343 ms pre-event baseline and the mismatch window, each containing at least 20
+native samples. Negative running velocities are set to zero. This gate avoids
+including trials in which movement begins only during the mismatch. The analysis
+also evaluates trial availability at a 5 cm/s threshold; results depend on session
+and event type. SLAP2 is excluded from this NWB-based summary because its running
+analysis requires calibration and alignment of Harp encoder data.
 
 ::::
 

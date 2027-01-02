@@ -868,6 +868,11 @@ def test_supplementary_studies_table_is_complete() -> None:
 def test_supplementary_and_power_figures_are_current() -> None:
     manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
     prose = " ".join(manuscript.split())
+    details = " ".join(
+        (REPO_ROOT / "docs" / "analysis-visualization-details.md")
+        .read_text(encoding="utf-8")
+        .split()
+    )
 
     for number in range(1, 6):
         assert manuscript.count(f"**Supplementary Figure {number}.**") == 1
@@ -926,16 +931,16 @@ def test_supplementary_and_power_figures_are_current() -> None:
     assert "./interactive/pupil-event-responses.html" not in manuscript
     assert "fig-supp-pupil-event-responses" not in manuscript
     assert "display-synchronized `start_time`" in manuscript
-    assert "row i−2 `stop_time` to row i−1 `start_time`" in manuscript
+    assert "row i−2 `stop_time` to row i−1 `start_time`" in prose
     assert "row *i−2* `stop_time` to row *i−1* `start_time`" in prose
-    assert "both repeats of standard control C1" in prose
-    assert "Duration responses use the following commanded interstimulus interval" in prose
+    assert "both repeats of standard control C1" in details
+    assert "use the following commanded interstimulus interval" in prose
     assert "display-recorded stimulus interval" in prose
     assert "[Methods](#pupil-running-response-summaries)" in manuscript
-    assert "without any temporal filtering" in manuscript
-    assert "Individual traces show means ±1 SEM across valid trials" in prose
+    assert "without temporal filtering" in prose
+    assert "Individual traces show mean ±1 SEM across valid trials" in details
     assert "Population trace bands show ±1 SEM across mice" in prose
-    assert "Mouse 830846's duration running panel is explicitly unavailable" in prose
+    assert "Mouse 830846's duration running panel is unavailable" in details
     assert "./interactive/neuropixels-event-responses.html" in manuscript
     assert (
         ":label: fig-neuropixels-event-responses\n:enumerated: false\n:width: 100%"
@@ -1113,9 +1118,20 @@ def test_segmentation_viewers_are_captioned_and_importer_preserved() -> None:
         assert excluded not in caption
 
     methods_start = manuscript.index("(recording-display-methods)=")
-    methods_stop = manuscript.index("### NWB data packaging", methods_start)
+    methods_stop = manuscript.index("# Data records", methods_start)
     methods = " ".join(manuscript[methods_start:methods_stop].split())
-    assert methods_stop < manuscript.index("# Data records")
+    assert manuscript.index("### NWB data packaging") < methods_start
+    details = " ".join(
+        (REPO_ROOT / "docs" / "analysis-visualization-details.md")
+        .read_text(encoding="utf-8")
+        .split()
+    )
+    for detail in (
+        "common-mode-corrected voltage",
+        "Movie excerpts beneath segmentation masks come from processed recordings",
+        "separate elapsed-time windows",
+    ):
+        assert detail in methods
     for detail in (
         "all 60 frames of each committed raw movie",
         "complete NWB segmentation",
@@ -1123,13 +1139,9 @@ def test_segmentation_viewers_are_captioned_and_importer_preserved() -> None:
         "common-mode-corrected AP voltage",
         "user-drawn `soma` ROI",
         "20 ms and 1000 µm",
-        "not fluorescence intensity or extracted-source segmentation",
         "without segmentation overlays",
-        "Movie excerpts displayed beneath segmentation masks",
-        "separate elapsed-time windows",
-        "source recordings, not reconstructed from extracted traces",
     ):
-        assert detail in methods
+        assert detail in details
     assert "vertical for SLAP2 in F and the interactive views" not in manuscript
     assert "mark its direction" not in segmentation_text
     assert "activity image" not in segmentation_text.lower()
@@ -1369,6 +1381,11 @@ def test_all_publication_viewers_default_to_static() -> None:
 def test_figure_captions_and_interactive_placement() -> None:
     manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
     prose = " ".join(manuscript.split())
+    details = " ".join(
+        (REPO_ROOT / "docs" / "analysis-visualization-details.md")
+        .read_text(encoding="utf-8")
+        .split()
+    )
 
     captioned_figures = re.findall(
         r"^:::\{(?:figure|iframe)\} [^\n]+\n"
@@ -1404,20 +1421,20 @@ def test_figure_captions_and_interactive_placement() -> None:
     assert "**(D)** Raw voltage heatmaps from six Neuropixels probes" in manuscript
     assert "**(E)** Raw mesoscope images from eight planes" in manuscript
     assert "two imaging depths (DMD1, top; DMD2, bottom)" in manuscript
-    assert "black-referenced display gain" in manuscript
-    assert "1st–99.5th max-channel percentiles" in manuscript
-    assert "640 × 400 lossless grayscale frames" in manuscript
-    assert "fast-scanning x axis horizontal" in manuscript
-    assert "comes from one acquisition cycle; unsampled pixels are black" in manuscript
-    assert "reference or temporally averaged image blended into the raw signal" in manuscript
-    assert "reference-stack maximum projection" in manuscript
-    assert "99.8th percentiles with gamma 0.6" in manuscript
+    assert "black-referenced gain" in details
+    assert "1st–99.5th max-channel percentiles" in details
+    assert "640 × 400 lossless grayscale frames" in details
+    assert "fast-scanning x axis horizontal" in details
+    assert "comes from one acquisition cycle; unsampled pixels are black" in details
+    assert "reference or temporally averaged image blended into the raw signal" in details
+    assert "reference-stack maximum projection" in details
+    assert "99.8th percentiles with gamma 0.6" in details
     assert "Event-aligned raw data across recording modalities" not in manuscript
     assert "prediction-violating event" not in manuscript
-    assert re.search(r"Microscopy\s+playback uses elapsed time", manuscript)
-    assert re.search(r"raw AP acquisition stream supplied to spike\s+sorting", manuscript)
-    assert "AP samples are not median-corrected" in manuscript
-    assert "remain visible as vertical stripes" in manuscript
+    assert "Microscopy playback uses elapsed time" in details
+    assert "raw AP acquisition stream supplied to spike sorting" in details
+    assert "AP samples are not median-corrected" in details
+    assert "remain visible as vertical stripes" in details
     assert "ecephys_830846_2026-03-09_10-32-54" in manuscript
     assert "ecephys_820459_2025-11-10_15-07-13" not in manuscript
     assert "multiplane-ophys_832700_2026-01-29_11-18-09" in manuscript
@@ -1467,9 +1484,9 @@ def test_figure_captions_and_interactive_placement() -> None:
     assert "legend values report included mice" in manuscript
     assert "camera-display processing are described" in manuscript
     assert "paired control-versus-context running" not in manuscript
-    assert "8192 counts/revolution, an 8.255 cm disc radius" in manuscript
-    assert "1st–99th luminance percentiles" in manuscript
-    assert "maps median luminance to 35%" in prose
+    assert "8192 counts/revolution, an 8.255 cm disc radius" in details
+    assert "1st–99th luminance percentiles" in details
+    assert "maps median luminance to 35%" in details
     assert "Event-centered excerpts from real Neuropixels" not in manuscript
     assert "figure-06-behavior-tracking-plan.png" not in manuscript
     assert "continuous raw behavioral videos" in prose
@@ -1500,9 +1517,9 @@ def test_figure_captions_and_interactive_placement() -> None:
         )
     assert "[Supplementary Figure 8](#fig-mesoscope-rf-stability)" in manuscript
     assert re.search(r"\[\]\(#fig-", manuscript) is None
-    assert "NWB running speed and stimulus rows share the sync-file clock" in prose
-    assert "reported dropped frames are removed before mapping" in prose
-    assert "per-frame Harp timestamps on the acquisition clock" in manuscript
+    assert "NWB running speed and stimulus rows share the sync-file clock" in details
+    assert "reported dropped frames are removed before mapping" in details
+    assert "per-frame Harp timestamps on the acquisition clock" in details
     assert "DeepLabCut" in manuscript
     assert "- Motion energy of the face?" not in manuscript
 
