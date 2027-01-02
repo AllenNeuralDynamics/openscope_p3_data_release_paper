@@ -897,15 +897,16 @@ Completed SLAP2 NWB files were deposited in [DANDI:001424](https://dandiarchive.
 
 # Data records
 
-The release comprises modality-specific recording-sessions. Datasets are available both through AWS S3 public buckets, Code Ocean public collections as well as NWB files on DANDI (see Methods). Together those resources contain both raw and derived neural, stimulus, and behavioral data. AWS S3 public assets provide direct access to raw and derived data. Code Ocean collections also contain reproducible processing code used to generate derives assets. NWB files on DANDI should be used as a permanent record from which scientific analysis are derived.
-
-This data release manuscript is intended to provide a documented foundation for future analysis of this rich, multi-modal dataset. Below, we first introduce the total number of sessions recorded and their respective training context. Then, we introduce through the NWB files and the available raw data and the processed assets within them. Using, those assets, we share analysis, for each recording modality, of data quality along with code replicating those. We end with analyses of Neuropixels mismatch responses across predictive contexts and behavioral variability across modalities. Most static figures have a dynamic counter-part that can be accessed through the linked manuscript repository. Those dynamic figures provide a complementary educational resource to help build an intuition on the features and properties of this dataset.
+This data release manuscript is intended to provide a documented foundation for future analysis of this rich, multi-modal dataset. The release comprises modality-specific recording-sessions. Datasets are available both through AWS S3 public buckets, Code Ocean public collections as well as NWB files on DANDI (see Methods). AWS S3 public assets provide direct access to raw and derived data. NWB files on DANDI should be used as a permanent record from which scientific analysis are derived. Code Ocean collections also contain reproducible processing code used to generate derives assets. Together those resources contain both raw and derived neural, stimulus, and behavioral data.
+Below, we first introduce the total number of sessions recorded and their respective training context. Then,  using those assets, we share analysis, for each recording modality, of data quality along with code replicating those. We end with analyses of standard oddball responses and behavioral variability across modalities. Most static figures have a dynamic counter-part that can be accessed through the linked manuscript repository. Those dynamic figures provide a complementary educational resource to help build an intuition on the features and properties of this dataset.
 
 ## Data tables
 
-[Figure 2](#fig-recording-session-inventory) summarizes animal and session coverage for Neuropixels, mesoscope, and SLAP2. The [committed acquisition worksheet](./figure_sources/data/experimental-sessions.csv), retrieved on 2026-08-28 ([provenance](./figure_sources/data/experimental-sessions.provenance.json)), contains 198 acquisition records: 64 Neuropixels acquisition records from 16 mice, 91 mesoscope acquisition records from 10 mice, and 43 SLAP2 acquisition records from 13 mice. This inventory retains failed, repeated, and aborted entries to document the data acquisition process.
+The release combines Neuropixels electrophysiology, mesoscope calcium imaging, and SLAP2 imaging with synchronized stimulus and behavioral measurements. Recordings span four predictive contexts and their associated control conditions. [Figure 2](#fig-recording-session-inventory) summarizes the animals, recording sessions, habituation cohorts, and session-level quality control across modalities.
 
-Excluding empty session IDs and entries marked `aborted` yields 61 unique Neuropixels session IDs, 91 unique mesoscope session IDs, and 40 unique SLAP2 session IDs. The interactive Sessions table further selects records with worksheet QC status `Pass` (case-insensitive), yielding 58 Neuropixels sessions from 16 mice, 83 mesoscope sessions from 10 mice, and 34 SLAP2 sessions from 11 mice. The QC-passing SLAP2 set contains 24 glutamate sessions, 9 voltage sessions, and 1 session with an unclassified green recording channel; 12 of these 34 sessions are classified as pilot/other rather than one of the four predictive contexts. These counts describe the committed worksheet snapshot and its session-level QC selection, not the number of archived NWB files or the unit- and analysis-specific inclusion sets reported below.
+The acquisition inventory contains 198 records: 64 Neuropixels acquisition records from 16 mice, 91 mesoscope acquisition records from 10 mice, and 43 SLAP2 acquisition records from 13 mice. These include failed, repeated, and aborted attempts. The interactive Sessions table shows sessions that passed quality control: 58 Neuropixels sessions from 16 mice, 83 mesoscope sessions from 10 mice, and 34 SLAP2 sessions from 11 mice.
+
+All 6 failed Neuropixels records were tagged for mouse stress. Of 8 failed mesoscope records, 5 were tagged for z-drift in more than four imaging planes, 2 for motion correction failure, and 1 for cell matching failure. Of 9 failed SLAP2 records, 5 were tagged for early termination, 3 for motion correction failure, and 3 for mouse stress; some records had multiple tags. Tags also describe conditions in sessions that passed quality control: 5 Neuropixels sessions were tagged for missing running data, 4 for an excluded probe, and 12 SLAP2 sessions as pilot experiments.
 
 :::{iframe} ./interactive/data-explorer.html
 :label: fig-recording-session-inventory
@@ -914,12 +915,11 @@ Excluding empty session IDs and entries marked `aborted` yields 61 unique Neurop
 :placeholder: ./images/figures/generated/session-inventory.svg
 
 Recording-session inventory and quality-control summary across modalities.
-Complete worksheet inputs are shown for **A,** Neuropixels;
+Acquisition records are shown for **A,** Neuropixels;
 **B,** mesoscope; and **C,** SLAP2. SLAP2
-sessions are separated into **SLAP2 Glutamate** and **SLAP2 Voltage** modalities
-from the public worksheet's intended green recording channel: GluSnFR values are
-classified as glutamate and ASAP values as voltage; blank channel values remain
-unclassified as SLAP2. Panel C separates Glutamate and Voltage
+acquisitions are classified by their intended green-channel indicator:
+GluSnFR for glutamate and ASAP for voltage. Acquisitions without a specified
+green-channel indicator remain unclassified. Panel C separates glutamate and voltage
 sessions into vertically stacked subgroups, each containing only mice with the
 corresponding intended green recording channel.
 Failed sessions are unfilled with borders colored by session
@@ -930,6 +930,7 @@ respectively. Mice are ordered by cohort; where both are present, whitespace
 separates the motor-first and sequence-first groups defined in [Figure 1C](#fig-graphical-abstract).
 Failed, repeated, and aborted acquisition attempts are retained.
 :::
+
 ## NWB file contents
 
 All datasets from this project are packaged as Neurodata Without Borders (NWB) files [@rubel2022nwb] and deposited on the DANDI Archive. Each modality is associated with a single DANDI set. Neuropixels electrophysiology sessions are available at [DANDI:001637](https://dandiarchive.org/dandiset/001637), mesoscope two-photon imaging sessions at [DANDI:001768](https://dandiarchive.org/dandiset/001768), and SLAP2 dendritic-imaging sessions at [DANDI:001424](https://dandiarchive.org/dandiset/001424). NWB files can be streamed directly from DANDI without downloading the complete asset; see [Accessing the data and code](#data-access) below. The [OpenScope Databook](https://alleninstitute.github.io/openscope_databook) provides companion analysis notebooks for selecting sessions and working with the electrophysiology, imaging, and behavioral objects introduced here. The **Interactive** view presents the native collapsible PyNWB structure of one pinned public file per modality. The **Static** view maps scientific questions
@@ -1290,20 +1291,19 @@ line encodings as in B.
 **G,** Unit SNR by depth from cortical entry across mice
 (50 µm depth bins; 0 = brain surface), rendered as unsmoothed vector cells.
 Panels B, C, and D share a row, with E, F, and G below in left-to-right order.
-Measured panels regenerate offline from
-the committed snapshot and provenance derived from
+Measurements are derived from
 [Dandiset 001637](https://dandiarchive.org/dandiset/001637/draft/files).
 :::
 
 ### Mesoscope two photon imaging
 
-Event extraction quality is reported in [Figure 4](#fig-mesoscope-unit-extraction) over 81 of the 83 QC-Pass mesoscope sessions of the 91 released, covering all 10 mice and 175,508 segmented ROIs. Events are the processing pipeline's own OASIS series rather than a re-detection, and each event is measured as an amplitude in standard deviations of its ROI's non-event `dF/F` noise. Summarising every ROI by the fraction of its events below 2 SD, between 2 and 4 SD, and above 4 SD separates ROIs whose detected activity is unambiguous against their own noise floor from those whose is not, and a three-way k-means fit over the whole cohort turns that description into Low SNR, Intermediate and High SNR classes.
+Event extraction quality is reported in [Figure 4](#fig-mesoscope-unit-extraction) over 81 of the 83 QC-passing mesoscope sessions among the 91 acquisition records, covering all 10 mice and 175,508 segmented ROIs. Events are the processing pipeline's own OASIS series rather than a re-detection, and each event is measured as an amplitude in standard deviations of its ROI's non-event `dF/F` noise. Summarising every ROI by the fraction of its events below 2 SD, between 2 and 4 SD, and above 4 SD separates ROIs whose detected activity is unambiguous against their own noise floor from those whose is not, and a three-way k-means fit over the whole cohort turns that description into Low SNR, Intermediate and High SNR classes.
 
 Quality is governed far more by imaging depth than by imaged area. The two areas are nearly indistinguishable (22% High SNR in VISp against 21% in VISl), whereas the High SNR share falls from 38% at 151–250 µm to 16% at 251–350 µm and 2.6% below 350 µm. The deepest plane of each area therefore contributes many more ROIs whose events sit close to their noise floor, which is a consideration when pooling ROIs across planes in downstream analyses. Per-session composition varies appreciably within as well as between animals (6.3–41.2% High SNR across sessions), so  session identity is worth retaining as a grouping factor.
 
 Two further quality questions remain in preparation: motion correction across planes within and across sessions, and baseline and calcium-kernel stability in the `dF/F` series. The signal-to-noise definition used here was selected by comparing three candidates on a single session; that comparison, and a rotatable depth view of ROI positions, are available in the interactive view of [Figure 4](#fig-mesoscope-unit-extraction).
 
-Because each mouse was imaged repeatedly in the same fields of view, ROIs can be followed across sessions. For each imaging plane, the average projection of every session was rigidly aligned (rotation and translation) to a reference session, and ROI footprints were matched one-to-one across sessions with a calibrated match probability; matched tracks were then reviewed manually before any cross-session analysis ([Figure 7](#fig-mesoscope-registration)). Alignment quality, measured as the masked normalized cross-correlation between each aligned session and its plane reference, exceeded 0.8 on average in every plane of both areas, far above the same images before alignment and above the value obtained when a session is aligned to the wrong plane ([Figure 7C](#fig-mesoscope-registration)). Registration diagnostics support but do not by themselves establish the identity of every matched ROI, so the reviewed match tables should be treated as a starting point for cross-session analyses rather than ground truth.
+Because each mouse was imaged repeatedly in the same fields of view, ROIs can be followed across sessions. For each imaging plane, the average projection of every session was rigidly aligned (rotation and translation) to a reference session. ROI footprints were matched one-to-one using their overlap. Candidate matches were scored using mask similarity and centroid distance, calibrated against consistency across adjacent sessions, and reviewed manually before cross-session analysis ([Figure 7](#fig-mesoscope-registration); [registration methods](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195)). Alignment quality, measured as the masked normalized cross-correlation between each aligned session and its plane reference, exceeded 0.8 on average in every plane of both areas, far above the same images before alignment and above the value obtained when a session is aligned to the wrong plane ([Figure 7C](#fig-mesoscope-registration)). Registration diagnostics support but do not by themselves establish the identity of every matched ROI, so the reviewed match tables should be treated as a starting point for cross-session analyses rather than ground truth.
 
 :::{figure} ./images/figures/generated/mesoscope-registration.svg
 :label: fig-mesoscope-registration
@@ -1313,7 +1313,7 @@ Because each mouse was imaged repeatedly in the same fields of view, ROIs can be
 **Mesoscope ROIs can be followed across imaging sessions.**
 **A)** Reference-session average projections of mouse 846289 for each of its eight imaging planes (VISp, blue frames; VISl, red frames), with the outlines of the manually reviewed, accepted ROI footprints (yellow; count per plane in the title). Scale bar, 100 µm.
 **B)** Two accepted cells per plane followed across the eight sessions shared by all planes (columns; the first column is the reference session). Each tile is a 40 × 40 pixel crop of the session's aligned average projection centered on the reference footprint, with the matched footprint outlined; the number in each tile is the calibrated match probability of that session's ROI to the reference ROI. Cells were chosen among those matched in every session, ranked by their lowest match probability.
-**C)** Alignment quality by imaging depth across all 10 mesoscope mice. Points are per-animal means over that animal's retained sessions for one plane (one marker per animal); lines are across-animal means with animal-bootstrap 95% confidence intervals (10,000 resamples). Blue, masked normalized cross-correlation (NCC) between each rigidly aligned session and its plane reference; yellow, the same sessions before alignment; grey dashed, the same alignment procedure scored against the wrong plane's reference (median over wrong planes), i.e. the NCC obtained on different tissue. Sessions excluded by the registration review are listed in the committed provenance. The registration pipeline, the manual review, and the calibration of match probabilities are described in [community discussion #195](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195); the committed intermediate and its provenance are in the [source snapshot](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/mesoscope-registration).
+**C)** Alignment quality by imaging depth across all 10 mesoscope mice. Points are per-animal means over that animal's retained sessions for one plane (one marker per animal); lines are across-animal means with animal-bootstrap 95% confidence intervals (10,000 resamples). Blue, masked normalized cross-correlation (NCC) between each rigidly aligned session and its plane reference; yellow, the same sessions before alignment; grey dashed, the same alignment procedure scored against the wrong plane's reference (median over wrong planes), i.e. the NCC obtained on different tissue. Eleven sessions were excluded following registration review; their identities are provided with the [figure data](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/mesoscope-registration).
 :::
 
 ### SLAP imaging
@@ -1356,13 +1356,13 @@ Black error bars show bootstrap 95% confidence intervals of medians
 statistics include all retained fits, including values above the displayed
 range. Gabor-significant units with failed fits or centres beyond ±40° in
 either coordinate are excluded from B and C; C omits other failed fits.
-Data, exclusions, session identities, and analysis parameters are recorded in
-the [committed source snapshot and provenance](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/receptive-fields).
+Session identities and further analysis details are available with the
+[figure data](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/receptive-fields).
 :::
 
 ### Receptive-field stability across sessions
 
-The mesoscope cohort also allows receptive fields of the same cells to be compared across days. For the registered VISp and VISl ROIs of all 10 mice, a receptive-field map was estimated on each session from the local Gabor-patch responses and its center was tracked across sessions ([Supplementary Figure 8](#fig-mesoscope-rf-stability)). Because a single-day center estimate is noisy, displacement between two sessions was estimated from two independent temporal halves of each session, which removes the within-day noise contribution from the squared displacement, and only cell-days whose receptive field reproduced within the day (split-half correlation above a noise-only null; about 52% of cell-day pairs) were kept. Under this permissive gate, the across-animal mean squared displacement grows with the time between sessions, from approximately 10 deg² at 1–3 days to 24 deg² at 16–40 days in VISp (10 and 8 animals) and from 25 deg² to 63 deg² in VISl (9 and 7 animals), while the within-day noise reference stays flat ([Supplementary Figure 8A](#fig-mesoscope-rf-stability)). These are descriptive bin summaries whose animal composition changes across bins, not a paired trend or area-difference test. Example cells show the range of behaviour behind these averages: compact receptive fields whose center moves by a few degrees over weeks while the response to stimuli near the center is retained ([Supplementary Figure 8B](#fig-mesoscope-rf-stability)).
+The mesoscope cohort also allows receptive fields of the same cells to be compared across days. For the registered VISp and VISl ROIs of all 10 mice, a receptive-field map was estimated on each session from the local Gabor-patch responses and its center was tracked across sessions ([Supplementary Figure 8](#fig-mesoscope-rf-stability)). The center was the average stimulus position weighted by the positive values of the map. To reduce within-day estimation bias, squared displacement was estimated as the dot product of the displacement vectors obtained from two temporal halves of each session; individual estimates could therefore be negative. Only cell-days whose odd- and even-presentation maps correlated above the 75th percentile of a smoothed-noise null on both days were retained (about 52% of cell-day pairs). Under this permissive gate, the across-animal mean squared displacement grows with the time between sessions, from approximately 10 deg² at 1–3 days to 24 deg² at 16–40 days in VISp (10 and 8 animals) and from 25 deg² to 63 deg² in VISl (9 and 7 animals), while the within-day noise reference stays flat ([Supplementary Figure 8A](#fig-mesoscope-rf-stability)). These are descriptive bin summaries whose animal composition changes across bins, not a paired trend or area-difference test. Example cells show the range of behaviour behind these averages: compact receptive fields whose center moves by a few degrees over weeks while the response to stimuli near the center is retained ([Supplementary Figure 8B](#fig-mesoscope-rf-stability)).
 
 ## Cell-type characterization
 
@@ -1399,11 +1399,10 @@ trains for the early response and all three protocols for the full response,
 and differs from the yield criterion in Supplementary Figure 5B-D. These labels are not confirmed
 transcriptomic identities. WaveMAP selection uses ISI-violations ratio <0.01,
 presence ratio >0.9, amplitude cutoff <0.1, SNR >=3, and 210-sample waveforms;
-its snapshot contains 22,878 QC-selected units from 59 sessions and 16 mice.
+the analysis contains 22,878 QC-selected units from 59 sessions and 16 mice.
 The excluded session, mouse 832691 on 2026-03-25, failed inventory QC because
 of mouse stress. Regional comparisons and analysis-specific gates are detailed
-in [Supplementary Figure 3](#fig-supp-wavemap-regions); embeddings and
-classifications are not recomputed by the publication build.
+in [Supplementary Figure 3](#fig-supp-wavemap-regions).
 :::
 
 ## Standard-oddball responsiveness across recording modalities
@@ -1481,12 +1480,12 @@ mouse points and no bootstrap intervals; circles/squares identify mice
 All SLAP2 selections use frozen glutamate High/Intermediate-SNR labels and
 each DMD's own fully recorded trials, without bridging acquisition gaps.
 
-Source-verified snapshots and extraction provenance are retained in the
-[publication repository](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper),
-with pinned assets from Dandisets
+These analyses use data from Dandisets
 [001637](https://dandiarchive.org/dandiset/001637),
 [001768](https://dandiarchive.org/dandiset/001768), and
-[001424](https://dandiarchive.org/dandiset/001424).
+[001424](https://dandiarchive.org/dandiset/001424); analysis code and source
+details are available in the
+[publication repository](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper).
 These exploratory illustrations do not establish predictive computation
 or cross-modality differences.
 :::
@@ -1579,29 +1578,8 @@ recordings. Notebook sources and environment instructions are available in the
 
 This publication's
 [repository](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper)
-contains the P3-specific extraction scripts, reusable analysis and figure code,
-tests, and the manuscript. Cloud extractors in `scripts/` produce compact,
-checksummed intermediates under `figure_sources/data/` and `figure_sources/media/`;
-renderers in `src/openscope_p3_publication/` use those committed inputs to regenerate
-the static and interactive figures offline. These display and summary snapshots
-do not replace the full recordings in DANDI or S3. Follow the repository's
-[README](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/blob/main/README.md)
-and [contribution guide](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/blob/main/CONTRIBUTING.md)
-for environment setup, source tracing, deliberate data refreshes, and validation.
-
-### Repository workflow skills
-
-For AI-assisted reuse, the repository includes three versioned workflow skills:
-[prompting conventions](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/blob/main/.claude/skills/prompting-conventions/SKILL.md)
-for defining a bounded task and its verification,
-[shell safety](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/blob/main/.claude/skills/bash-safety/SKILL.md)
-for avoiding unintended data loss, and
-[skill authoring](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/blob/main/.claude/skills/authoring-skills/SKILL.md)
-for adding reusable project guidance. Read these with the repository instructions
-before asking an assistant to modify an analysis or regenerate assets. They
-guide the workflow; modality-specific methods, scientific inclusion criteria,
-and source-backed provenance still govern the analysis, and generated results
-require scientific review.
+contains the manuscript, analysis and figure code, and documentation for
+reproducing the figures. Full recordings are available through DANDI and S3.
 
 (limitations)=
 ## Limitations
@@ -1704,12 +1682,12 @@ class numbers, colors, and embedding distances are not identities shared between
 regions. Waveforms are baseline-subtracted and maximum-absolute-amplitude-normalized;
 the horizontal axis is waveform sample index, not an inferred time calibration.
 The six groups contain 15,155 displayed units from the 22,878-unit, 59-session,
-16-mouse snapshot. Selection thresholds are defined in [Figure 9](#fig-supp-wavemap).
+16-mouse analysis. Selection thresholds are defined in [Figure 9](#fig-supp-wavemap).
 Regional FS/SST overlays and the different optotagging-yield criterion are shown
 in [Supplementary Figure 5](#fig-supp-optotagging-anatomy). The excluded
 mouse-832691 session (2026-03-25) failed inventory QC because of mouse stress.
-Plots are regenerated offline from the checksummed Dandiset 001637 snapshot and
-provenance; embeddings, communities, and scientific values are not refitted.
+The recordings are available in
+[Dandiset 001637](https://dandiarchive.org/dandiset/001637).
 :::
 
 :::{figure} ./images/figures/generated/supplementary-wavemap-composition.svg
@@ -1725,11 +1703,10 @@ regional baseline, with a shared scale from -1 to +1. Rows identify local
 waveform communities and columns identify the four predictive contexts. Each
 contributing session is weighted equally within a context; missing classes are
 assigned zero within an observed session-region block. Region names, selected
-population, quality gates, and source provenance match
+population and quality gates match
 [Supplementary Figure 3](#fig-supp-wavemap-regions). These panels describe sampling
 composition, not changes in identities of longitudinally tracked neurons or
-evidence of context-dependent cell-type conversion. Saved summary values are
-not recomputed by the publication build.
+evidence of context-dependent cell-type conversion.
 :::
 
 :::{iframe} ./interactive/optotagging-heatmaps.html
@@ -1921,13 +1898,8 @@ same stimulus in the control block, plus the standard minus its control
 (adaptation). In **D** and **E**, dots mark cells where single-trial power reliably
 distinguishes the event from its reference across mice (MI > 0; one-sided Wilcoxon
 signed-rank test, Benjamini–Hochberg *q* < 0.05); grey cells were not recorded.
-Data come from the public draft of
-[Dandiset 001637](https://dandiarchive.org/dandiset/001637/draft/files), with the
-pinned asset identifiers and checksums in
-`figure_sources/data/lfp-spectral-mi-standard.provenance.json`. The analysis
-notebook `figure_sources/python/lfp_spectral_mi.ipynb` computes every value and
-exports the plotted data to `figure_sources/data/lfp-spectral-mi-standard.json`,
-from which the figure is drawn.
+Data come from
+[Dandiset 001637](https://dandiarchive.org/dandiset/001637/draft/files).
 :::
 
 :::{figure} ./images/figures/generated/mesoscope-rf-stability.svg
@@ -1937,8 +1909,8 @@ from which the figure is drawn.
 :width: 100%
 
 **Supplementary Figure 8.** **Receptive-field centers of registered mesoscope ROIs drift slowly over weeks.**
-**A)** Cross-validated squared displacement of the receptive-field (RF) center between pairs of sessions (blue) against the number of days between them, for VISp (left) and VISl (right); grey dashed, the within-day noise reference (squared distance between the two half-session centers, averaged over the two sessions). Session pairs are binned by days apart (bin ranges and number of contributing animals above each panel; x position is the median days apart in the bin). Points are animal means over all gated cell pairs in the bin (one marker per animal); lines are across-animal means with animal-bootstrap 95% confidence intervals (10,000 resamples). Only cell-days whose odd- and even-presentation RF maps correlated above the 75th percentile of a smoothed-noise null (r > 0.15) on both days enter the estimate (51.6% of finite pairs; 10 mice).
-**B)** Three VISl ROIs of mouse 843000 (plane VISl_5) across eight sessions over 17 days. Top of each block: repeat-averaged, baseline-subtracted dF/F per stimulus position (81 positions sorted by azimuth block, then elevation; rows are sessions, each scaled to its own 99.5th percentile) with that session's within-day split-half reliability r; red triangles mark the daily RF center. Middle: the daily RF map (mean of six temporal-partition maps, rectified at zero, shared color scale within a cell) with its center (triangle) and the center coordinates in degrees. Bottom: mean ± 95% CI of the standardized dF/F response to presentations within 15° of that day's RF center (grey band, stimulus on; n, trials). The RF estimator, the reliability gate, the cross-validated displacement estimator, and additional example cells are described in [community discussion #195](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195); the committed per-pair table, example-cell arrays, and provenance are in the [source snapshot](https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/tree/main/figure_sources/data/mesoscope-rf-stability).
+**A)** Cross-validated squared displacement of the receptive-field (RF) center between pairs of sessions (blue) against the number of days between them, for VISp (left) and VISl (right); grey dashed, the within-day noise reference (squared distance between the two half-session centers, averaged over the two sessions). Session pairs are binned by days apart (bin ranges and number of contributing animals above each panel; x position is the median days apart in the bin). Points are animal means over all gated cell pairs in the bin (one marker per animal); lines are across-animal means with animal-bootstrap 95% confidence intervals (10,000 resamples). Only cell-days whose odd- and even-presentation RF maps correlated above the 75th percentile of a smoothed-noise null (threshold approximately 0.14845) on both days enter the estimate (51.6% of finite pairs; 10 mice).
+**B)** Three VISl ROIs of mouse 843000 (plane VISl_5) across eight sessions over 17 days. Top of each block: repeat-averaged, baseline-subtracted dF/F per stimulus position (81 positions sorted by azimuth block, then elevation; rows are sessions, each scaled to its own 99.5th percentile) with that session's within-day split-half reliability r; red triangles mark the daily RF center. Middle: the daily RF map (mean of six temporal-partition maps, rectified at zero, shared color scale within a cell) with its center (triangle) and the center coordinates in degrees. Bottom: mean ± 95% CI of the standardized dF/F response to presentations within 15° of that day's RF center (grey band, stimulus on; n, trials). Further analysis details and additional example cells are available in [community discussion #195](https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing/discussions/195).
 :::
 
 # Supplementary Text 1: Published oddball paradigms and sampling ranges
