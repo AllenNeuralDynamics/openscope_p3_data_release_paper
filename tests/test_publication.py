@@ -7,7 +7,6 @@ import re
 import runpy
 import struct
 import urllib.parse
-from collections import Counter
 from copy import deepcopy
 from html.parser import HTMLParser
 from pathlib import Path
@@ -574,7 +573,7 @@ def test_stimulus_sources_are_plain_methods_prose() -> None:
     assert "stored as NWB `TimeIntervals`" in manuscript[start:end]
 
 
-def test_data_access_explains_archive_code_and_workflow_skills() -> None:
+def test_data_access_explains_archive_and_code() -> None:
     manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
     access = manuscript.split("## Accessing the data and code", 1)[1].split("## Limitations", 1)[0]
     assert "(data-access)=" in manuscript
@@ -587,9 +586,6 @@ def test_data_access_explains_archive_code_and_workflow_skills() -> None:
     assert "openscope_databook/download-nwb" in access
     assert "openscope_databook/stream-nwb" in access
     assert "asset identifiers and checksums" in access
-    for skill in ("prompting-conventions", "bash-safety", "authoring-skills"):
-        assert f".claude/skills/{skill}/SKILL.md" in access
-        assert (REPO_ROOT / ".claude" / "skills" / skill / "SKILL.md").is_file()
 
 
 def test_static_figure_reorganization_keeps_eleven_main_and_eight_supplementary_figures() -> None:
@@ -1026,23 +1022,29 @@ def test_supplementary_and_power_figures_are_current() -> None:
     assert "Simulation of responsive-neuron detection rate" not in manuscript
 
 
-def test_nwb_file_contents_are_in_data_records() -> None:
+def test_nwb_file_contents_are_in_the_supplement() -> None:
     manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
 
     records_start = manuscript.index("# Data records")
     nwb_contents = manuscript.index("## NWB file contents")
     raw_data_start = manuscript.index("## Raw data across recording modalities")
+    extraction_start = manuscript.index("## Units extraction")
+    receptive_fields = manuscript.index("## Receptive field analysis across modalities")
     glossary_start = manuscript.index("# Glossary")
-    assert records_start < nwb_contents < raw_data_start < glossary_start
+    assert records_start < raw_data_start < extraction_start < nwb_contents < receptive_fields
+    assert receptive_fields < glossary_start
     assert "# Data validation" not in manuscript
 
-    records = manuscript[nwb_contents:raw_data_start]
+    records = manuscript[nwb_contents:receptive_fields]
     assert "DANDI:001424" in records
-    assert "./interactive/nwb-file-contents.html" in records
-    assert ":label: nwb-file-contents-viewer" in records
-    assert "native collapsible PyNWB structure" in records
-    assert "The **Static** view" in records
-    assert ":title: Interactive NWB structures and static question tables" in records
+    for data_type in ("spike times", "waveforms", "ROI", "inferred events", "source"):
+        assert data_type in records
+    assert "[Supplementary Table 2](#nwb-file-contents-viewer)" in records
+    assert "./interactive/nwb-file-contents.html" not in records
+    supplement = manuscript[manuscript.index("## Supplementary figures"):glossary_start]
+    assert "./interactive/nwb-file-contents.html" in supplement
+    assert ":label: nwb-file-contents-viewer" in supplement
+    assert "**Supplementary Table 2.**" in supplement
 
 
 def test_nwb_file_contents_explorer_uses_pinned_native_snapshots() -> None:
@@ -1171,7 +1173,7 @@ def test_data_explorer_uses_generated_assets_without_manuscript_data() -> None:
             "# Data records",
             (
                 "AWS S3", "Code Ocean", "NWB", "DANDI", "behavioral", "processing code",
-                "Neuropixels mismatch responses across predictive contexts",
+                "standard oddball responses",
             ),
         ),
         ("## Data tables", ("Neuropixels", "mesoscope", "SLAP2", "failed", "repeated", "aborted")),
@@ -1221,16 +1223,7 @@ def test_manuscript_session_statistics_match_committed_inventory() -> None:
     prose = " ".join(section.split())
     payload = load_experimental_session_records()
     passing = load_individual_session_table(payload=payload)["rows"]
-    provenance = json.loads(
-        (REPO_ROOT / "figure_sources/data/experimental-sessions.provenance.json").read_text(
-            encoding="utf-8"
-        )
-    )
-
-    assert provenance["retrieved_date"] in prose
-    assert f"{len(payload['records'])} acquisition records" in prose
-    assert "./figure_sources/data/experimental-sessions.csv" in prose
-    assert "./figure_sources/data/experimental-sessions.provenance.json" in prose
+    assert f"acquisition inventory contains {len(payload['records'])} records" in prose
     for modality, label in (
         ("neuropixels", "Neuropixels"),
         ("mesoscope", "mesoscope"),
@@ -1238,31 +1231,44 @@ def test_manuscript_session_statistics_match_committed_inventory() -> None:
     ):
         records = [record for record in payload["records"] if record["modality"] == modality]
         mice = {record["mouse_id"] for record in records}
-        session_ids = {
-            record["source_session_id"].strip()
-            for record in records
-            if record["source_session_id"].strip() not in {"", "aborted"}
-        }
         passed = [row for row in passing if row["modality"].split("-", 1)[0] == modality]
         passed_mice = {row["values"][1] for row in passed}
         assert f"{len(records)} {label} acquisition records from {len(mice)} mice" in prose
-        assert f"{len(session_ids)} unique {label} session IDs" in prose
         assert f"{len(passed)} {label} sessions from {len(passed_mice)} mice" in prose
 
-    slap2 = [row for row in passing if row["modality"].split("-", 1)[0] == "slap2"]
-    channel_counts = Counter(row["modality"] for row in slap2)
-    pilot_count = sum(row["context"] == "other/pilot" for row in slap2)
-    assert f"{channel_counts['slap2-glutamate']} glutamate sessions" in prose
-    assert f"{channel_counts['slap2-voltage']} voltage sessions" in prose
-    assert (
-        f"{channel_counts['slap2']} session with an unclassified green recording channel"
-        in prose
-    )
-    assert f"{pilot_count} of these {len(slap2)} sessions are classified as pilot/other" in prose
-    assert "Excluding empty session IDs and entries marked `aborted`" in prose
-    assert "worksheet QC status `Pass` (case-insensitive)" in prose
-    assert "not the number of archived NWB files" in prose
+    assert "sessions that passed quality control" in prose
+    assert "failed, repeated, and aborted attempts" in prose
     assert "Here should" not in section
+
+
+def test_manuscript_qc_tag_counts_match_inventory() -> None:
+    manuscript = (REPO_ROOT / "index.md").read_text(encoding="utf-8")
+    section = manuscript.split("## Data tables\n", 1)[1].split(":::{iframe}", 1)[0]
+    prose = " ".join(section.split())
+    records = load_experimental_session_records()["records"]
+    cases = (
+        ("neuropixels", "fail", "mouse stress", "All 6 failed Neuropixels records", 6),
+        ("mesoscope", "fail", "> 4 planes with z-drift", "5 were tagged for z-drift", 5),
+        ("mesoscope", "fail", "motion correction failure", "2 for motion correction failure", 2),
+        ("mesoscope", "fail", "cell matching failure", "1 for cell matching failure", 1),
+        ("slap2", "fail", "Slap2 stopped early", "5 were tagged for early termination", 5),
+        ("slap2", "fail", "motion correction failure", "3 for motion correction failure", 3),
+        ("slap2", "fail", "mouse stress", "3 for mouse stress", 3),
+        ("neuropixels", "pass", "missing running", "5 Neuropixels sessions", 5),
+        (
+            "neuropixels", "pass", "1 probe excluded for saturation events",
+            "4 for an excluded probe", 4,
+        ),
+        ("slap2", "pass", "pilot session", "12 SLAP2 sessions as pilot experiments", 12),
+    )
+    for modality, qc, tag, statement, expected in cases:
+        count = sum(
+            tag in [part.strip() for part in record["qc_tags"].split(",")]
+            for record in records
+            if record["modality"] == modality and record["qc"].lower() == qc
+        )
+        assert count == expected
+        assert statement in prose
 
 
 def test_cell_type_figures_are_main_figures_before_responses() -> None:
@@ -1396,7 +1402,7 @@ def test_figure_captions_and_interactive_placement() -> None:
     assert "Rows compare Neuropixels electrophysiology" in manuscript
     assert "Columns show each rig geometry" in manuscript
     assert "Neuropixels uses six acute trajectories" in manuscript
-    assert "Failed, repeated, and aborted acquisition attempts are retained" in manuscript
+    assert "These include failed, repeated, and aborted attempts" in manuscript
     assert "./interactive/neural-viewer.html" in manuscript
     assert ":label: fig-aligned-neural-signals" in manuscript
     assert ":placeholder: ./images/figures/generated/raw-neural-recordings.svg" in manuscript

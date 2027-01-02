@@ -55,10 +55,11 @@ command. MyST 1.10.1 is invoked through `npx`; its first run and the authorship
 plugin's first load require network access. No primary data are downloaded.
 
 The combined manuscript and supplement PDF is written to
-`_build/exports/openscope-p3.pdf`. The wrapper prepares only the literature-table
-manifest under `_build/pdf-assets/`, then invokes MyST's Typst exporter
+`_build/exports/openscope-p3.pdf`. The wrapper prepares the literature and NWB
+contents tables under `_build/pdf-assets/`, then invokes MyST's Typst exporter
 (`npx mystmd@1.10.1 build --typst --strict` from `pdf/`). Neither build directory
-is committed. Figures use MyST's native figure rendering and original static
+is committed. The NWB contents tables use the same fields as the website's static view.
+Figures use MyST's native figure rendering and original static
 assets: no figure cropping, splitting, or raster preprocessing is performed.
 The export template scales images to the text width, preserving aspect ratio;
 images too tall for a portrait page are proportionally reduced to 205 mm high.

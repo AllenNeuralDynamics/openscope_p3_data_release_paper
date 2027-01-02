@@ -313,7 +313,11 @@ def test_caption_reports_saved_populations_and_parameters(provenance: dict) -> N
     assert f"{parameters['permutations']:,} permutations" in caption
     assert f"beyond ±{parameters['gabor_centre_limit_deg']:g}°" in caption
     assert "one session" in caption
-    assert "source snapshot and provenance" in caption
+    assert "Session identities and further analysis details" in caption
+    assert (
+        "https://github.com/AllenNeuralDynamics/openscope_p3_data_release_paper/"
+        "tree/main/figure_sources/data/receptive-fields"
+    ) in caption
 
 
 def test_intermediate_is_small_and_matches_provenance(provenance: dict) -> None:
