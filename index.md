@@ -893,6 +893,10 @@ The packaging procedure includes the following steps:
 
 Completed SLAP2 NWB files were deposited in [DANDI:001424](https://dandiarchive.org/dandiset/001424) alongside the Neuropixels and mesoscope releases.
 
+### Public Code Ocean collections
+
+Placeholder: Add links to the public collections and describe their contents and access requirements.
+
 ::::
 
 # Data records
